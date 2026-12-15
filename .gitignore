@@ -5,3 +5,6 @@
 /content-library/*
 !/content-library/README.md
 !/content-library/project-manifest-template.md
+/Content_Library/*
+!/Content_Library/README.md
+!/Content_Library/project-manifest-template.md

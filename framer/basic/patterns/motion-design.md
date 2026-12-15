@@ -371,7 +371,7 @@ Phone 再补一次 320px 静态检查即可。除非发现问题，不重复打�
 
 ### Token 与会话规则
 
-- 全程复用一个 Framer Session，不因为等待变慢而 reconnect。
+- Keep the confirmed Framer MCP project and branch throughout the task. Reconfirm them and refresh the targeted read if context is lost.
 - 第一次读取后保存 Component、Variant、Trigger 和 Page IDs，不重复搜索。
 - 回读深度控制在 2–4，只输出交互相关属性。
 - 工具返回过长或超时后先读取当前状态，不重复提交同一写入。

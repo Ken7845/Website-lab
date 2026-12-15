@@ -20,14 +20,14 @@ Keep the repository's read path small while preserving the full value of its kno
 
 | Knowledge | Canonical owner |
 |---|---|
-| Current project identity, sitemap, visual system, components, constraints | `content-library/<project>/PROJECT.md` |
+| Current project identity, sitemap, visual system, components, constraints | `Content_Library/<project>/PROJECT.md` |
 | Current Build / QA truth | `STATUS.md` or the small project's current-status section |
 | Page scope and active request contract | Project checklist index → one page owner / one active request |
 | A lasting approved why-decision | `DECISIONS.md` |
 | One latest continuation checkpoint | `RECOVERY.md` |
 | Retired direction, closed Prompt, old Session, superseded implementation | `HISTORY.md` / `history/` |
 | Cross-project, platform-general Framer standard, pattern, or workflow | `framer/basic/` |
-| Fully evidenced project-derived advanced component or interaction | `framer/advance-design/<project>/` |
+| Fully evidenced project-derived advanced component or interaction | `framer/Advanced_Design/<project>/` |
 | Reusable task-selection and reasoning method | `.agents/skills/` |
 
 Do not place one fact in two current owners. A link or short summary may point to the owner; it must not become a second detailed copy.
@@ -66,7 +66,7 @@ For Advanced Design, include enough evidence for another Agent to reproduce or s
 - ordered implementation, replacement path, validation matrix, failure modes, and repair path;
 - one exact verified Example.
 
-If any part is missing, mark the document `Reference` or `Incomplete`; do not claim exact reproducibility. Register it in `framer/advance-design/README.md` as Canonical, Reference, or Legacy.
+If any part is missing, mark the document `Reference` or `Incomplete`; do not claim exact reproducibility. Register it in `framer/Advanced_Design/README.md` as Canonical, Reference, or Legacy.
 
 ## Change a Skill or Router
 

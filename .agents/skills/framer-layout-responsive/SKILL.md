@@ -1,6 +1,6 @@
 ---
 name: framer-layout-responsive
-description: "Secondary repository reasoning for auditing, creating, or modifying Framer layouts across breakpoints. Use for composition, spacing, stacking, responsive transformation, width ownership, overflow, regressions, or reworking a section. For live Canvas work, first complete official $framer setup, session, and project task-map routing; this Skill never replaces the platform connection. Do not use for isolated component-state architecture, interaction-only work, or final QA unless layout is primary."
+description: "Secondary repository reasoning for auditing, creating, or modifying Framer layouts across breakpoints. Use for composition, spacing, stacking, responsive transformation, width ownership, overflow, regressions, or reworking a section. For live Canvas work, complete the official Framer MCP Canvas Gate; this Skill never replaces the platform connection. Do not use for isolated component-state architecture, interaction-only work, or final QA unless layout is primary."
 ---
 
 # Framer Layout and Responsive
@@ -9,7 +9,7 @@ Preserve the page's existing design logic while giving each breakpoint an intent
 
 ## Platform gate
 
-First use the [Framer dispatcher](../../../framer/README.md#2-只选一个-primary-repo-skill), including its ownership precedence and task mode. For live reads or writes, complete the canonical [Live Framer Canvas Gate](../../../AGENTS.md#live-framer-canvas-gate); **Gate remains closed** until its evidence is complete. Show the **Framer Agent gate receipt** before implementation. This Skill supplies reasoning, not a platform connection. Repository-only work skips connection.
+Use the [Framer dispatcher](../../../framer/README.md#2-只选一个-primary-repo-skill) to confirm task mode and primary ownership. For live reads or writes, follow the canonical [Live Framer Canvas Gate](../../../AGENTS.md#live-framer-canvas-gate). The gate remains closed if required evidence is missing. Show the Framer MCP gate receipt before implementation. This Skill guides project work. Repository-only work skips the live connection.
 
 ## Start from evidence
 
@@ -71,4 +71,4 @@ Read [token-saving.md](../../../framer/basic/workflows/token-saving.md) only for
 - Current-scope completion contract: relevant headings only in [website-baseline.md](../../../framer/basic/standards/website-baseline.md)
 - Image inspection, crop, screenshot, or visual QA: read [image-workflow.md](../../../framer/basic/workflows/image-workflow.md) before the first image view
 - Marketplace replacement stress: [marketplace-guidelines.md](../../../framer/basic/standards/marketplace-guidelines.md)
-- Advanced fixed-coordinate pattern: select one document through [advance-design/README.md](../../../framer/advance-design/README.md)
+- Advanced fixed-coordinate pattern: select one document through [Advanced_Design/README.md](../../../framer/Advanced_Design/README.md)

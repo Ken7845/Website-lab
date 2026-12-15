@@ -1,6 +1,6 @@
 ---
 name: framer-qa
-description: "Secondary repository evaluation for a completed Framer Section, Component contract, interaction, breakpoint, Page, or Website through targeted evidence, ownership symmetry, responsive/accessibility checks, Marketplace stress, preflight, and status updates. Use after implementation, for audits or diagnoses, or before delivery. For live Canvas work, first complete official $framer setup, session, and task-map routing. It is a verifier, not a design generator."
+description: "Secondary repository evaluation for a completed Framer Section, Component contract, interaction, breakpoint, Page, or Website through targeted evidence, ownership symmetry, responsive/accessibility checks, scoped template packaging, separately requested release reviews, preflight and status updates. Use after implementation, for audits or diagnoses, or before delivery. For live Canvas work, complete the official Framer MCP Canvas Gate. It is a verifier, not a design generator."
 ---
 
 # Framer QA
@@ -9,17 +9,17 @@ Evaluate the implemented scope against evidence. Do not redesign from a memorize
 
 ## Platform gate
 
-First use the [Framer dispatcher](../../../framer/README.md#2-只选一个-primary-repo-skill), including its ownership precedence and task mode. For live reads or writes, complete the canonical [Live Framer Canvas Gate](../../../AGENTS.md#live-framer-canvas-gate); **Gate remains closed** until its evidence is complete. Show the **Framer Agent gate receipt** before implementation. This Skill supplies reasoning, not a platform connection. Repository-only work skips connection.
+Use the [Framer dispatcher](../../../framer/README.md#2-只选一个-primary-repo-skill) to confirm task mode and primary ownership. For live reads or writes, follow the canonical [Live Framer Canvas Gate](../../../AGENTS.md#live-framer-canvas-gate). The gate remains closed if required evidence is missing. Show the Framer MCP gate receipt before implementation. This Skill guides project work. Repository-only work skips the live connection.
 
 ## Define the audit
 
-1. Name the exact scope: Section, Component, interaction, breakpoint, Page, or Website.
+1. Identify the deliverable. For routine packaging, use the [packaging workflow](../../../Framer/Basic/workflows/Template_Packaging.md) and [§16 checklist](../../../Framer/checklist.md#16-marketplace-template) before selecting other checks. For ordinary QA, identify the Section, Component, interaction, breakpoint, Page or Website.
 2. Declare Audit only or Repair, exclusions and the active constraint lock. Audit only reports issues; it does not mutate the target.
 3. Inspect the current implementation before reading detailed QA material.
 4. If the scope created, duplicated, or reassigned a reusable Component, locate its active `Component Requirement Contract`; apply the [contract lifecycle and legacy policy](../../../framer/basic/workflows/change-control.md#contract-lifecycle). Missing Required contracts in schema 1 are Fix Required; missing later-introduced contracts in a legacy audit are an evidence limitation, not a redesign instruction.
 5. If the scope created a Page, substantially redesigned a Section, differentiated sibling pages, or promised a “different layout,” locate its active `Visual Direction Contract`; apply the same lifecycle policy. New work needs Ready direction; a legacy audit preserves dated evidence and labels uncertainty.
 6. Locate applicable headings with `rg -n '^##|^###'` and load only those sections from [framer/checklist.md](../../../framer/checklist.md).
-7. Add Marketplace checks only for Marketplace work.
+7. For a packaging pass, verify only the requested SEO, naming, Design Pages, descriptions, authorized settings and related copy or link edits. Use the owner handoff in the workflow. Do not automatically run website preflight, interaction or remix tests, release checks or component packaging. Ordinary site QA keeps its existing evidence requirements.
 
 ## Evidence ladder
 
@@ -27,7 +27,9 @@ Use the canonical [evidence selection](../../../framer/basic/workflows/image-wor
 
 ## Targeted matrix
 
-Check only what the scope can affect:
+For packaging, stop at the scoped checklist and closeout unless a separate QA task was delegated. A Design Page needs legible text and editable layout. Website breakpoint and interaction tests do not apply to its editor-only instructions.
+
+For ordinary site QA, check only what the scope can affect:
 
 - Existence and duplication: the requested function appears once where intended; no redundant Section or CTA intent was added.
 - Structure and ownership: Definition → Instance → Breakpoint Override; full-bleed, wrapper, gutter, and component boundaries are coherent. Page root, full-bleed Section, and senior structural parents remain fluid; `max-width` belongs to the deepest valid max-width owner. A bounded-canvas exception passes only with approved intent, a separate full-viewport background owner, and narrow/wide evidence.
@@ -49,7 +51,7 @@ Use relevant headings only from:
 
 ## Close the loop
 
-Classify the result:
+Classify each requested deliverable. Mark owner responsibilities separately as `Owner` and exclude them from the agent result. Do not certify release readiness from packaging checks.
 
 - `Pass`: evidence proves the scoped contract.
 - `Fix Required`: an in-scope issue needs repair. In Repair mode batch-fix and recheck; in Audit only mode report the concrete repair without writing.
@@ -59,12 +61,11 @@ For Page-level visual work, report `Structural status` and `Visual status` separ
 
 For an active Component Requirement Contract, every applicable proof cell must end as evidenced `Pass`, explicit `Fix Required`, reasoned `Blocked` or `N/A — reason`; an unchecked or planned-only row is not completion. When the user asks to finish the current Part or complete it in one pass, do not stop after implementation while an authorized, executable checklist item remains unclassified.
 
-Update project state by responsibility:
+For authorized persistent updates, follow the [current state contract](../../../Content_Library/README.md#current-state-contract) and the owners declared in `PROJECT.md`. Use the existing inline sections or linked files. Avoid parallel records.
 
-- Current build/QA truth → `STATUS.md` (replace stale status; do not append a diary).
-- Active continuation pointer only → `RECOVERY.md`.
-- A genuinely new why-decision → `DECISIONS.md`.
-- Completed or retired implementation narrative → `HISTORY.md` or request-specific Checklist.
+- Replace current build and QA results in Current Status. Synchronize its revision and active request with Recovery.
+- Keep Recovery to the latest continuation pointer and necessary re-entry details.
+- Save new durable decisions in Decisions and completed implementation context in History or the relevant request record.
 
 Before the final response, complete [observation closeout](../../../history/workflow-observations/README.md#closeout) for eligible outcomes. Read back the saved entry and Current Status receipt in the actual knowledge repository; a Partial/Blocked implementation still needs its record.
 

@@ -25,6 +25,7 @@
 | [Custom Cursor Hover Preview](ken-studio/custom-cursor-hover-preview.md) | Reference，mixed provenance | Ken Studio Works；后续包含 AURELIA Fixed Cursor Reel 扩展 | 明确需要 Desktop pointer cursor preview、统一 Cursor Component 或固定 Reel 时；只读命中的章节 |
 | [Submit Roofing Navbar 分层组件](summit-roofing/navbar-component-architecture.md) | Reference，project-derived；结构 Verified / runtime 未验证 | Submit Roofing Navbar、三个 Menu、Text Row / Text Link / Menu Button / Button，2026-10-06 official live readback | 学习复杂Navbar的nested state ownership、Property类型、Control Reference、static/CMS重复row与三端Drawer；不直接照搬尺寸或认定runtime通过 |
 | [Scroll Reveal Text](summit-roofing/scroll-reveal-text.md) | Reference，project-derived | Submit Roofing `ScrollRevealText.tsx` 与 `/reveal-text-test`，2026-08-26 live source / instance readback | 需要让一段文字随滚动逐字符由低对比色过渡到完成色，且能接受代码组件与逐字符 DOM 成本时 |
+| [Cloth Flex](Mina_Calder/Cloth_Flex.md) · [TSX](Mina_Calder/Cloth_Flex.tsx) | Reference | Mina Calder source synced 2026-12-15. Lab Preview checked 2026-12-12 | Use for a photograph with scroll bending, pointer deformation and an optional lightbox that tracks the thumbnail while scrolling. |
 
 ## Canonical / Legacy 决策
 

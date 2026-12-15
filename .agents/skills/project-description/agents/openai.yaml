@@ -1,0 +1,4 @@
+interface:
+  display_name: "Project Description"
+  short_description: "Draft listings, Ken Studio project profiles, X and Reddit posts"
+  default_prompt: "Use $project-description to write public copy from approved features and brand voice. Include X and Reddit drafts. For full website descriptions, add the Ken Studio Web Design detail introduction and page profiles, about 90 words each. Check delivery details and character limits."

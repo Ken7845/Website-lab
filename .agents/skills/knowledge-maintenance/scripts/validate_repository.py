@@ -25,11 +25,11 @@ SKILL_NAME_RE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 REQUIRED_ROOT_FILES = (
     "AGENTS.md",
     "README.md",
-    "content-library/README.md",
-    "content-library/project-manifest-template.md",
+    "Content_Library/README.md",
+    "Content_Library/project-manifest-template.md",
     "framer/README.md",
     "framer/basic/README.md",
-    "framer/advance-design/README.md",
+    "Framer/Advanced_Design/README.md",
     "framer/checklist.md",
 )
 COMPONENT_CONTRACT_HEADING = "## Component Requirement Contract"
@@ -113,6 +113,11 @@ class Validator:
     def rel(self, path: Path) -> str:
         return path.resolve().relative_to(self.root).as_posix()
 
+    @property
+    def content_root(self) -> Path:
+        current = self.root / "Content_Library"
+        return current if current.is_dir() else self.root / "content-library"
+
     def matches(self, rel_path: str, config_key: str) -> bool:
         return any(
             fnmatch.fnmatchcase(rel_path, pattern)
@@ -177,6 +182,42 @@ class Validator:
                     f"AGENTS.md has {line_count} lines; inspect whether implementation detail leaked into the router.",
                 )
 
+    def check_framer_gate(self) -> None:
+        """Validate the active instructions only. This cannot certify a live MCP session."""
+        path = self.root / "AGENTS.md"
+        prose = "\n".join(self.prose_lines(self.read_text(path)))
+        prose = re.sub(r"<!--.*?-->", "", prose, flags=re.S)
+        sections = re.split(r"^## ", prose, flags=re.M)
+        gates = [s for s in sections[1:] if s.startswith("Live Framer Canvas Gate\n")]
+        if len(gates) != 1:
+            self.error("framer.gate.owner", path, "Expected one active Live Framer Canvas Gate.")
+            return
+        gate = gates[0]
+        checks = {
+            "Available": ("active chat", "Framer/Basic/workflows/Framer_MCP_Recovery.md", "open_project", "read_docs", "exec", "https://mcp.framer.com/mcp"),
+            "Connected": ("open_project", "project ID", "branch", "same session"),
+            "Routed": ("task mode", "framer/README.md", "read_docs"),
+            "Verified": ("fresh targeted read", "read-only", "relevant property", "read back"),
+        }
+        steps = list(re.finditer(r"^(\d+)\. \*\*(\w+):\*\* (.+)$", gate, re.M))
+        expected = list(enumerate(checks, 1))
+        if [(int(step[1]), step[2]) for step in steps] != expected:
+            self.error("framer.gate.order", path, "Missing, repeated or out-of-order MCP validation step.")
+            return
+        for step in steps:
+            # A receipt, example or later paragraph cannot replace a missing check.
+            name, paragraph = step[2], step[3]
+            for term in checks[name]:
+                if term not in paragraph:
+                    self.error("framer.gate.check", path, f"{name} lacks required evidence: {term}")
+        receipt = "tools available / project confirmed / scope routed / live readback OK"
+        tail = gate[steps[-1].end():]
+        for term in (receipt, "Blocked", "all four checks pass in the same session",
+                     "Revalidate for each task", "No bypass", "Never substitute",
+                     "@framer/agent", "does not authorize UI edits"):
+            if term not in tail:
+                self.error("framer.gate.enforcement", path, f"Missing MCP safeguard after checks: {term}")
+
     def check_policy(self) -> None:
         local_only_patterns = self.config.get("local_only_path_globs", [])
         if not isinstance(local_only_patterns, list):
@@ -185,12 +226,14 @@ class Validator:
             tracked_content_entrypoints = (
                 "content-library/README.md",
                 "content-library/project-manifest-template.md",
+                "Content_Library/README.md",
+                "Content_Library/project-manifest-template.md",
             )
             for pattern in local_only_patterns:
                 if not isinstance(pattern, str):
                     self.error("policy.invalid_globs", ".knowledge-validation.json", "Non-string local_only_path_globs pattern.")
                     continue
-                if not pattern.startswith("content-library/") or any(
+                if not pattern.startswith(("content-library/", "Content_Library/")) or any(
                     fnmatch.fnmatchcase(entrypoint, pattern)
                     for entrypoint in tracked_content_entrypoints
                 ):
@@ -212,7 +255,7 @@ class Validator:
                 if key == "skip_markdown_link_globs":
                     permitted = pattern in self.config.get("immutable_archives", {}) and not any(c in pattern for c in "*?[")
                 else:
-                    permitted = pattern in {"history/**", "content-library/**/history/**"} or (
+                    permitted = pattern in {"History/**", "history/**", "content-library/**/history/**"} or (
                         not any(c in pattern for c in "*?[") and (
                             pattern in self.config.get("immutable_archives", {}) or
                             len(self.config.get("inactive_document_reasons", {}).get(pattern, "")) >= 20
@@ -468,7 +511,7 @@ class Validator:
     def rule_target(self, source: Path, target: str) -> tuple[Path | None, str]:
         """Top-level repository paths are root-relative; ./, ../ and basenames are local."""
         top = target.split("/", 1)[0]
-        if top in {".agents", "framer", "content-library", "history", "inspiration"}:
+        if top in {"Content_Library", "Framer", "History", "Inspiration", ".agents", "framer", "content-library", "history", "inspiration"}:
             return self.resolve_link(self.root / "README.md", target)
         return self.resolve_link(source, target)
 
@@ -538,6 +581,9 @@ class Validator:
 
                     candidate, fragment = self.resolve_link(path, target)
                     location = f"{rel_path}:{line_number}"
+                    if candidate is not None and not candidate.is_relative_to(self.root):
+                        self.error("markdown.outside_root", location, f"Local target leaves repository: {target}")
+                        continue
                     if candidate is not None and self.is_local_only(candidate):
                         continue
                     if candidate is None or not candidate.exists():
@@ -594,8 +640,8 @@ class Validator:
                 "index.basic_unlisted",
             ),
             (
-                self.root / "framer" / "advance-design" / "README.md",
-                self.root / "framer" / "advance-design",
+                self.root / "Framer" / "Advanced_Design" / "README.md",
+                self.root / "Framer" / "Advanced_Design",
                 "index.advanced_unlisted",
             ),
         )
@@ -607,13 +653,18 @@ class Validator:
                 if path == index_path:
                     continue
                 rel_path = self.rel(path)
-                if rel_path not in linked:
+                # A mixed-case Git checkout can reach the same file through two spellings.
+                # Keep genuinely distinct files separate on case-sensitive volumes.
+                if rel_path not in linked and not any(
+                    target.casefold() == rel_path.casefold() and path.samefile(self.root / target)
+                    for target in linked
+                ):
                     self.error(code, path, f"Knowledge file is not linked directly from {self.rel(index_path)}.")
 
     def check_discovery(self) -> None:
-        index = self.root / "content-library/README.md"
+        index = self.content_root / "README.md"
         linked = self.local_linked_files(index)
-        for p in (self.root / "content-library").glob("*/PROJECT.md"):
+        for p in self.content_root.glob("*/PROJECT.md"):
             if self.is_local_only(p):
                 continue
             if self.rel(p) not in linked:
@@ -624,7 +675,7 @@ class Validator:
             for p in (self.root / "inspiration").rglob("*.md"):
                 if p != inspiration and self.rel(p) not in linked:
                     self.error("index.inspiration_unlisted", p, "Reference classification is missing from Inspiration index.")
-        for index in (self.root / "content-library").glob("*/checklist/README.md"):
+        for index in self.content_root.glob("*/checklist/README.md"):
             if self.is_local_only(index):
                 continue
             text = self.read_text(index)
@@ -640,10 +691,12 @@ class Validator:
                         self.error("index.ambiguous_page_owner", index, "Page table must link an exact canonical page file, not a directory.")
 
     def check_project_hygiene(self) -> None:
-        content_root = self.root / "content-library"
+        content_root = self.content_root
         manifest_exceptions = self.config.get("known_project_manifest_exceptions", {})
         overloaded = self.config.get("known_overloaded_projects", {})
 
+        if not content_root.is_dir():
+            return  # check_entrypoints already reports the missing guide and template.
         for project_dir in sorted(
             path
             for path in content_root.iterdir()
@@ -730,7 +783,7 @@ class Validator:
     def check_current_state(self) -> None:
         for project in sorted(
             path
-            for path in (self.root / "content-library").glob("*/PROJECT.md")
+            for path in self.content_root.glob("*/PROJECT.md")
             if not self.is_local_only(path)
         ):
             text = "\n".join(self.prose_lines(self.read_text(project)))
@@ -848,7 +901,7 @@ class Validator:
         return match.group(1).strip() if match else None
 
     def checklist_documents(self) -> list[Path]:
-        return [p for p in self.active_markdown() if self.rel(p).startswith("content-library/") and "/checklist/" in self.rel(p)]
+        return [p for p in self.active_markdown() if self.rel(p).startswith(("content-library/", "Content_Library/")) and "/checklist/" in self.rel(p)]
 
     def contract_sections(self, text: str, title: str) -> list[list[str]]:
         lines = self.prose_lines(text)
@@ -1047,6 +1100,7 @@ class Validator:
     def validate(self) -> None:
         self.check_policy()
         self.check_entrypoints()
+        self.check_framer_gate()
         self.check_skills()
         self.check_markdown_links()
         self.check_stale_routes()

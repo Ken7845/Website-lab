@@ -17,7 +17,7 @@ Record the task mode and source evidence. Search existing owners before creating
 | Discovery | Concrete source routes resolve; archive classifications survive direct reads | Repair links or register external/Legacy boundaries |
 | Preservation | Exact unique parameters and old evidence survive migration | Compare source and destination manually plus hashes |
 
-Use [Content Library state contract](../../../../content-library/README.md#current-state-contract) and [construction contract lifecycle](../../../../framer/basic/workflows/change-control.md#contract-lifecycle) for their schemas. Rule bodies remain in their canonical owner; callers link instead of copying them.
+Use [Content Library state contract](../../../../Content_Library/README.md#current-state-contract) and [construction contract lifecycle](../../../../framer/basic/workflows/change-control.md#contract-lifecycle) for their schemas. Rule bodies remain in their canonical owner; callers link instead of copying them.
 
 ## Forward-test and close
 

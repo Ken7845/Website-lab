@@ -1,10 +1,11 @@
 {
   "version": 1,
   "local_only_path_globs": [
-    "content-library/*/**"
+    "content-library/*/**",
+    "Content_Library/*/**"
   ],
   "inactive_text_globs": [
-    "history/**",
+    "History/**",
     ".agents/skills/design-taste/references/original-design-taste.md"
   ],
   "skip_markdown_link_globs": [],
@@ -17,8 +18,20 @@
   },
   "semantic_markdown_migrations": {
     "framer/advance-design/aurelia/text-reel.md": {
-      "destination": "framer/advance-design/aurelia/reel-relative-design.md",
+      "destination": "Framer/Advanced_Design/aurelia/reel-relative-design.md",
       "reason": "The Reel Text reference was renamed after integrating the Submit Roofing Button Arrow reel into one canonical reel-related pattern."
+    },
+    "framer/advance-design/README.md": {
+      "destination": "Framer/Advanced_Design/README.md",
+      "reason": "The previous index survives in the renamed directory with the additional Cloth Flex entry."
+    },
+    "TODO.md": {
+      "destination": "Content_Library/Website_Materials/Website-lab copy/TODO.md",
+      "reason": "The removed root file has a verified byte-identical copy in the local legacy archive. It is not an active entry point."
+    },
+    "payment-SOP.md": {
+      "destination": "Content_Library/Website_Materials/Website-lab copy/payment-SOP.md",
+      "reason": "The removed root file has a verified byte-identical copy in the local legacy archive. It is not an active entry point."
     }
   },
   "known_project_manifest_exceptions": {},
@@ -54,13 +67,13 @@
     "82vh",
     "860px",
     "Live Framer Canvas Gate",
-    "npx @framer/agent@latest setup",
-    "npx @framer/agent@latest session new",
-    "npx @framer/agent@latest exec -s",
-    "projects/<safeProjectId>/index.md",
-    "required elevated permissions",
+    "codex mcp add framer --url https://mcp.framer.com/mcp",
+    "codex mcp login framer",
+    "open_project",
+    "read_docs",
+    "tools available / project confirmed / scope routed / live readback OK",
     "Gate remains closed",
-    "Framer Agent gate receipt",
+    "Framer MCP gate receipt",
     "Browser / Playwright / Computer Use",
     "Component Requirement Contract",
     "Component contract receipt",
@@ -68,7 +81,7 @@
     "owners complete / N/A reasoned / readback planned / preview planned",
     "Visual Direction Contract",
     "Visual contract receipt",
-    "Website_Lab_V2.2.3",
+    "Website_Lab_V2.3.0",
     "Workflow Observations",
     "Later-discovered issue",
     "Workflow candidate"
@@ -76,14 +89,14 @@
   "required_path_terms": {
     "AGENTS.md": [
       "## Live Framer Canvas Gate",
-      "npx @framer/agent@latest setup",
-      "npx @framer/agent@latest session new",
-      "npx @framer/agent@latest exec -s",
-      "official `$framer` Skill",
-      "projects/<safeProjectId>/index.md",
-      "required elevated permissions",
+      "codex mcp add framer --url https://mcp.framer.com/mcp",
+      "codex mcp login framer",
+      "open_project",
+      "A documented MCP capability gap",
+      "read_docs",
+      "tools available / project confirmed / scope routed / live readback OK",
       "Gate remains closed",
-      "Framer Agent gate receipt",
+      "Framer MCP gate receipt",
       "Browser / Playwright / Computer Use",
       "## Repository writing language",
       "New or revised repository-authored prose must be written in English",
@@ -100,12 +113,12 @@
       "approved site copy"
     ],
     "README.md": [
-      "Website_Lab_V2.2.3",
+      "Website_Lab_V2.3.0",
       "project-specific Content Library workspaces local-only",
       "## Workflow Observations",
       "history/workflow-observations/"
     ],
-    "content-library/README.md": [
+    "Content_Library/README.md": [
       "## Git tracking boundary",
       "local-only working area",
       "Git is not the backup for local-only project data",
@@ -122,7 +135,7 @@
     "framer/README.md": [
       "## 0. Live Canvas Hard Gate",
       "Gate remains closed",
-      "Framer Agent gate receipt",
+      "Framer MCP gate receipt",
       "### Multi-domain primary-skill precedence",
       "Component Requirement Contract",
       "Visual Direction Contract"
@@ -145,7 +158,7 @@
       "Breakpoint Override",
       "## Platform gate",
       "Gate remains closed",
-      "Framer Agent gate receipt",
+      "Framer MCP gate receipt",
       "## Compile a Component Requirement Contract",
       "Decision / N/A reason",
       "Internal padding / hit area",
@@ -159,7 +172,7 @@
       "senior structural parent",
       "## Platform gate",
       "Gate remains closed",
-      "Framer Agent gate receipt",
+      "Framer MCP gate receipt",
       "Visual Direction Contract"
     ],
     "framer/basic/workflows/change-control.md": [
@@ -205,12 +218,12 @@
     ".agents/skills/framer-interactions/SKILL.md": [
       "## Platform gate",
       "Gate remains closed",
-      "Framer Agent gate receipt"
+      "Framer MCP gate receipt"
     ],
     ".agents/skills/framer-qa/SKILL.md": [
       "## Platform gate",
       "Gate remains closed",
-      "Framer Agent gate receipt",
+      "Framer MCP gate receipt",
       "Contract symmetry",
       "unclassified",
       "Visual-contract symmetry",
@@ -246,15 +259,15 @@
     "framer/basic/standards/marketplace-guidelines.md": [
       "Marketplace"
     ],
-    "framer/advance-design/aurelia/image-strip-number-reel.md": [
+    "Framer/Advanced_Design/aurelia/image-strip-number-reel.md": [
       "4091px × 410px",
       "2450px × 250px"
     ],
-    "framer/advance-design/aurelia/expandable-editorial-card.md": [
+    "Framer/Advanced_Design/aurelia/expandable-editorial-card.md": [
       "spring-physics 250 30 1 0s",
       "onTap"
     ],
-    "framer/advance-design/ken-studio/custom-cursor-hover-preview.md": [
+    "Framer/Advanced_Design/ken-studio/custom-cursor-hover-preview.md": [
       "spring-duration 0.52s 0.22 0s"
     ]
   },
@@ -263,12 +276,14 @@
     "AGENTS.md": [
       "framer/README.md",
       ".agents/skills/knowledge-maintenance/SKILL.md",
-      "history/workflow-observations/README.md#closeout"
+      "history/workflow-observations/README.md#closeout",
+      "Framer/README.md#template-packaging"
     ],
-    "framer/README.md": [
-      "AGENTS.md#live-framer-canvas-gate",
-      "framer/basic/standards/website-baseline.md#max-width-ownership",
-      "history/workflow-observations/README.md#closeout"
+    ".agents/skills/design-taste/SKILL.md": [
+      "AGENTS.md#live-framer-canvas-gate"
+    ],
+    ".agents/skills/project-description/SKILL.md": [
+      "AGENTS.md#live-framer-canvas-gate"
     ],
     ".agents/skills/framer-components/SKILL.md": [
       "AGENTS.md#live-framer-canvas-gate",
@@ -289,10 +304,46 @@
       "AGENTS.md#live-framer-canvas-gate",
       "framer/README.md#2-只选一个-primary-repo-skill",
       "framer/basic/standards/website-baseline.md#max-width-ownership",
-      "history/workflow-observations/README.md#closeout"
+      "history/workflow-observations/README.md#closeout",
+      "Framer/Basic/workflows/Template_Packaging.md",
+      "Content_Library/README.md#current-state-contract"
     ],
-    "framer/checklist.md": [
-      "history/workflow-observations/README.md#closeout"
+    "Framer/Basic/workflows/Template_Packaging.md": [
+      "AGENTS.md#live-framer-canvas-gate",
+      ".agents/skills/project-description/SKILL.md",
+      "Framer/Basic/workflows/preflight-audit.md",
+      "Framer/Basic/standards/marketplace-guidelines.md#quality-review",
+      "Framer/Basic/standards/marketplace-guidelines.md#release-inventory",
+      "Content_Library/README.md#current-state-contract",
+      "History/workflow-observations/README.md#closeout",
+      "Framer/Basic/standards/layer-naming.md#packaging-review",
+      "Framer/Basic/workflows/preflight-audit.md#template-seo",
+      "Framer/Basic/workflows/Template_Guides.md",
+      "Framer/Basic/workflows/Template_Guides.md#optional-framer-agent-template",
+      "Inspiration/portfolio/Template_Packaging_Examples.md"
+    ],
+    "Framer/README.md": [
+      "AGENTS.md#live-framer-canvas-gate",
+      "Framer/basic/standards/website-baseline.md#max-width-ownership",
+      "history/workflow-observations/README.md#closeout",
+      "Framer/Basic/workflows/Template_Packaging.md",
+      ".agents/skills/framer-qa/SKILL.md"
+    ],
+    "Framer/checklist.md": [
+      "AGENTS.md#live-framer-canvas-gate",
+      "history/workflow-observations/README.md#closeout",
+      "Framer/Basic/workflows/Template_Packaging.md",
+      "Framer/Basic/standards/layer-naming.md#packaging-review",
+      "Framer/Basic/workflows/preflight-audit.md#template-seo",
+      "Framer/Basic/workflows/Template_Guides.md#acceptance"
+    ],
+    "Framer/Basic/workflows/Template_Guides.md": [
+      "Framer/Basic/workflows/Template_Packaging.md",
+      "Framer/Basic/workflows/image-workflow.md",
+      "Inspiration/portfolio/Template_Packaging_Examples.md"
+    ],
+    "Inspiration/README.md": [
+      "Inspiration/portfolio/Template_Packaging_Examples.md"
     ]
   }
 }

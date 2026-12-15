@@ -9,11 +9,21 @@ Use design judgment as a context-sensitive lens, not as a replacement design sys
 
 ## Authority order
 
+For live Framer inspection, first follow the [Live Framer Canvas Gate](../../../AGENTS.md#live-framer-canvas-gate). A review of supplied references alone makes no claim about the live project.
+
 Apply this order whenever sources disagree:
 
 Apply [AGENTS authority by question](../../../AGENTS.md#权威优先级): user authorization governs allowed change; approved direction governs intent; targeted current implementation proves existence; approved sources govern facts; platform hard constraints govern feasibility. Inspiration and history do not override these authorities.
 
 Existing approved choices may legitimately include Inter, a custom cursor, a fixed light editorial system, or a deliberate dark transition. Never overturn them merely because a generic preference in the archived source says otherwise.
+
+## Essential design rule
+
+Let the title and the work speak for themselves. Apply this to every page, section, component, state and editor guide. Omit decorative eyebrows, chips, numbered kickers, redundant subtitles and small sentences that repeat the title, describe the layout or explain a design choice.
+
+Before adding a line, ask what the reader would lose without it. Keep distinct facts, useful actions, field labels, warnings, accessibility text and necessary instructions. If removing the line changes nothing for the reader, leave it out. Resolve the spacing in the layout. Preserve approved content outside the requested edit scope.
+
+Check before drafting and again in the rendered design. The archived reference’s eyebrow limits never justify adding one.
 
 ## Design read
 

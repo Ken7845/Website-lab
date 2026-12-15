@@ -14,6 +14,62 @@
 
 # 核心原则
 
+## Name format
+
+Use Title Case with single spaces (`Abc Abc`) for stack, frame, and component display names in Framer. Capitalize the first letter of each word, as in `Gallery Grid`, `Hero Image`, and `Project Card`. Preserve the exact `elementId` when a frame is a scroll target.
+
+## Device and slot names
+
+Use `D`, `T` and `P` for Desktop, Tablet and Phone in editor breakpoint and component variant names. Read the Canvas first. Confirm device families from widths, active instances and state transitions. Keep existing numeric sequences such as `D1`, `T1`, `P1` aligned across devices. Preserve distinct states such as `D00` and `D0`. A device-independent sequence may use `1`, `2`. Keep functional distinctions such as `D Open`, `D Folded`, `Loading` and `Error`. Leave gesture inheritance intact.
+
+For repeated image stacks, use the stable slot number from the image control or interaction target. In a static group without bindings, number siblings in their authored order starting at 1. Restart in each independent group. A replacement photo should still fit the name. Keep useful roles such as `Cover Image` or `Portrait` for distinct slots. Preserve scroll IDs and existing anchor names. Captions and alt text describe the actual content separately.
+
+## Packaging review
+
+An editor name should help a buyer find the next edit. The shortest unambiguous role wins. The longer names below illustrate isolated layers. Suffixes such as Stack, Row, Section or Frame are optional when the parent already supplies that information. A layout can change direction on a phone while keeping its purpose. These are Website_Lab conventions.
+
+| Observed context | Better display name | Why |
+|---|---|---|
+| Stack of a series title, year and category | Series Details | The same name works when the row becomes a column. |
+| Stack of previous and next actions inside Gallery | Controls | The parent already identifies the gallery. |
+| Frame clipping a photograph while its content moves | Image Viewport | Identifies the crop boundary. The nested item can be Photograph. |
+| Frame containing a clickable CMS result | Series Card | The component stays meaningful after an item changes. |
+| Two adjacent images under Story | Opening Photograph and Closing Photograph | A buyer can locate either image by function. |
+| Two unnamed columns under Work | Inspect bindings first | Use Featured and Archive only if the content really has those roles. A layout-only pair can use stable ordinal labels if needed. |
+
+Example of a compact outline for an editorial template, independent of the site's HTML structure.
+
+```text
+Work
+  Series Grid
+    Series Card
+      Image Viewport
+        Cover Image
+      Series Details
+        Series Title
+        Year
+  Gallery
+    Photograph
+    Controls
+      Previous
+      Next
+```
+
+For packaging, verify three scopes separately before marking stack and frame naming complete.
+
+- **Web pages.** Traverse each page and breakpoint. Check local stacks, frames and instance overrides.
+- **Design Pages.** Expand every board through its deepest nested stacks, including guide steps, illustration groups, demos and table rows. Use the task as the parent name. For example, `Cover Image → Screenshots → Image 1` shows three separate layers. Number image siblings in order within each group. Verify the saved tree for blank, generic or duplicate sibling names and punctuation in display names.
+- **Components.** Enumerate every local component definition, including nested components and those absent from the current page. Inspect its internal stacks and frames across all variants, including hidden layers and device-specific overrides. An instance name on a page cannot prove the definition is organized. Keep external library and code internals outside a Canvas rename.
+
+Apply the [device and slot rules](#device-and-slot-names) in all three scopes. Check that replacing any photo would leave its stack name accurate. Count shared source edits once. Read back every variant after the source edit. Explicit overrides may keep the old photo name even when they matched the primary before editing. Correct stale labels and preserve intentional differences. Flag inaccessible definitions as unverified. A page-only check cannot earn a package-wide naming Pass.
+
+1. Read the section with its parent, siblings, active variants and breakpoints. Determine which names are inherited. A missing explicit name may display the component name in the editor. Review before classifying it as a defect.
+2. Review the collapsed outline, then locate a buyer edit. Flag defaults, duplicate sibling labels, misleading names and old demo names. A CMS list may repeat one named definition. Do not rename generated rows individually.
+3. Protect targets and bindings before batching edits. For `scrollTargetEnabled`, keep the exact `elementId` and flag any existing mismatch. Check name-based code, selectors and variant switches. Keep paths, slugs, component controls, CMS fields, styles and accessibility labels outside a display-name repair.
+4. During an audit report the owner path, proposed name, reason and protected dependencies. During authorized cleanup edit the owning definition or local override, then read back the changed path and dependencies. Recheck affected links and interactions. Update matching guide instructions. A second pass should require no more renames.
+
+Compare [Framer's Tidy Up guidance](https://www.framer.com/skills/tidy-up) and [component library organization](https://www.framer.com/help/articles/best-practices-for-setting-up-a-component-library/). Asset folder conventions are separate from layer display names. Cleanup advice does not authorize deletion.
+
 ## 0. 简洁、清楚、有区分度
 
 Layer 名称应使用“在当前父级语境中仍能准确定位”的最短表达。
@@ -174,9 +230,7 @@ Home Page
 
 # Section 命名规则
 
-Section 是页面主要内容区域。
-
-格式：
+Use the topic by itself when it is clear. For a standalone section that benefits from an explicit type, use the following pattern.
 
 ```
 内容主题 + Section
@@ -328,7 +382,7 @@ Hero Section
 
 # Frame 命名规则
 
-Frame 通常用于：
+Use an explicit Frame suffix only if it helps distinguish the layer from its contents. Common responsibilities include the following.
 
 - 图片区域
 - 卡片区域
@@ -468,16 +522,7 @@ Book Now Button
 
 # Image 命名规则
 
-不要：
-
-```
-Image
-
-Image 1
-```
-
-
-使用：
+Use [numbered slots](#device-and-slot-names) for interchangeable photos. For example, `Photo Strip → Image 1` stays accurate when a buyer replaces the photograph. Avoid naming a stack after a demo title, filename, subject or location. Use a role when a single image has a distinct purpose.
 
 ```
 Hero Background Image
@@ -570,21 +615,16 @@ Grid 2
 
 # Component 命名规则
 
-Component 使用 PascalCase。
+Use the [name format](#name-format) for Framer component display names.
 
+Examples
 
-Examples:
-
-```
-NavigationBar
-
-HeroSection
-
-ProductCard
-
-GalleryGrid
-
-FooterSection
+```text
+Navigation Bar
+Hero Section
+Product Card
+Gallery Grid
+Footer Section
 ```
 
 
@@ -595,9 +635,11 @@ Button / Primary
 
 Button / Secondary
 
-Hero / Desktop
+Hero / D1
 
-Hero / Mobile
+Hero / T1
+
+Hero / P1
 ```
 
 

@@ -1,6 +1,6 @@
 ---
 name: framer-interactions
-description: "Secondary repository reasoning for native Framer motion and interaction: Variants, Overlays, Lightbox, menus, cursor previews, scroll effects, transitions, and reduced motion. Use when the main risk is trigger/target routing, motion responsibility, pointer versus touch behavior, or advanced interaction fidelity. For live Canvas work, first complete official $framer setup, session, and project task-map routing; this Skill never replaces the platform connection. Do not use for static layout-only changes or final QA."
+description: "Secondary repository reasoning for native Framer motion and interaction: Variants, Overlays, Lightbox, menus, cursor previews, scroll effects, transitions, and reduced motion. Use when the main risk is trigger/target routing, motion responsibility, pointer versus touch behavior, or advanced interaction fidelity. For live Canvas work, complete the official Framer MCP Canvas Gate; this Skill never replaces the platform connection. Do not use for static layout-only changes or final QA."
 ---
 
 # Framer Interactions
@@ -9,7 +9,7 @@ Use the smallest native pattern that communicates hierarchy, story, feedback, or
 
 ## Platform gate
 
-First use the [Framer dispatcher](../../../framer/README.md#2-只选一个-primary-repo-skill), including its ownership precedence and task mode. For live reads or writes, complete the canonical [Live Framer Canvas Gate](../../../AGENTS.md#live-framer-canvas-gate); **Gate remains closed** until its evidence is complete. Show the **Framer Agent gate receipt** before implementation. This Skill supplies reasoning, not a platform connection. Repository-only work skips connection.
+Use the [Framer dispatcher](../../../framer/README.md#2-只选一个-primary-repo-skill) to confirm task mode and primary ownership. For live reads or writes, follow the canonical [Live Framer Canvas Gate](../../../AGENTS.md#live-framer-canvas-gate). The gate remains closed if required evidence is missing. Show the Framer MCP gate receipt before implementation. This Skill guides project work. Repository-only work skips the live connection.
 
 ## Audit the existing behavior
 
@@ -51,6 +51,6 @@ Use Custom Code only when native Framer cannot satisfy the approved interaction 
 - Native selection, motion, overlay, and Lightbox details: relevant headings in [motion-design.md](../../../framer/basic/patterns/motion-design.md)
 - Fast pattern decision: [pattern-recipes.md](../../../framer/basic/patterns/pattern-recipes.md)
 - Navbar drawer and relative menu: [navbar-footer.md](../../../framer/basic/patterns/navbar-footer.md)
-- A specific advanced device: select one document through [advance-design/README.md](../../../framer/advance-design/README.md)
+- A specific advanced device: select one document through [Advanced_Design/README.md](../../../framer/Advanced_Design/README.md)
 - Any screenshot, Gallery image, crop, or cursor-preview asset: read [image-workflow.md](../../../framer/basic/workflows/image-workflow.md) before viewing
 - Marketplace interaction replacement stress: [marketplace-guidelines.md](../../../framer/basic/standards/marketplace-guidelines.md)

@@ -36,6 +36,42 @@ class KnowledgeRegressionTests(unittest.TestCase):
     def request(self, text):
         return self.write("content-library/fixture/checklist/request.md", text)
 
+    def test_live_gate_requires_active_ordered_checks_before_receipt(self):
+        source = (Path(__file__).resolve().parents[4] / "AGENTS.md").read_text(encoding="utf-8")
+        self.write("AGENTS.md", source)
+        self.assertEqual(self.check("check_framer_gate"), [])
+        available, connected, routed, verified = [
+            next(line for line in source.splitlines() if line.startswith(f"{i}. **{name}:"))
+            for i, name in enumerate(("Available", "Connected", "Routed", "Verified"), 1)
+        ]
+        for original, replacement, code in [
+            (available, "```md\n" + available + "\n```", "order"),
+            (connected, "<!-- " + connected + " -->", "order"),
+            (connected + "\n" + routed, routed + "\n" + connected, "order"),
+            (verified, verified + "\n" + verified, "order"),
+            (verified, "4. **Verified:** OAuth enabled.\n\n" + verified[3:], "check"),
+            ("## Live Framer Canvas Gate", "## Old Gate", "owner"),
+            ("Revalidate for each task", "Reuse the previous receipt", "enforcement"),
+            ("https://mcp.framer.com/mcp", "https://example.org/mcp", "check"),
+            ("Framer/Basic/workflows/Framer_MCP_Recovery.md", "unreachable.md", "check"),
+            ("does not authorize UI edits", "permits UI edits", "enforcement"),
+        ]:
+            with self.subTest(case=code, change=replacement[:30]):
+                self.write("AGENTS.md", source.replace(original, replacement, 1))
+                self.assertIn("framer.gate." + code, self.check("check_framer_gate"))
+
+    def test_basic_index_mixed_case_must_refer_to_the_same_file(self):
+        self.write("framer/basic/README.md", "[Guide](../../Framer/Basic/Guide.md)\n")
+        guide = self.write("framer/basic/Guide.md", "# Guide\n")
+        alias = self.root / "Framer/Basic/Guide.md"
+        if not alias.exists():
+            self.write("Framer/Basic/Guide.md", "# Other guide\n")
+        expected = [] if guide.samefile(alias) else ["index.basic_unlisted"]
+        self.assertEqual(self.check("check_index_coverage"), expected)
+        self.write("framer/basic/Unlisted.md", "# Another source\n")
+        self.assertEqual(self.check("check_index_coverage").count("index.basic_unlisted"),
+                         len(expected) + 1)
+
     def test_inline_missing_rule_is_rejected(self):
         self.write("AGENTS.md", "Follow `framer/missing.md#scope`.\n")
         self.assertIn("route.inline.missing_source", self.check("check_inline_routes"))
@@ -203,3 +239,45 @@ class KnowledgeRegressionTests(unittest.TestCase):
         v = MODULE.Validator(self.root, self.config, True)
         self.assertEqual(v.reachable_markdown("AGENTS.md"), {"AGENTS.md", "framer/README.md"})
         self.assertEqual(v.findings, [])
+
+class PackagingRouteTests(unittest.TestCase):
+    def setUp(self):
+        sandbox = tempfile.TemporaryDirectory()
+        self.addCleanup(sandbox.cleanup)
+        self.root = Path(sandbox.name).resolve()
+
+    def test_package_cannot_lose_the_description_handoff(self):
+        workflow = "Framer/Basic/workflows/Template_Packaging.md"
+        skill = ".agents/skills/project-description/SKILL.md"
+        for path in (workflow, skill):
+            target = self.root / path
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.touch()
+        config = {"required_routes": {workflow: [skill]}}
+        for link, expected in (("", ["route.required_missing"]),
+                               ("[copy](../../../.agents/skills/project-description/SKILL.md)", [])):
+            (self.root / workflow).write_text(link)
+            validator = MODULE.Validator(self.root, config, True)
+            validator.check_required_routes()
+            self.assertEqual([f.code for f in validator.findings], expected)
+
+    def test_current_library_keeps_entrypoints_and_isolates_local_projects(self):
+        guide = self.root / "Content_Library/README.md"
+        project = guide.parent / "Example/PROJECT.md"
+        project.parent.mkdir(parents=True)
+        guide.touch()
+        project.touch()
+        config = {"local_only_path_globs": ["Content_Library/*/**"]}
+        validator = MODULE.Validator(self.root, config, True)
+        self.assertEqual(validator.markdown_files(), [guide])
+        validator.check_policy()
+        self.assertEqual(validator.findings, [])
+        config["local_only_path_globs"] = ["Content_Library/**"]
+        validator.check_policy()
+        self.assertIn("policy.local_only_scope", [f.code for f in validator.findings])
+
+    def test_outside_link_reports_error_instead_of_crashing(self):
+        (self.root / "README.md").write_text("[missing](../outside.md)")
+        validator = MODULE.Validator(self.root, {}, True)
+        validator.check_markdown_links()
+        self.assertEqual([f.code for f in validator.findings], ["markdown.outside_root"])

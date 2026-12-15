@@ -4,21 +4,19 @@
 
 ## 0. Live Canvas Hard Gate
 
-完整连接协议只由 [AGENTS — Live Framer Canvas Gate](../AGENTS.md#live-framer-canvas-gate) 维护。本 router 和仓库 Skills 不复制平台命令。
-
-真实 Canvas 读取、审计或写入必须先完成该 Gate；official `$framer` Skill 和动态 task map 提供当前能力。**Gate remains closed** 时停止 Canvas 判断；Browser / Playwright / Computer Use fallback 仍须符合 canonical Gate 的明确授权条件。正式实施前显示 **Framer Agent gate receipt**。纯仓库文档、规划和知识维护跳过连接。
+Apply the [Live Framer Canvas Gate](../AGENTS.md#live-framer-canvas-gate) to every live Framer task, including audits, continuations and work outside the Canvas. Show the Framer MCP gate receipt before proceeding. The gate remains closed if any evidence is missing. For missing tools or a stale connection, follow [MCP recovery](../Framer/Basic/workflows/Framer_MCP_Recovery.md) in the current chat and repeat the gate. Both routes use the official Framer MCP. Repository-only planning and maintenance skip the live connection.
 
 ## 1. 先 Inspect / Reconcile
 
 任何写入前先确认：
 
 1. 当前任务的项目、页面、Part、授权范围和 task mode：Audit only / Repair / Build / Publish。按 [authorization table](basic/workflows/change-control.md#authorization-and-task-mode) 判定；Audit only 不写 Canvas，发现修复项只报告。
-2. 当前项目 `content-library/<project>/PROJECT.md`。只有任务正在恢复中断状态时再读 `RECOVERY.md`；通过 PROJECT 的 active pointer 读取当前页面 / 请求合同，不猜测最新日期文件。
+2. Open the local project manifest using the Content Library path in [AGENTS](../AGENTS.md). Consult the linked Recovery owner when resuming work or synchronizing release records. Follow the manifest’s active pointer to the page or request contract.
 3. 用户本轮要求是新增、校正还是明确覆盖旧要求；连续修改按 [`basic/workflows/change-control.md`](basic/workflows/change-control.md) 建立约束锁。
 4. 当前真实结构与最后成功状态；中断任务先恢复，不根据聊天记忆重做。
-5. 当前结论的证据来源是 Framer Agent targeted readback、明确标注的 UI fallback，还是尚未验证；只有第一种可直接写为 Verified Canvas current state。
+5. Identify the source of each finding. Keep targeted Framer MCP readback, supplemental runtime observations and unverified findings separate.
 
-官方 `$framer` Skill 负责平台连接与能力入口，不计入下面的“一个主要仓库 Skill”。仓库不再维护平行的 `agent-connection.md`。
+Use the active MCP tool descriptions for platform capabilities. This dispatcher owns the choice of primary repository Skill.
 
 ## 2. 只选一个 Primary Repo Skill
 
@@ -43,7 +41,7 @@ Link / Copy / Metadata / Naming 小修按被改对象的责任选 primary；复�
 - 新建、复制或重构可复用 Component 时，`framer-components` 优先；即使它同时是 Accordion、Hover Row 或 Responsive Card，也先确立 Definition / Instance / Breakpoint 责任。
 - 已成立 Component 的合同不变，只修改 trigger、target、transition、Overlay 或 motion 时，才以 `framer-interactions` 为 primary。
 - 不涉及可复用 Component 责任的 Page / Section 构图、Stack / Grid 或断点变换，以 `framer-layout-responsive` 为 primary。
-- 其他命中域记为 secondary concerns，只读 task map 指向的小节或 Reference；不为一个组件人为切成四个并行 Skills。
+- Treat other relevant domains as secondary concerns. Read only the applicable references and MCP tool descriptions for those operations.
 
 新 Page、重大 Section 重构、多页面差异化，或以“换一种 / different layout”为主要目标时，先用 `design-taste` 编译 **Visual Direction Contract**，再切换到负责 Canvas 结构的一个 primary implementation Skill。这个前置方向阶段不等于同时加载两个建设 Skills；`design-taste` 决定 Preserve / Transform / Avoid、Sibling-page delta、Colour rhythm 与 Asset map，`framer-layout-responsive` 或其他 primary Skill 只实现已 Ready 的合同。
 
@@ -63,7 +61,7 @@ Link / Copy / Metadata / Naming 小修按被改对象的责任选 primary；复�
 
 长篇 Prompt 的逐字 Checklist 与确认 Gate 是实施前例外；普通小修、审阅、诊断或已确认 Part 不因此暂停。
 
-Context Compaction 或 Session 恢复后，重新读取 official `$framer` Skill 及 task-map 行、当前 `PROJECT.md`、请求 Checklist、primary repo Skill，以及 active Component Requirement Contract / Visual Direction Contract；通过同一 session 的 targeted readback 确认后再续写，不从压缩摘要重建责任。
+After context compaction or interruption, reread the current `PROJECT.md`, request checklist, primary Skill, and any active Component Requirement or Visual Direction Contract. Repeat the live gate before resuming Framer work.
 
 ## 4. Implement 后再进入 Checklist / QA
 
@@ -82,9 +80,13 @@ Checklist 不是开工前的全量教材。完成一个明确 Part 后：
 - 实施后的 evaluator：[`checklist.md`](checklist.md) 与 `framer-qa`。
 - 有实际建设结果或可复用失败的 Part，在最终回复前执行 [observation closeout](../history/workflow-observations/README.md#closeout)，包括 Partial / Blocked 的已实施结果；不等待用户提醒。
 - Page / Website 报告完成前：读取 [`basic/workflows/preflight-audit.md`](basic/workflows/preflight-audit.md)。
-- Marketplace 项目：在普通 Baseline 通过后追加 [`basic/standards/marketplace-guidelines.md`](basic/standards/marketplace-guidelines.md)。
+- For a Marketplace release, continue through [template packaging](#template-packaging).
 - 图片或截图开始前：先读取 [`basic/workflows/image-workflow.md`](basic/workflows/image-workflow.md) 的视觉预算、驻留检查和失败降级。
+
+## Template packaging
+
+For template packing, Marketplace readiness, release preparation or a buyer handoff, choose [framer-qa](../.agents/skills/framer-qa/SKILL.md) as the primary evaluator and follow [Template packaging](Basic/workflows/Template_Packaging.md). For routine packaging, verify the requested deliverables in §16 and close with §18. Keep [owner responsibilities](Basic/workflows/Template_Packaging.md#owner-responsibilities) separate from website QA or a delegated release review. Description-only work goes directly to [project-description](../.agents/skills/project-description/SKILL.md). Editing the shared rules goes through [knowledge-maintenance](../.agents/skills/knowledge-maintenance/SKILL.md).
 
 ## 5. Advanced Design
 
-只有当前交互或组件确实命中高级装置时，才进入 [`advance-design/README.md`](advance-design/README.md) 选择一个 Pattern。项目精确参数是 provenance，不是全站默认值；Legacy 文档为零损保留，不作为新任务首选入口。
+For advanced interactions, choose the relevant pattern in [Advanced Design](Advanced_Design/README.md). Treat project settings as examples. Use a Canonical reference first when one exists and keep Legacy documents intact.

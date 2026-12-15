@@ -132,7 +132,7 @@ Page / Layout Template → Navbar instance（placement、width、route configura
 - Desktop可用hover打开与row反馈；Tablet支持pointer feedback但disclosure默认应有click/tap路径；Phone用tap打开与press反馈。**反馈trigger与持久state trigger分别设计**，项目明确要求优先。
 - Root-wide disclosure tap容易和child link/Row Event交互；Preview检查event传播、nested group与真实导航，若发生冲突把toggle收窄到header。Pointer dropdown检查trigger→panel的间隔是否导致提前dismiss；不能仅凭show/dismiss配置报runtime Pass。
 
-结构学习的精确实例见 [Submit Roofing Navbar architecture](../../advance-design/summit-roofing/navbar-component-architecture.md)（Reference；结构已验证，runtime未验证）。它展示层级与Properties，精确尺寸、色彩和待核对项留在例子中，不作为本指南默认。
+结构学习的精确实例见 [Submit Roofing Navbar architecture](../../Advanced_Design/summit-roofing/navbar-component-architecture.md)（Reference；结构已验证，runtime未验证）。它展示层级与Properties，精确尺寸、色彩和待核对项留在例子中，不作为本指南默认。
 
 ## 3. Footer 要求
 
@@ -159,7 +159,7 @@ Footer 不只是展示 Brand，还要帮助用户继续浏览、联系和行动�
 
 ## 4. Component 与 Variant 规则
 
-- Component 使用 PascalCase，例如 `Navbar`、`Footer`、`PrimaryButton`。
+- Follow the [Framer component naming standard](../standards/layer-naming.md#name-format), with names such as `Navbar`, `Footer`, and `Primary Button`.
 - Layer 使用语义化名称，例如 `Navigation Links Row`、`Footer Visit Information`。
 - 禁止保留 `Frame`、`Stack 1`、`Text 2` 等默认名称。
 - 创建 Component 后必须回到页面实例检查 Variant、链接、hover、尺寸和响应式控制。

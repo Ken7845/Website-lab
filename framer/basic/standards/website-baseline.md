@@ -78,7 +78,7 @@ Baseline 必须在首次搭建阶段进入 Definition of Done，不能等到最�
 - Body Large
 - Body
 - Caption
-- Eyebrow / Label
+- Functional labels where needed. Follow the [essential design rule](../../../.agents/skills/design-taste/SKILL.md#essential-design-rule).
 - Button Label
 
 最小 Color Styles / Variables：

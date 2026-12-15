@@ -34,7 +34,7 @@
 
 当用户一次提交包含多个明确分点、会影响同一项目后续 Canvas、页面、组件、素材、排版或交互工作的长篇 Prompt 时，必须在任何正式建设操作前执行：
 
-1. 页面长期 Checklist 与某次具体 Prompt 的工作 Checklist 必须分开。先在 `content-library/<project>/checklist/` 中找到当前页面的长期 Checklist；再在 `checklist/<page-slug>/` 建立该次工作的语义明确文件。没有该页面子文件夹时先创建，不能把请求级 Checklist 混入页面长期 Checklist，也不建立平行聊天日志。
+1. Keep the standing page checklist and the request checklist in separate files. Locate the standing checklist under `content-library/<project>/checklist/`, then store the request in a descriptively named file in the page subfolder. Use its established path or create it with the repository naming convention, for example `checklist/Private_Dining/`. Record the request there once.
 2. 将用户 Prompt 的每一个要求逐字写入该 Checklist；不得省略、合并、摘要或以“同上”等方式简化原始要求。
 3. 可以在每一条原始要求下补充更具体的执行判定、风险、依赖、验收项和建议顺序，但不得改变、削弱或替代用户原话。
 4. 完成写入和回读，按上表判断建设授权。已明确授权原 Scope 时继续；只有方案/准备授权时展示具体合同并等待确认，确认前不开始正式建设。
@@ -139,18 +139,18 @@ content-library/<project>/
 ├── RECOVERY.md          # complex projects; one latest checkpoint
 └── checklist/
     ├── README.md
-    ├── home.md
-    ├── about.md
-    ├── menu.md
-    ├── contact.md
-    └── <other-page-slug>.md
+    ├── Home.md
+    ├── About.md
+    ├── Menu.md
+    ├── Contact.md
+    └── Private_Dining.md
 ```
 
-- 一个正式页面对应一个 canonical page contract；索引声明其精确路径。推荐平铺 page-slug.md，已有嵌套路径可以原处保留。
-- 文件名使用页面 slug 的 kebab-case，例如 `private-dining.md`。
+- Give each page one canonical page contract and link its exact path from the index. Prefer placing new page contracts directly under `checklist/`. Retain existing nested paths.
+- Follow the [repository file naming convention](../../../AGENTS.md) for new checklist files and page subfolders. For example, use `Private_Dining.md` and `Private_Dining/` for a page whose URL is `/private-dining`.
 - `README.md` 是索引和共享工作流，不代替页面文件。
 - 不把 Checklist 放在临时工作区、发布目录、图片目录、聊天导出目录或项目目录之外。
-- PROJECT 链接 Checklist 索引；索引逐页链接唯一 page contract 并回链 PROJECT 与实际 Status / Decisions / Recovery owner。request 文件放 page-slug 子目录，不能代替长期页面 owner。
+- Link the checklist index from `PROJECT.md`. In the index, link each canonical page contract and link back to `PROJECT.md` and the active Status, Decisions, and Recovery owners. Keep request files in the corresponding page subfolder and maintain the standing page contract separately.
 
 ### README.md 必须包含
 

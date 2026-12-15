@@ -30,7 +30,7 @@ framer/basic/
 | [`patterns/buttons.md`](patterns/buttons.md) | Button Fit / Fit、Padding 所有权、Link 边界、Small / Hover Variant |
 | [`patterns/navbar-footer.md`](patterns/navbar-footer.md) | Shell选择、Navbar / Menu / Row责任、Properties / nested Events、static/CMS dropdown、Tablet/Phone Drawer；精确项目例子由该文条件链接 |
 | [`patterns/motion-design.md`](patterns/motion-design.md) | Motion、Hover、Overlay、Lightbox 与 Row 状态；只读当前 Pattern 章节 |
-| [`../advance-design/README.md`](../advance-design/README.md) | 当前任务明确命中高级原生组件或交互装置时，选择一个 Canonical Pattern |
+| [`../Advanced_Design/README.md`](../Advanced_Design/README.md) | 当前任务明确命中高级原生组件或交互装置时，选择一个 Canonical Pattern |
 
 ## Workflows：按风险读取
 
@@ -40,9 +40,11 @@ framer/basic/
 | [`workflows/build-checklist.md`](workflows/build-checklist.md) | 新建 Section / Page / Website 或多 Part 实施顺序；不作为纯 Rename / Link 修复的前置全文 |
 | [`workflows/token-saving.md`](workflows/token-saving.md) | Targeted read、Definition / Instance / Breakpoint 分层、批量写入、宽度所有权、Session / Recovery |
 | [`workflows/image-workflow.md`](workflows/image-workflow.md) | **任何素材选择、复用、上传、放置、裁切，本地查看、Framer 截图或 Preview 截图之前**；叙事角色、重复控制、视觉预算、驻留、联系表、失败降级 |
+| [In-template guides](workflows/Template_Guides.md) | Build or check the Design System and Getting Started boards. Include project skills and a walkthrough only for an Agent Template. |
+| [Template packaging](workflows/Template_Packaging.md) | Prepare the requested template deliverables and records. Separate agent checks from owner release work. |
 | [`workflows/preflight-audit.md`](workflows/preflight-audit.md) | 实施完成后的 Page / Website Preflight 与交付报告，不是开工教材 |
 
-仓库不再维护平行的 Agent connection 文档。需要真实 Framer 连接时，先运行 `npx @framer/agent@latest setup`，完成后加载已安装的官方 `framer` Skill。
+For live project access, follow the [Live Framer Canvas Gate](../../AGENTS.md#live-framer-canvas-gate). If tools are missing or stale, use [MCP recovery](../../Framer/Basic/workflows/Framer_MCP_Recovery.md).
 
 ## Primary Skill 与 Reference 路由
 

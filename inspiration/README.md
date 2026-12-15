@@ -4,6 +4,7 @@ Inspiration saves reference-site signals and retrospective design principles. It
 
 | Reference | Classification | Route |
 |---|---|---|
+| Framer portfolio packaging | Editor observations, public guides and Marketplace comparisons | [Study](portfolio/Template_Packaging_Examples.md) |
 | Apple | Product reference study | [Study](products/apple/inspiration.md) |
 | Balkan Bakery | Restaurant reference study | [Study](restaurant/balkan-bakery/inspiration.md) |
 | Masayoshi | Restaurant reference study; retained legacy filename spelling | [Study](restaurant/masayoshi/insipiration.md) |

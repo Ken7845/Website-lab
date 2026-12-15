@@ -1,0 +1,59 @@
+# Template packaging
+
+Use this workflow when preparing a Framer Marketplace template, auditing a package or resuming a release. Start at the [dispatcher](../../README.md#template-packaging). A page fix, ordinary site handoff or description-only request stays on its own route.
+
+## Choose the scope
+
+| Request | Work to perform |
+|---|---|
+| Audit or readiness check | Use `framer-qa` and report gaps. Write a report only where requested. Leave the site and project records unchanged unless separately authorized. |
+| Prepare the package | Produce the requested deliverables and synchronize the authorized project records. Continue independent work when evidence is missing. Follow explicit exclusions, including deferred copy. |
+| Repair | Route each authorized defect through the [dispatcher](../../README.md#2-只选一个-primary-repo-skill). Recheck the edited properties and refresh affected text. Flag changed screenshot needs for the owner. |
+| Publish or submit | Follow [authorization and task mode](change-control.md#authorization-and-task-mode). Verify the exact version, destination and approval separately for site publication and Marketplace submission. |
+
+A repository-only request uses dated records. For any live inspection use the [Canvas gate](../../../AGENTS.md#live-framer-canvas-gate). Packaging alone grants no permission to change the site, remove drafts, incur charges, contact others or publish.
+
+## Agent responsibilities
+
+For routine packaging, use the rows requested for this project. For an authorized guide layout change, use [framer-layout-responsive](../../../.agents/skills/framer-layout-responsive/SKILL.md) for implementation and [framer-qa](../../../.agents/skills/framer-qa/SKILL.md) to verify the resulting guide. Verify the agent’s own work and keep owner duties separate. The project’s current Canvas governs implementation details. Use dated records when live access is unavailable and label the limitation.
+
+| Agent work | Evidence for completion |
+|---|---|
+| [Text SEO](preflight-audit.md#template-seo) | Read back site defaults, page overrides, CMS title and description variables, intended search visibility and affected headings. Check distinct records for missing values and duplication. Separate draft values from live output. |
+| [Image alt text](preflight-audit.md#template-seo) | The agent writes, applies and verifies image alternatives as part of draft SEO. Check page images, component defaults and overrides, CMS fields and galleries. Preserve artwork, bindings and responsive inheritance. Record intentional decorative uses separately from missing text. |
+| [Spelling and copy proof](preflight-audit.md#template-seo) | Proofread visitor copy, CMS samples, component labels and guide instructions. Fix clear spelling errors, preserve proper names and approved terms, and recheck affected variants. |
+| [Stack and frame naming](../standards/layer-naming.md#packaging-review) | Check web pages, local components and nested Design Page layers separately. Apply [D, T, P and numbered slots](../standards/layer-naming.md#device-and-slot-names) to breakpoints, repeated variants and replaceable image stacks. Verify every inherited label and local override, including hidden states. Preserve scroll IDs, bindings and state targets. |
+| [Component and style library organization](../standards/layer-naming.md#packaging-review) | Keep all component category folders inside one Assets folder named `Component`. Keep primary text styles in `Text` and primary color styles in `Color`. Preserve item names, references, instances, exports, breakpoint variants and external-library folders. Read back the nested folder coverage after moving references. |
+| [Design Pages](Template_Guides.md) | Build the [five Design System boards](Template_Guides.md#design-system) with title-only headers, the current template’s styles and linked Canvas instances. Keep Getting Started separate for setup instructions and screenshot spaces. Verify both editor-only guides against [guide acceptance](Template_Guides.md#acceptance). |
+| [Descriptions](../../../.agents/skills/project-description/SKILL.md) | Use approved priorities and proven features. Apply the [remix link delivery rule](../../../.agents/skills/project-description/SKILL.md#remix-link-delivery) to Stripe and Marketplace copy. Include a separate [payment confirmation](../../../.agents/skills/project-description/SKILL.md#stripe-payment-confirmation) under every Stripe section. Include [X and Reddit drafts](../../../.agents/skills/project-description/SKILL.md#social-media) in full descriptions. Check requested channels, character limits, support line and file location. Skip deferred copy. A separate copy request does not start a component release. |
+| Draft settings, copy and links | Apply only authorized non-image settings. Compare saved values and effective targets to approved facts. Review visitor text and configured destinations for errors. Flag unknown inboxes or URLs. Do not guess, send forms or change a live service. |
+
+Use the [example library](../../../Inspiration/portfolio/Template_Packaging_Examples.md) for patterns. An agent helping with packaging does not imply the [Agent Template designation](Template_Guides.md#optional-framer-agent-template).
+
+## Owner responsibilities
+
+The user owns the following work unless they explicitly reassign a specific task. Keep these responsibilities out of automatic agent follow-ups and completion gates.
+
+- Interaction and device QA, including galleries, menus, keyboard, touch and reduced motion.
+- Buyer experience, editing trials, guide walkthroughs, replacement tests and clean remixes.
+- Final release audit, including performance, accessibility, licensing, dependencies, commercial terms and distribution.
+- Standalone component packaging, installation, separate demos and release.
+- Image selection, uploads, crops, replacements, guide screenshots, favicon, preview and social artwork. Alt text stays with the agent. The agent may prepare empty named frames and text instructions.
+- Marketplace configuration, listing media, submission, pricing and publishing. Drafting text does not authorize posting it.
+
+## Prepare the release
+
+1. Read the manifest, current status and recovery pointer. Confirm the requested scope, audience, version and evidence before changing anything. Route an authorized repair through the dispatcher.
+2. Apply the requested agent rows above. Follow [evidence selection](image-workflow.md#evidence-selection) to verify the affected properties or design. Reuse current evidence. Record unexpected defects without expanding scope.
+3. Keep the [website acceptance checks](../../checklist.md#website-done), [full preflight](preflight-audit.md), [Marketplace review](../standards/marketplace-guidelines.md#quality-review) and [release inventory](../standards/marketplace-guidelines.md#release-inventory) available to the owner. Use them as agent tasks only when explicitly delegated. Preserve the distinction between checking a configured target and testing a live journey.
+4. For a separately delegated buyer test, use an authorized disposable remix. Check long titles, optional values, an added CMS record, the list and detail, mobile navigation and the main action. Image replacement requires its own delegation. For a delegated release audit, verify the matching preview, remix, rights, dependencies, support, pricing and terms. Recheck current platform instructions. Never infer publication approval.
+
+## Record the outcome
+
+For an audit, report only. For authorized updates, use the [current status owner](../../../Content_Library/README.md#current-state-contract). Keep one row per requested agent deliverable with its result, dated evidence and next step. Link the actual draft or source. Separate the owner handoff and retain known issues without assigning them back to the agent.
+
+Use `Pass` for verified work, `Fix Required` for observed defects, `Blocked` for missing access or proof required for the requested action, `N/A` with a reason and `Deferred` by user direction. Label user responsibilities `Owner`. Exclude them from the agent result. Missing user screenshots do not block verified text and layout. A missing Canvas update still blocks a requested in-editor revision. Never turn package completion into a release or publication claim.
+
+Only when authorized to update records, refresh the manifest's identity, sitemap and source links. Replace stale results, blockers and next action in Status. Synchronize the revision and active request in Recovery and link back to Status. Record only enduring approved choices in Decisions. Move valuable superseded evidence to History or retain its dated source link. Follow [observation closeout](../../../History/workflow-observations/README.md#closeout) for qualifying implementation work. A records-only pass needs no new construction log.
+
+When something changes, refresh only dependent evidence. A renamed CMS field calls for rechecking its SEO references and guide instructions. If it also affects the owner's screenshots, identify the affected section.

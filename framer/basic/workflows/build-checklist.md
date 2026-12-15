@@ -42,7 +42,7 @@
 - [ ] Body Large
 - [ ] Body
 - [ ] Caption
-- [ ] Eyebrow / Label
+- [ ] Add a label style only for a real content or control need. Apply the [essential design rule](../../../.agents/skills/design-taste/SKILL.md#essential-design-rule).
 - [ ] Button Label
 
 ### Color Styles / Variables

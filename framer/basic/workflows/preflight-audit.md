@@ -6,9 +6,9 @@
 
 - 先自动或结构化检查，再直接审阅当前画布或目标截图的静态平面结果；不要把浏览器 Preview 当作默认审查步骤。
 - 只检查当前范围及其共享依赖。
-- 发现问题按同类批量修复，不逐项来回调用。
-- Warning 需要判断设计意图；Error 和本轮新增问题必须解决。
-- 审查输出使用 Pass / Fix / Blocked，不使用模糊的“差不多”。
+- In Audit only, report defects without repair or persistent changes. In Repair, batch authorized fixes by cause and recheck affected paths. Evaluate warnings against design intent and resolve new errors within scope.
+- Report Pass, Fix Required or Blocked with supporting evidence.
+
 - 审查按风险分级。Rename、文案、Link 和 Property 修改以结构回读为主；静态视觉、布局和断点由 Agent 直接审阅目标画布/截图并结合目标节点读回；高级动效、Cursor、Hover、Variant 组件先验证事件图、目标、状态与尺寸，再按 [Evidence selection](image-workflow.md#evidence-selection) 检查必要 runtime 路径；路径不可用时可请求 focused user confirmation，未验证部分保持 Blocked。
 - 不为同一结论重复使用全页截图、节点截图、浏览器截图和原图查看。一条权威证据足够时立即停止。
 - Component / Section 范围不升级为全站审查；共享依赖只查受影响实例。
@@ -31,7 +31,29 @@
 - [ ] favicon 与 Open Graph 已设置。
 - [ ] 页面路径清晰，无 Draft 页面被正式导航引用。
 
+### Template SEO
+
+For routine [template packaging](Template_Packaging.md#agent-responsibilities), check the non-image draft values in steps 1–3, the heading and link configuration in step 4 and saved values in step 5. Use a few existing records for a text substitution check. Distinguish this from a live rendering test. Image selection, uploads, cropping, site artwork, interaction paths, device checks and the final published audit belong to the owner. They do not block draft SEO. The complete procedure below is available for a separately requested SEO audit. Keep the [site baseline](../standards/website-baseline.md#8-seo-与页面语义) and the approved content as the source of truth. Layer names, heading tags, browser titles and Marketplace descriptions serve different readers. Renaming a stack does not configure SEO.
+
+**The agent owns image alt text in draft SEO.** Inventory the actual placements on pages, in component defaults and variant overrides, and in CMS covers, stories and galleries. Inspect each distinct asset using the [image workflow](image-workflow.md) and decide its purpose in context. Preserve good descriptions. Describe what matters in informative photos, give image-only actions a useful accessible name and keep redundant decoration silent. An empty field alone does not establish that a photo is decorative. Never infer content from a filename.
+
+Edit the source field that supplies the image. Preserve the asset, crop, order, bindings and inheritance. Read back the saved alternatives on every affected variant. A local array can match the primary images yet retain old text. Count missing, intentionally empty and unverified cases separately. Recheck when the owner replaces a photo. Flag components that may discard alt text and keep rendered accessibility checks separate from saved draft evidence.
+
+**The agent owns spelling and copy proof during packaging.** Review visitor text, CMS samples, component labels and guide instructions in their current context. Correct unambiguous spelling errors and preserve proper names, product names, approved copy and intentional language. Re-read the owning source and affected variants after a correction. Do not turn proofreading into an unsolicited rewrite.
+
+1. **Inventory.** Start with the site title, description, language, favicon and social image. List every public route, CMS detail pattern, intended visibility, inherited values and overrides. Separate utility pages, drafts and the 404. Design Pages have no search target. Flag defaults, stale brands, empty fields, duplicate outputs and accidental visibility. Respect the intended demo visibility.
+2. **Resolve each page.** Derive a concise title and specific summary from the visible content and approved identity. Prefer the page topic followed by a short brand where useful. Avoid unsupported claims, repeated keywords and generic boilerplate. Use [Framer page metadata](https://www.framer.com/skills/page-metadata) and [Google title guidance](https://developers.google.com/search/docs/appearance/title-link). Without write scope, report findings or proposals only.
+3. **Test CMS output.** Inspect plain-text and image fields on real records. Use matching existing fields when adequate. For example, a confirmed `Title` field could supply `{{Title}} — Studio Name` with the actual brand substituted. Evaluate a concise description separately. Check long prose, missing values, literal braces, duplicate brand suffixes and image crops. When a dedicated field would help, propose its purpose and population plan before changing the schema. Follow [Framer's metadata and social image guide](https://www.framer.com/help/articles/how-to-update-page-titles-descriptions-and-social-images/).
+4. **Inspect what visitors receive.** Verify the primary heading, outline, landmarks, link text and reachable list-to-detail paths. Inspect [semantic overrides](https://www.framer.com/help/articles/text-styles-and-semantic-tags/) separately from text styles. For images, distinguish an informative description, a functional link label and intentionally empty decorative alt using the [W3C decision tree](https://www.w3.org/WAI/tutorials/images/decision-tree/). Inspect the actual image before describing it. A filename, count or CMS field alone cannot prove useful alt text. For canvas, WebGL and backgrounds, check that meaningful photographs and alternatives remain available in the rendered markup without duplicate announcements. See [Google image discovery](https://developers.google.com/search/docs/appearance/google-images) and [Framer image alternatives](https://www.framer.com/help/articles/how-to-add-alt-tags-to-images/).
+5. **Separate evidence.** After authorized edits, read back changed owners and unchanged slugs, paths and bindings. Test representative detail URLs including distinct items and edge cases. Use an existing public build only when it matches the reviewed version. Inspect HTTP status, rendered title and description, canonical, social tags, search directives, internal links, sitemap and robots rules. Check that a missing URL returns a 404 with a useful exit. Use [Framer SEO checks](https://www.framer.com/skills/seo-check) and [built-in SEO features](https://www.framer.com/help/articles/guide-to-seo-features-and-tools/). Never publish, connect accounts or change indexability solely to obtain evidence.
+
+**Illustrative test.** On a fictional studio site, `{{Title}} — North Window` should yield distinct titles such as `Low Tide — North Window` and `After Rain — North Window`. Check that the description and sharing image also change when intended. If either title collapses to the brand alone, inspect record completeness and the binding before rewriting copy. An empty draft does not prove a public defect.
+
+Keep one compact row per route or pattern in the authorized report. Record the value source, effective title and description, image, visibility, examples tested, observed issue and next action. Mark **draft setup**, **published output** and **indexing evidence** separately. For an explicitly requested live audit without a matching public version, mark live verification Blocked and continue the draft review. During packaging, record live verification as owner work. A crawlable page does not establish indexing or ranking.
+
 ## 2A. Visual Composition and Cross-page Differentiation
+
+- [ ] Apply the [essential design rule](../../../.agents/skills/design-taste/SKILL.md#essential-design-rule) throughout the requested scope, including nested components and guides. Flag decorative chips, repeated titles and subtitles that add no information. Preserve functional labels and check spacing after authorized removals.
 
 当 scope 命中 Visual Direction Contract 时：
 
@@ -105,7 +127,7 @@
 - [ ] 图片尺寸与容器匹配。
 - [ ] 没有无意义 Custom Code、动画或重复 Components。
 - [ ] 没有私人信息、测试链接和未授权素材。
-- [ ] Marketplace 项目的 Demo、Remix、Preview 和授权材料完整。
+- [ ] For a Marketplace release, carry these results into [Template packaging](Template_Packaging.md). Report website and package readiness separately.
 
 ## 9. Targeted Preview Paths
 
@@ -117,7 +139,7 @@
 - Contact：Phone / Email / Map / Social。
 - Footer：Page Link / CTA / External Link。
 
-每条路径成功一次即可。发现具体错误后修复并只复测受影响路径。
+One verified run per applicable path is sufficient. After an authorized repair, retest the affected paths.
 
 验证工具由 [evidence selection](image-workflow.md#evidence-selection) 决定。nonvisual 修复以 readback 为主；static scope 用适当截图；runtime claim 要一次必要 Preview 或已完成的 focused user confirmation。不可用的 required path 保持 Blocked，不能靠设置或请求确认宣称 Pass。
 

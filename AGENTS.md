@@ -27,6 +27,7 @@ Website-lab 是个人网站与独立站的设计实验室、项目事实库与 F
 - **Facts**：地址、价格、营业时间、联系人、人员、产品事实、授权和法律内容不得编造。缺失项标记 `Missing`；演示内容标记 `Demo`。
 - **User-authorized demo reference content**：当用户明确要求填充 Template 的空白内容时，网站前台不得保留“发布前补充”“等待验证”“未编造”等指示性文案。应改为完整、连贯的虚构参考内容：联系信息使用明显虚构的 `.example` 邮箱和保留的虚构电话号码；文章和案例可使用虚构故事来完成版面。内部资料仍必须标记为 `Demo`，不得把这类内容写成已验证事实，也不得虚构法律、许可、认证、保修、奖项、价格、统计、真实人员或真实地址。
 - **Content**：优先使用用户内容和素材；新文案服从 Approved Brand Voice；不随意替换核心视觉。
+- **[Essential design rule](.agents/skills/design-taste/SKILL.md#essential-design-rule)** — Across pages, components and guides, omit decorative eyebrow chips, redundant subtitles and copy that explains the design or repeats a title.
 - **Authorization**：删除正式内容、发布网站、引入付费依赖或 Custom Code、改变主要体验前必须确认。
 - **Platform**：使用当前平台原生能力；不得为了套用 Skill 示例更换技术栈。
 - **History**：历史资料用于解释过去，不作为 current state。聊天记录也不是唯一状态来源。
@@ -43,38 +44,37 @@ Preserve all meaning, exact values, evidence, caveats, provenance and status. Ke
 
 ## Live Framer Canvas Gate
 
-任何需要读取、审计或修改真实 Framer Canvas 的任务，必须按以下状态机进入；不得跳步：
+Every live Framer task requires the official hosted Framer MCP, including reads, audits, Preview, small fixes, code, CMS, assets, settings, branches and publishing. Resumed chats follow this current rule even after legacy CLI work. Until validation passes, allow only setup, project discovery and the minimum read-only checks below. A pass never expands user authorization.
 
-所有 `npx @framer/agent@latest ...` CLI 命令在 sandbox 中都必须从第一次尝试就申请 **required elevated permissions**（network + skill / session file access）；不得先在默认 sandbox 中运行。权限拒绝或网络失败是环境 blocker，不是 Framer 能力缺失。
+1. **Available:** Prefer native tools in the active chat. If missing or stale, follow [MCP recovery](Framer/Basic/workflows/Framer_MCP_Recovery.md) before declaring access blocked. A dedicated Codex app-server connection to the official Framer MCP is allowed for this task. Verify authenticated access to `open_project`, `read_docs`, `exec` and required tools on the chosen connection. Only for missing registration use `codex mcp add framer --url https://mcp.framer.com/mcp`. For expired OAuth use `codex mcp login framer`. Keep credentials and session handles private.
+2. **Connected:** Use `open_project` with the confirmed URL or reuse its valid session for the same project and branch. Match the returned project ID and branch to the requested target. Keep the same session throughout validation and work. Branch changes and persistent audit records require authorization.
+3. **Routed:** Confirm task mode and scope, choose one primary Skill via the [Framer dispatcher](framer/README.md), and check the active MCP tool descriptions, required `read_docs` references and [Framer capabilities](https://www.framer.com/help/articles/what-you-can-do-with-framer-mcp/). Keep audits read-only and follow client approvals.
+4. **Verified:** Perform a fresh targeted read through MCP with read-only operations, including in `exec`. Verify the requested object, its parent context and a relevant property. For an addition verify the destination and absence of an equivalent item. Reject errors, empty or ambiguous results and scope mismatches. After each write batch, read back the affected scope before retrying or claiming success. Verify behavior separately when needed.
 
-1. **Installed**：运行 `npx @framer/agent@latest setup` 并等待进程退出。只有命令成功退出且没有 setup error 才算完成；界面显示“setup”、Agent 声称“已 setup”、超时或错误输出都不算。
-2. **Loaded**：加载 official `$framer` Skill，不以网页搜索或仓库 Skill 替代。
-3. **Connected**：使用已确认的 Project URL / ID 运行 `npx @framer/agent@latest session new "<url-or-id>"`，成功取得 session ID；本轮后续命令复用该 session，不重复建立。
-4. **Routed**：`session new` 才会刷新 `projects/<safeProjectId>/index.md`。读取其 `Anything` 行、当前任务对应行及它们明确指向的少量文件，再选择一个 primary repository Skill。
-5. **Verified**：修改前先通过 `npx @framer/agent@latest exec -s <sessionId>` 与 `framer.agent.*` 做一次 targeted live-tree readback；后续官方 CLI 命令必须复用同一 session。
+Before proceeding, show the **Framer MCP gate receipt** `tools available / project confirmed / scope routed / live readback OK` with the connection route, project, branch, mode, primary Skill, target and observed property. After applicable recovery fails, report `Blocked`, the failed step and the recovery action. The gate remains closed until all four checks pass in the same session. Revalidate for each task and after interruption, compaction, reconnection, project, branch or scope changes.
 
-上述任一状态报错、超时、无输出或缺少必需证据时，**Gate remains closed**：先诊断或报告准确 blocker，不得继续 Canvas 判断或自行改用 UI。仓库内的 `framer-layout-responsive`、`framer-components`、`framer-interactions` 与 `framer-qa` 只负责判断方法，不提供 Canvas 连接，也不能替代官方 `$framer` Skill。不得把搜索 Framer 官网、Browser / Playwright / Computer Use 或对编辑器 DOM 的观察表述为“已读取 Framer Skill”或“Framer Agent 已验证”。只有当官方 task map / docs 已证实精确能力缺口，且用户在获知 blocker 后明确授权，才可采用 UI fallback；Agent 不得自行授权。
+No bypass. Registration, OAuth, a discovery-only connection, a previous receipt, a local validator pass, screenshots and cached inventories cannot establish live access. Respect host policies and approvals on both routes. Never substitute the legacy bridge, Framer CLI (`@framer/agent`), a CLI-installed Skill or a generated task map. A documented MCP capability gap does not authorize UI edits. Browser / Playwright / Computer Use may supplement runtime verification only after the gate passes. Label UI evidence separately.
 
-正式实施前必须向用户显示一行 **Framer Agent gate receipt**：`setup OK / session connected / task-map <row> / live readback OK`。不展示 session ID 或内部节点 ID；任一项不是 OK 就不能声称已连接 Framer Agent。
-
-纯仓库文档、规划或知识维护不连接 Canvas，也不运行 setup。未经可追踪的 Framer Agent targeted readback，不得把 Canvas 判断写成 Verified current state。
+Repository-only documentation, planning and knowledge maintenance require no live connection. Preserve historical CLI evidence with its original provenance. Switch to the gate before any live work.
 
 ## 最小读取路径
 
 1. 先读本文件。
-2. For a specific project, read the local `content-library/<project>/PROJECT.md` and follow only links relevant to the current Scope. Project directories are local-only and are not distributed through GitHub; if the required local project source is missing, restore or request it instead of inferring project facts.
+2. For a specific project, read the local project manifest using the actual Content Library path in the checkout (`Content_Library/<project>/PROJECT.md` or legacy `content-library/<project>/PROJECT.md`) and follow only links relevant to the current Scope. Project directories are local-only and are not distributed through GitHub; if the required local project source is missing, restore or request it instead of inferring project facts.
 3. 再按任务选择：
 
 | 任务 | 追加读取 |
 |---|---|
 | 品牌、事实、文案、素材 | PROJECT 链接的 Approved sources |
+| Template packaging, Marketplace readiness or buyer handoff | [Framer packaging route](Framer/README.md#template-packaging). Changes to the reusable workflow go through knowledge maintenance. |
+| Public project or template descriptions for listings, portfolio introductions, or product overviews | [project-description](.agents/skills/project-description/SKILL.md); only for describing the project itself, not ordinary design, in-page copy, metadata, or internal briefs |
 | 平台无关的视觉方向 | [design-taste](.agents/skills/design-taste/SKILL.md) 与必要 Inspiration |
 | Framer 规划、Canvas、Component、Layout、Interaction、QA | [唯一 Framer dispatcher](framer/README.md)；先按 mode 与 multi-domain precedence 路由，再读一个 primary Skill |
 | 知识审计、修订、迁移、Router / Skill 修改 | [knowledge-maintenance](.agents/skills/knowledge-maintenance/SKILL.md)；不连接 Canvas |
 
 Framer dispatcher 是 Skill 选择的唯一 owner，即使用户点名 Skill 也先扫描 Component / Layout / Interaction 责任。Skill 列表不是平行 dispatcher。图片、连续修改、高级模式与 evaluator 的 conditional references 由 dispatcher / selected Skill 路由。
 
-When a local legacy project has no PROJECT, create its minimum entry from the [manifest template](content-library/project-manifest-template.md) and mark unknown implementation as Needs refresh. For Context compression or Session recovery, follow [Framer re-entry](framer/README.md#3-change-control-是写入前的条件路由): reread active sources and contracts, rebuild evidence through targeted readback in the same valid session, and use the official reconnection flow when the old session is no longer valid instead of continuing from a summary alone.
+When a local legacy project has no PROJECT, create its minimum entry from the [manifest template](Content_Library/project-manifest-template.md) and mark unknown implementation as Needs refresh. For context compaction or interrupted work, follow [Framer re-entry](framer/README.md#3-change-control-是写入前的条件路由). Reread the active sources and contracts, confirm the MCP project and branch again if the context was lost, and refresh the targeted live evidence before continuing.
 
 知识维护任务完成前运行 `knowledge-maintenance` 的 strict validator；不得用扩大排除范围或删除精确证据换取通过。
 
@@ -115,6 +115,6 @@ Framer 的建设顺序、Responsive、Accessibility、交互、Part 验收和 Pr
 
 ## 文件管理
 
-- 普通文件和文件夹使用 kebab-case；`README.md`、`AGENTS.md`、`PROJECT.md` 等正式入口保留约定大写。
+- Use Title Case with underscores (`Abc_Abc`) for new or renamed files and folders, such as `At_Street_Level` and `Blue_Wall_In_Shadow.webp`. Keep file extensions, standard acronym spellings, and fixed repository or tool names such as `AGENTS.md`, `PROJECT.md`, and `checklist/`. Follow the [Framer layer naming standard](framer/basic/standards/layer-naming.md#name-format) for names inside Framer.
 - 规则放在最接近适用任务的位置；不要创建职责重复的规则文件。
 - 整理回 `content-library` 时只保留 current 事实、最终内容、对应素材和清晰本地链接；过程记录按职责进入 Decisions 或 History。

@@ -1,5 +1,7 @@
 # Framer Part Completion Checklist
 
+For live checks, apply the [Live Framer Canvas Gate](../AGENTS.md#live-framer-canvas-gate) even when entering directly for an audit. For connection problems, try [MCP recovery](../Framer/Basic/workflows/Framer_MCP_Recovery.md) first. Mark unresolved missing evidence as Blocked.
+
 本文件是实施后的 evaluator：把 `framer/basic` 的规则转换为每个工作部分完成后的强制自审与自修补清单。
 
 它不是开工前必须全读的建设手册，也不是只在最终交付时才使用的总检查表。先从 `framer/README.md` inspect / reconcile、选择一个 primary repo Skill 并完成当前 Part；随后只读取本文件路由表和对应章节。发现问题先修补并复检，再进入下一个部分。
@@ -22,11 +24,13 @@
 
 ---
 
+All repair, deletion, record and history instructions below are conditional on authorization. Audit only returns findings and proposed remedies. Keep evidence in the report unless the user requests a saved record.
+
 ## 项目级 Checklist 文件夹规范
 
 页面 / request 合同的创建、目录、必需职责和确认条件由 [change-control — 项目级 Checklist 文件夹规范](basic/workflows/change-control.md#项目级-checklist-文件夹规范) 维护。先按该合同建设，再由本文件按 Part 路由评估；不要用 evaluator 重新决定是否开工。
 
-页面与当前状态同步遵守 [Content Library — Current state contract](../content-library/README.md#current-state-contract)。
+页面与当前状态同步遵守 [Content Library — Current state contract](../Content_Library/README.md#current-state-contract)。
 
 ---
 
@@ -97,7 +101,7 @@
 | Form / Input / Submit | 6、8、13A、14 |
 | Accessibility | 14 |
 | Performance / Framer Review | 15 |
-| Marketplace Template | 16、17 |
+| Template packaging | 16 and 18. Use §17 only for separately requested website QA. |
 | Session、长任务、图片查看中断 | 18 |
 
 ---
@@ -145,7 +149,7 @@
 
 ### Text Styles
 
-- [ ] Display / H1、H2、H3（需要时）、Body Large、Body、Caption、Eyebrow / Label、Button Label 已按项目需要建立。
+- [ ] Create only the needed display, heading, body, caption and control styles. Apply the [essential design rule](../.agents/skills/design-taste/SKILL.md#essential-design-rule) to visible copy across layouts and states.
 - [ ] 同一语义角色复用同一 Text Style。
 - [ ] Heading 的 HTML 语义与视觉 Style 分开判断。
 - [ ] 页面主标题为 `h1`，主要 Section 为 `h2`，子级内容为 `h3`。
@@ -174,13 +178,14 @@
 
 - [ ] Page、Section、Container、Stack、Row、Grid、Frame、Text、Image 和 Button 均按用途命名。
 - [ ] 名称使用当前父级语境中最短且可区分的表达，没有重复祖先或 Section 前缀。
-- [ ] 不存在 `Frame`、`Stack 1`、`Text 2`、`Variant 2`、`Copy` 等默认或无语义名称。
-- [ ] Section 使用“内容主题 + Section”。
+- [ ] Use the [packaging review](Basic/standards/layer-naming.md#packaging-review) to verify web page layers, component variants and nested Design Page frames separately. Check inherited labels and name-based dependencies before any repair.
+- [ ] Section names identify the topic. Include the layer type when it helps distinguish siblings.
+
 - [ ] Stack / Row / Grid 名称说明内容与布局职责。
 - [ ] Text 名称说明 Heading、Description、Label、Caption 等语义。
 - [ ] Button 名称说明行动结果，例如 `View Project Button`。
-- [ ] Component 使用 PascalCase。
-- [ ] Variant 名称描述状态、结构、背景或断点。
+- [ ] Stack, frame, and component display names follow the [Framer name format](basic/standards/layer-naming.md#name-format).
+- [ ] Check [D, T, P and numbered slots](Basic/standards/layer-naming.md#device-and-slot-names) against controls and state targets. Verify that image stack names survive photo replacement across all variants and breakpoints.
 - [ ] Scroll Section / Trigger 名称与实际 Effect 目标对应。
 - [ ] 修改已有页面时延续现有命名体系，没有另起一套近似语言。
 
@@ -462,6 +467,8 @@
 
 ## 12. Page、SEO 与语义
 
+For template delivery, use the [SEO verification procedure](Basic/workflows/preflight-audit.md#template-seo) to distinguish draft configuration from published output.
+
 - [ ] Page 有明确目的和主要 CTA。
 - [ ] Page Title 唯一。
 - [ ] Meta Description 独立。
@@ -563,23 +570,22 @@
 
 ## 16. Marketplace Template
 
-- [ ] 普通 Website Baseline 已通过。
-- [ ] 定位明确到行业、目标买家和使用场景。
-- [ ] 默认内容像真实品牌，不是组件展示页。
-- [ ] 至少一个明确视觉记忆点。
-- [ ] 买家可快速找到 Styles、Navbar、Footer、Buttons、CMS 和内容入口。
-- [ ] 字体、颜色、图片和内容可直接替换，不需要理解 Variant 迷宫。
-- [ ] Components、Properties 和 CMS 已做内容替换压力测试。
-- [ ] 长内容、不同图片比例和可选字段缺失不会破坏布局。
-- [ ] 已删除测试组件、无用字段、默认 Layer 名和未使用 Styles。
-- [ ] Preview、Demo、Remix、Desktop/Phone 截图和编辑说明完整。
-- [ ] 授权、第三方依赖和 Fictional / Demo 声明完整。
-- [ ] 无私人信息、测试链接和未授权素材。
+Use [Template packaging](Basic/workflows/Template_Packaging.md) for ownership. Apply only the requested rows. A guide-only revision stays on the existing Design Page.
 
-自修补：
+- [ ] Verify [text SEO](Basic/workflows/preflight-audit.md#template-seo) for draft settings, page overrides and CMS samples. The owner handles artwork and uploads.
+- [ ] Write and verify image alt text across pages, component sources and overrides, CMS fields and galleries. Confirm meaningful alternatives, intentional decorative uses and unchanged sources and bindings.
+- [ ] Proofread visitor text, CMS samples, component labels and guide instructions. Correct clear spelling errors and preserve approved names and copy.
+- [ ] Run §4 separately for web pages, internal stacks in local component definitions and variants, and every nested Design Page stack. Verify numbered image siblings in each guide step.
+- [ ] Put all component category folders inside one Assets folder named `Component`. Keep primary text styles in `Text` and primary color styles in `Color`. Preserve item names, references, instances, exports, breakpoint variants and external-library folders, then read back the nested folder coverage.
+- [ ] Check the [five Design System boards](Basic/workflows/Template_Guides.md#design-system) against the current Canvas. Verify title-only headers, the template’s own visual language and linked component instances. Follow [guide acceptance](Basic/workflows/Template_Guides.md#acceptance) for editable instructions, screenshot spaces and unchanged public routes.
+- [ ] Check [Price, Link and Byline](../.agents/skills/project-description/SKILL.md#description-file-format). Preserve owner entries and leave new owner fields blank. For a standalone component, verify the Component URL against the source export.
+- [ ] For full project and component descriptions, check the [X and Reddit drafts](../.agents/skills/project-description/SKILL.md#social-media). Verify the X length, Reddit title and body, project identity and public links.
+- [ ] Verify the requested descriptions, claims, output locations and support details. Check [remix link delivery](../.agents/skills/project-description/SKILL.md#remix-link-delivery) in each applicable Stripe and Marketplace description, then recount the final copy.
+- [ ] Check each Stripe section for a separate [payment confirmation](../.agents/skills/project-description/SKILL.md#stripe-payment-confirmation). Match the name, remix URL and support email to the product. Flag missing or inactive delivery details and exclude the message from public copy and its character count.
+- [ ] Read back authorized non-image settings and check edited text and link targets against approved values.
+- [ ] Close with §18. Keep [owner work](Basic/workflows/Template_Packaging.md#owner-responsibilities) separate from the agent result.
 
-- 高视觉分不能抵消低可编辑性、低可访问性或缺失交付材料。
-- Productization 问题按 Styles、Components、CMS、Instructions 分批修复。
+The [Marketplace standard](Basic/standards/marketplace-guidelines.md#quality-review) and §17 remain available for separately delegated release and website audits.
 
 ---
 
@@ -631,7 +637,7 @@ Shared components:
 
 ## 18. Token、Session、截图与恢复
 
-- [ ] 全程复用一个明确 Framer Session，不因等待变慢主动 reconnect。
+- [ ] Keep the confirmed Framer MCP project and branch throughout the task. Reconfirm them and refresh the targeted read if context is lost.
 - [ ] 第一次读取后保存 Page、Component、Variant、Instance 和 target IDs。
 - [ ] 使用 targeted read，深度和属性只覆盖当前判断。
 - [ ] 输出开始截断时立即缩小范围，不继续打印整页树。
@@ -640,10 +646,10 @@ Shared components:
 - [ ] 按 [evidence selection](basic/workflows/image-workflow.md#evidence-selection) 选择结构、静态视觉或真实交互证据；不反复验证未改变的状态。
 - [ ] API 超时或工具无输出时先读当前状态，不重复提交同一写入。
 - [ ] 图片查看是可降级子步骤，不让整个 Framer 任务因视觉工具阻塞。
-- [ ] 第一次视觉查看前已在 canonical Recovery owner 写入一个当前 Checkpoint。
-- [ ] 每完成一个 Part 已覆盖更新 canonical Recovery owner 中的项目、页面、Session、组件、Variant、实例、断点、完成项和剩余项；没有在多个文件追加第二份 current diary。
-- [ ] `PROJECT.md` current manifest、`STATUS.md` / Current Status、`DECISIONS.md` / Decisions、`RECOVERY.md` / Recovery 已按项目实际拆分更新，且没有维护两份 current 明细。
-- [ ] History 写入使用 PROJECT 指向的知识仓库与项目文件；在 canonical Current Status 保存 [closeout receipt](../history/workflow-observations/README.md#closeout)，不把另一个 chat workspace 的笔记当作已归档。
+- [ ] Before visual inspection, record one checkpoint in the canonical Recovery owner when persistent updates are authorized. Keep it in temporary context if the audit forbids writes.
+- [ ] After each implementation Part, update the canonical Recovery owner with project, branch, page, component, variant, instance, breakpoint, and completion scope. Keep one current checkpoint.
+- [ ] For authorized record updates, synchronize the manifest and its existing Status and Recovery owners. Record durable decisions once.
+- [ ] For eligible implementation work, use the project’s own repository and save its [closeout receipt](../history/workflow-observations/README.md#closeout) in Current Status.
 
 推荐单元：
 

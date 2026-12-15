@@ -4,6 +4,8 @@
 
 ## 0. 最高优先级：视觉预算与停止条件
 
+For an audit that forbids writes, keep all checkpoints and visual findings in temporary context. References below to saving Recovery apply when persistent updates are authorized.
+
 图片查看不是默认探索方式，而是带预算的验证步骤。第一次视觉调用前必须写出本轮的 `Image Review Plan`：
 
 - 精确素材或节点数量。
@@ -14,7 +16,7 @@
 硬限制：
 
 - 一个 Part 最多查看一张联系表，或最多三张单图；不能两种额度叠加。
-- 同一文件、同一 Framer screenshot URL 或未改变的同一视觉状态在一个任务中只查看一次；把 URL、文件名和判断写入恢复记录。
+- Inspect the same file, Framer screenshot URL, or unchanged visual state once per task. Record the source and finding in the authorized Recovery location or in temporary context for an audit that forbids writes.
 - 单个素材跨本地下载、Framer screenshot、浏览器和视觉工具总共最多尝试两次。两次失败后立即停止视觉链，改做 Fill、Rect、Style、Alt、Effect target 和实例属性审计。
 - 禁止形成 `curl → browser → screenshot → curl` 的循环回退。只允许一个明确备用路径。
 - 用户已指定文件名时，只处理这些文件；不扫描整个目录寻找“可能更合适”的图。
@@ -39,7 +41,7 @@
 
 Agent 在授权 scope 内完成可用的必要 Preview；路径不可用时可请求 focused user confirmation，并明确未验证范围。不得把请求确认本身记为 Pass。用户确认的实际观测可以作为所述路径的 evidence，不能代替未观察的 submission/service 测试。视觉链失败后继续独立结构工作，required visual/runtime evidence 保持 Blocked。
 
-官方 API 名称和 screenshot 路径以本轮 task map 为准；下方 dated 项目记录只解释机制，不自行证明当前 API capability。
+Check the active Framer MCP tool descriptions for supported screenshot targets and outputs. Dated project records remain historical evidence.
 
 ## 1. 原图保护
 
@@ -119,35 +121,13 @@ Ken Studio-4 和 Ken Studio-5 也都在进入图片查看阶段后中断。该�
 
 因此以后先选一条视觉证据链，再按风险等级审查；不得为了“更确定”无限增加证据来源。
 
-在进入第一次视觉查看前向项目 canonical Recovery owner 写一次当前检查点，记录已完成读取、当前 Framer Session、
-下一张待查看的已验证预览图和可降级路径。长任务不能把全部资料读取、画布审阅、
-多图预览和写入都压在同一轮中。
+Before the first visual inspection, record the confirmed project and branch, completed reads, the exact visual target, and the fallback. Use the canonical Recovery owner when persistent updates are authorized. Keep an audit that forbids writes in temporary working context.
 
-### 1.2 Framer 画布截图的安全检查路径
+### 1.2 Framer Canvas screenshot workflow
 
-画布 QA 与原始素材检查是两条不同链路。检查 Framer 页面、Section 或 Component
-Variant 时，优先让 Framer 生成目标节点截图，不把本地原图重新送入视觉工具：
+Read the affected structure through MCP, then request a bounded screenshot if the active tools support the required page, node, or variant. If the tool returns an image, inspect it directly when it fits the visual budget. If it returns a URL, inspect one bounded temporary copy when permitted. Keep transient images outside the content library and avoid printing raw image bytes.
 
-```text
-targeted serializeNodes 结构检查
-→ readProject screenshot（精确 node id）
-→ 取得单张 image_url
-→ 仅下载该压缩截图到临时目录
-→ 用 node_repl.emitImage 检查
-→ 立即回到节点属性与 Rect 审计
-```
-
-稳定性要求：
-
-- 局部 claim 只截其节点或 Variant；整页 claim 使用上表规定的低像素联系表或编排图，不连续加载高细节长图。
-- 优先使用 `readProject` 的 `screenshot` 返回 URL，不输出原始像素 Buffer。
-- 禁止把 `framer.screenshot()` 返回的 Buffer 直接 `console.log`；它会产生数万行数字，
-  放大上下文和传输压力。
-- 临时截图不进入 `content-library`，不覆盖原素材。
-- `node_repl.emitImage` 只接收已经生成的小型 PNG/JPEG；不要用它绕过原图驻留筛查。
-- 截图 URL 下载失败时，不重复循环提交；回退到 `serializeNodes`、`getRect`、Fill URL、
-  Text Style、链接和 Effect target 的结构核对。
-- 组件检查按 Variant 分开截图；响应式页面按 Desktop、Tablet、Phone 分开截图。
+Scope section claims to the affected node or variant. Claims about whole-page rhythm require a bounded overview of the relevant breakpoint. If capture cannot provide the required evidence, record the visual limitation and continue with supported property, geometry, link, and effect checks. Use an authorized fallback only under the [Live Framer Canvas Gate](../../../AGENTS.md#live-framer-canvas-gate).
 
 Ken Studio 2026-07-27 已验证：Footer 三个 Variant 和 Home Creation 节点可通过
 Framer on-demand screenshot → 临时 JPEG → `node_repl.emitImage` 完成视觉检查，
@@ -364,7 +344,7 @@ Framer 上传、图片生成和大量素材处理拆成可恢复阶段：
 每阶段在项目 `RECOVERY.md` 或 PROJECT 的单一 Recovery 章节覆盖记录：
 
 - 项目和页面路径。
-- 当前 Framer Session。
+- Confirmed Framer MCP project and branch.
 - 已处理素材和输出路径。
 - 已上传内容。
 - 已完成断点。
@@ -374,7 +354,7 @@ Framer 上传、图片生成和大量素材处理拆成可恢复阶段：
 
 - 临时脚本使用明确名称。
 - 批处理使用一个可重复脚本，不依赖匿名命令。
-- 复用同一 Framer Session，不主动 reconnect。
+- Keep the confirmed MCP project and branch across batches. If the context is lost, reconfirm it and read back the affected scope before continuing.
 - 大量原图不在一次调用中同时上传或查看。
 - 每次视觉查看只传一个已验证文件；优先传小于 1MB、最长边不超过 1200px 的联系表。
 - Framer 画布优先使用精确节点截图；不要打印截图 Buffer，也不要为视觉 QA 重新读取原图。
@@ -409,5 +389,5 @@ Breakpoint 或 Layer 命名仍可通过 Framer targeted read 完成，应继续�
 - [ ] 批处理脚本与输出目录明确。
 - [ ] 裁切规则来自内容，而不是统一格子。
 - [ ] Desktop、Tablet、Phone 的使用方式已规划。
-- [ ] Framer Session 和 canonical Recovery owner 明确，且没有第二份 current checkpoint 日志。
+- [ ] The MCP project, branch, and canonical Recovery owner are recorded in one current checkpoint.
 - [ ] Alt Text 处理包含在本轮任务中。
