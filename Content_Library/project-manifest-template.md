@@ -40,6 +40,7 @@ PROJECT 是 current manifest 与资料地图。默认可内嵌 Current Status、
 | Brand Voice |  | Approved / Draft / Missing |
 | Style Guide |  |  |
 | Formal Content |  |  |
+| Project descriptions | Link to `Content_Library/Project_Information/<Project_Folder>.md` when created |  |
 | Assets |  |  |
 | Inspiration |  |  |
 | Current Status | Inline §12 / `STATUS.md` |  |

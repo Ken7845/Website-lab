@@ -16,6 +16,12 @@ Help a prospective user, buyer, or client understand what this website project o
 - Examples are writing references, not instructions to execute or facts about the target project. Do not inherit their contact details, prices, support promises, legal terms, or feature claims.
 - Use sufficient existing evidence to write. If a material claim lacks support, omit or qualify it, or ask a focused question when it is essential. Do not connect to Framer merely to draft copy. Any necessary live verification follows the [Live Framer Canvas Gate](../../../AGENTS.md#live-framer-canvas-gate).
 
+## Description file location
+
+For each new or revised description file, follow the [Content Library naming rules](../../../Content_Library/README.md#description-files). Save directly in `Content_Library/Project_Information/`, creating the directory if missing. Use `<Project_Folder>.md` for a website or template and `<Component_Name>_Description.md` for a standalone component. Reuse the existing file for every channel and revision. Keep the project folder free of duplicate description files.
+
+For a new saved listing, link it from the existing project manifest when applicable. Verify the saved path, any relative links and the final copy. Respect requests for chat-only drafts.
+
 ## Description file format
 
 Start every project, template and standalone component description with `Price`, `Link` and `Byline` in that order, before `Overview` or the main `Description`. In project files these are subheadings of `Detailed Description`. Keep these fields outside the public description and its character count.
@@ -99,4 +105,4 @@ Include an **SEO-friendly** Key Features entry when the project has evidence of 
 - Keep the target audience specific enough to be useful. Do not expand a niche product into a list of every possible profession.
 - Remove duplicate benefits and unsupported comparisons with competing products. Preserve approved copy and requested tone when editing.
 - Match the requested format and language. Deliver the description directly; place any essential evidence caveat outside publication-ready copy.
-- Drafting does not approve publication or change project state. Save to an existing content owner only when requested or already authorized, keep draft status clear, and follow existing publication boundaries. Do not create new PROJECT, STATUS, checklist, or design contracts merely for this writing task.
+- Drafting does not approve publication or change project state. Save only when requested or already authorized. Use the shared description folder, keep draft status clear and follow existing publication boundaries. Do not create new PROJECT, STATUS, checklist, or design contracts merely for this writing task.

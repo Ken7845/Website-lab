@@ -6,9 +6,19 @@
 
 Only this guide and `project-manifest-template.md` are tracked in the main Website_Lab Git repository. Every `content-library/<project>/` directory is a local-only working area containing project facts, current state, contracts, history, and assets; those directories are intentionally excluded from GitHub.
 
-This boundary changes distribution, not routing. Local project work still begins at `content-library/<project>/PROJECT.md`. A missing project directory in a fresh clone does not mean that the project never existed and must never be filled by inference: restore it from the separate local backup or ask the user for the authoritative project sources.
+This boundary changes distribution, not routing. Local project work begins at the project’s existing `PROJECT.md`. Check within category folders and the project’s `Work_Document/` folder before treating a manifest as missing. A missing project directory in a fresh clone does not mean that the project never existed and must never be filled by inference: restore it from the separate local backup or ask the user for the authoritative project sources.
 
 Git is not the backup for local-only project data. Before deleting, moving, replacing, or migrating a project directory, verify that a separate recoverable backup exists. A new computer or clean clone must restore project directories separately before project work begins.
+
+## Description files
+
+Keep all project, template and standalone component descriptions directly in `Content_Library/Project_Information/`. This shared folder is local-only and has no project manifest of its own. Include it in Content Library backups.
+
+- **Project or template** — Use `<Project_Folder>.md` with the exact project folder name, including case, underscores and hyphens. Use the project name alone, even when the project sits under a category such as `Templates/` or `Redesign/` or its manifest sits in `Work_Document/`.
+- **Standalone component** — Use `<Component_Name>_Description.md` with underscores between words. Keep component copy separate from the project listing.
+- **Revisions** — Update the matching file in place. Keep all channels for that item together. Preserve owner-entered fields and check for an existing file before creating one. Resolve any name collision before writing.
+
+Keep briefs, facts, assets and build records in the project folder. Link to descriptions from the manifest using paths relative to the manifest’s own directory. Follow the [description skill](../.agents/skills/project-description/SKILL.md) for copy and formatting.
 
 ## 唯一入口
 

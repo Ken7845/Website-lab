@@ -29,6 +29,7 @@ AGENTS.md
 ├── Content_Library/
 │   ├── README.md                 Tracked project-knowledge responsibilities
 │   ├── project-manifest-template.md  Tracked reusable manifest template
+│   ├── Project_Information/      Local-only project and component description files
 │   └── <project>/                Local-only project facts, state, contracts, and assets
 ├── inspiration/
 │   └── Creative references organized by website type; never current project state
@@ -51,6 +52,7 @@ AGENTS.md
 | Current recovery point | Project `RECOVERY.md` or PROJECT Recovery | Keeps only one latest checkpoint |
 | Closed Prompts, handoffs, and old snapshots | Project `HISTORY.md` / `history/` | Does not override current state |
 | Approved page-level and request contracts | Project `checklist/` | Does not replace PROJECT or platform acceptance checks |
+| Listings, portfolio descriptions and social drafts | [Description files](Content_Library/README.md#description-files) in `Content_Library/Project_Information/` | Project facts and assets stay in each project folder. |
 | Brand facts, approved copy, and assets | Approved sources linked from PROJECT | Does not infer facts from Inspiration |
 | Foundational design judgment | `.agents/skills/design-taste/SKILL.md` | Does not replace brand or platform constraints |
 | Framer implementation and acceptance | `framer/basic/`, `framer/checklist.md`, and the selected Framer Skill | Does not decide brand facts |

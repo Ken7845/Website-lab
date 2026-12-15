@@ -60,14 +60,14 @@ Repository-only documentation, planning and knowledge maintenance require no liv
 ## 最小读取路径
 
 1. 先读本文件。
-2. For a specific project, read the local project manifest using the actual Content Library path in the checkout (`Content_Library/<project>/PROJECT.md` or legacy `content-library/<project>/PROJECT.md`) and follow only links relevant to the current Scope. Project directories are local-only and are not distributed through GitHub; if the required local project source is missing, restore or request it instead of inferring project facts.
+2. For a specific project, read the local project manifest at its actual path under `Content_Library/` or legacy `content-library/`. Check for a category folder above the project and a nested `Work_Document/PROJECT.md` before assuming a manifest is missing. Use the project folder for description filenames and follow only links relevant to the current Scope. Project directories are local-only and are not distributed through GitHub; if the required local project source is missing, restore or request it instead of inferring project facts.
 3. 再按任务选择：
 
 | 任务 | 追加读取 |
 |---|---|
 | 品牌、事实、文案、素材 | PROJECT 链接的 Approved sources |
 | Template packaging, Marketplace readiness or buyer handoff | [Framer packaging route](Framer/README.md#template-packaging). Changes to the reusable workflow go through knowledge maintenance. |
-| Public project or template descriptions for listings, portfolio introductions, or product overviews | [project-description](.agents/skills/project-description/SKILL.md); only for describing the project itself, not ordinary design, in-page copy, metadata, or internal briefs |
+| Project, template and standalone component descriptions, listings, portfolio profiles and social drafts | Follow [project-description](.agents/skills/project-description/SKILL.md) and save files in `Content_Library/Project_Information/`. Ordinary design, website copy, SEO settings and internal briefs stay in their existing locations. |
 | 平台无关的视觉方向 | [design-taste](.agents/skills/design-taste/SKILL.md) 与必要 Inspiration |
 | Framer 规划、Canvas、Component、Layout、Interaction、QA | [唯一 Framer dispatcher](framer/README.md)；先按 mode 与 multi-domain precedence 路由，再读一个 primary Skill |
 | 知识审计、修订、迁移、Router / Skill 修改 | [knowledge-maintenance](.agents/skills/knowledge-maintenance/SKILL.md)；不连接 Canvas |
