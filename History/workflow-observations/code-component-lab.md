@@ -123,3 +123,11 @@
 
 - Follow-up — Add an SVG file control to the existing interactive logo. Updated the shared export with Logo, conditional Mask and automatic fitting. Preserved the dedicated Pull 0.55 setting and Home Pull 1.
 - Verification — Clean compile, exact source match and 11 controls. An SVG rendered in three dedicated Canvas sizes. After clearing it, verified all six original placements. Chrome covered SVG and Ken Studio PNG interaction, touch emulation and reduced motion. The native editor showed the original mark during testing. Native picker and custom-logo playback remain unverified. Saved on main and unpublished.
+
+- Follow-up — Keep Attract and introduce Repel. Review the recording for white grain movement and the way the cloud releases. On main through official MCP, updated the shared renderer and controls, removed timed brightness pulses and tuned pressure and release against the reference. Preserved the owner's current Attract settings, original Home mark and dedicated Ken Studio banner.
+- Verification — Clean compile, exact source match and 12 controls. Verified six Canvas placements at 1200 / 810 / 390 px. Local Chrome covered both modes, SVG, banner, emulated touch and reduced motion. Checked steady idle colors across 90 frames and simulated sweeps at 30 / 60 / 120 fps. Native playback of the revision and physical touch remain unverified. Saved and unpublished.
+
+- Follow-up — Match uploaded logo colors and separate grain speed from whole-logo movement. Updated the shared export through official MCP on main with Match Colors, Particle Speed, Float and Float Speed. Preserved existing settings.
+- Verification — Exact source match, clean compile and 16 controls. Six Canvas checks at 1200 / 810 / 390 px confirmed the black and blue Ken Studio banner and the original Home colors. Local Chrome covered SVG and PNG sampling, manual palette, independent speed changes, Repel and Attract with idle movement paused, and reduced motion. Native playback and physical touch remain unverified. Unpublished.
+
+- Task reference: Particle Logo on Dec 31, including upload, modes, motion, color matching and speed controls.

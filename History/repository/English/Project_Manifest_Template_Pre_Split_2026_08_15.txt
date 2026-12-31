@@ -1,0 +1,207 @@
+Historical translation of project-manifest-template-pre-split-2026-08-15.md. The original is authoritative. Paths and instructions reflect the archived version.
+
+# Project Manifest Template
+
+Copy this file to `content-library/<project-name>/PROJECT.md` and remove the explanatory placeholders before starting the build.
+
+## 1. Project Identity
+
+- Project name:
+- Platform: Framer
+- Project type: Brand Site / Portfolio / Landing Page / Marketplace Template / Other
+- Status: Planning / Building / QA / Ready / Published
+- Framer project URL:
+- Demo URL:
+- Content status: Approved / Draft / Mixed
+- Last updated:
+
+## 2. Website Goal
+
+- Who does the website serve?
+- What should users understand when they arrive?
+- What is the most important practical outcome for the site?
+- Primary CTA
+- Secondary CTA
+
+## 3. Target User
+
+- Primary audience:
+- User intent:
+- Important questions:
+- Trust requirements:
+- Device priority: Desktop / Phone / Balanced
+
+## 4. Brand Direction
+
+- Brand personality:
+- Core concept:
+- Visual memory point:
+- Typography direction:
+- Color direction:
+- Image strategy:
+- Motion character:
+- Avoid:
+
+Links to source materials
+
+- Brand Voice:
+- Style Guide:
+- Inspiration:
+
+## 5. Content Facts
+
+| Fact | Value / Source | Status |
+|---|---|---|
+| Address |  | Approved / Draft / Missing / Demo |
+| Phone |  |  |
+| Email |  |  |
+| Opening hours |  |  |
+| Social links |  |  |
+| Prices |  |  |
+| Legal / copyright |  |  |
+
+Never fill in facts marked `Missing` to suit a visual need.
+
+## 6. Sitemap and Page Goals
+
+| Page | Path | User goal | Primary CTA | Content source | Status |
+|---|---|---|---|---|---|
+| Home | `/` |  |  |  | Planned |
+
+Every page must have a distinct purpose. A page's popularity on other sites is insufficient reason to create it.
+
+## 7. Section Plan
+
+| Page | Section | Purpose | Content | Component / Pattern | Status |
+|---|---|---|---|---|---|
+| Home | Hero |  |  |  | Planned |
+
+## 8. Conversion Paths
+
+Record the shortest path users can take to reach their goal.
+
+```text
+Landing
+→ Understand offer
+→ See proof/content
+→ CTA
+→ Contact / Visit / Buy / Book
+```
+
+- Phone:
+- Email:
+- Map:
+- Social:
+- Form / booking / purchase:
+
+## 9. System Plan
+
+### Text Styles
+
+- Display:
+- H1:
+- H2:
+- H3:
+- Body Large:
+- Body:
+- Caption:
+- Label:
+- Button Label:
+
+### Color Styles
+
+- Background / Base:
+- Background / Inverse:
+- Surface:
+- Text / Primary:
+- Text / Secondary:
+- Accent / Primary:
+- Border / Divider:
+- State / Hover:
+- State / Focus:
+
+### Shared Components
+
+- Navbar:
+- Footer:
+- Primary Button:
+- Secondary Button:
+- Repeated content components:
+
+### CMS Decision
+
+- CMS required: Yes / No / Later
+- Collections:
+- Reason:
+
+## 10. Responsive Plan
+
+| Area | Desktop | Tablet | Phone |
+|---|---|---|---|
+| Navbar |  |  |  |
+| Hero |  |  |  |
+| Main grids |  |  |  |
+| Footer |  |  |  |
+| Special interactions |  |  |  |
+
+Test widths: 320 / 390 / 810 / 1200 / 1440+
+
+## 11. Motion and Interaction Plan
+
+- Page/section enter:
+- Navbar behavior:
+- Button/link hover:
+- Image hover:
+- Gallery/Lightbox:
+- Overlay/Menu:
+- Reduced Motion decision:
+
+Prefer verified patterns from `framer/basic/patterns/pattern-recipes.md`.
+
+## 12. Assets
+
+- Source folder:
+- Contact sheet:
+- Web output folder:
+- Hero assets:
+- Gallery assets:
+- Missing assets:
+- License status:
+
+Follow `framer/basic/workflows/image-workflow.md` for image work.
+
+## 13. Definition of Ready
+
+- [ ] The site's goals and target users are clear.
+- [ ] The sitemap and purpose of each page are clear.
+- [ ] The primary CTA and conversion path are clear.
+- [ ] Brand direction and Inspiration are clear.
+- [ ] Official facts are Approved and gaps are marked.
+- [ ] The main copy and assets are sufficient to begin.
+- [ ] Required and explicitly excluded features are recorded.
+
+Before the project is Ready, structural exploration is allowed. Keep guesses out of final deliverables.
+
+## 14. Build Status Matrix
+
+| Page | Content | Styles | Components | Links | SEO | Alt | Desktop | Tablet | Phone | Preview |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Home | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ |
+
+## 15. Decisions and Exceptions
+
+Record only decisions that will affect later work.
+
+| Decision | Reason | Scope | Date |
+|---|---|---|---|
+
+## 16. Recovery State
+
+- Active Framer session:
+- Current page/component:
+- Last successful change:
+- Verified breakpoints:
+- Remaining work:
+- Important local asset paths:
+
+For long tasks, update this section after each phase so work can resume after reconnecting without rereading and rebuilding from scratch.

@@ -11,12 +11,84 @@
   "skip_markdown_link_globs": [],
   "immutable_archives": {
     ".agents/skills/design-taste/references/original-design-taste.md": "aa194351b246b8b4799099d4ed7b033d29eab6e6e3d58d8d2172978be7b3ec89",
-    "history/repository/agents-pre-router-2026-08-15.md": "41d6e7173072abf3ace332decebdeb4612ce2a2f5e4a5fc493bdcd015a86b3a1",
-    "history/repository/readme-pre-router-2026-08-15.md": "fa477f890adfd7d06526103f34f05efa325638c11434c87318ce184c6f60cd1e",
-    "history/repository/project-manifest-template-pre-split-2026-08-15.md": "c05718d0cdebe84c78520b733669962172848141400620565f39cf88614b766e",
-    "history/repository/2026-10-03-independent-routing-evaluation.md": "3e7fe33b62a4c3f8bad98fec0f5efa8d99f339aba045c5828238d7b44864e035"
+    "History/repository/agents-pre-router-2026-08-15.md": "41d6e7173072abf3ace332decebdeb4612ce2a2f5e4a5fc493bdcd015a86b3a1",
+    "History/repository/readme-pre-router-2026-08-15.md": "fa477f890adfd7d06526103f34f05efa325638c11434c87318ce184c6f60cd1e",
+    "History/repository/project-manifest-template-pre-split-2026-08-15.md": "c05718d0cdebe84c78520b733669962172848141400620565f39cf88614b766e",
+    "History/repository/2026-10-03-independent-routing-evaluation.md": "3e7fe33b62a4c3f8bad98fec0f5efa8d99f339aba045c5828238d7b44864e035"
   },
   "semantic_markdown_migrations": {
+    "framer/README.md": {
+      "destination": "Framer/README.md",
+      "reason": "V2.5 normalized the path. V2.7 translated the text in place and retained the 10 headings in order."
+    },
+    "framer/basic/README.md": {
+      "destination": "Framer/Basic/README.md",
+      "reason": "V2.5 normalized the path. V2.7 translated the text in place and retained the 6 headings in order."
+    },
+    "framer/basic/patterns/buttons.md": {
+      "destination": "Framer/Basic/patterns/buttons.md",
+      "reason": "V2.5 normalized the path. V2.7 translated the text in place and retained the 15 headings in order."
+    },
+    "framer/basic/patterns/motion-design.md": {
+      "destination": "Framer/Basic/patterns/motion-design.md",
+      "reason": "V2.5 normalized the path. V2.7 translated the text in place and retained the 31 headings in order."
+    },
+    "framer/basic/patterns/navbar-footer.md": {
+      "destination": "Framer/Basic/patterns/navbar-footer.md",
+      "reason": "V2.5 normalized the path. V2.7 translated the text in place and retained the 17 headings in order."
+    },
+    "framer/basic/patterns/pattern-recipes.md": {
+      "destination": "Framer/Basic/patterns/pattern-recipes.md",
+      "reason": "V2.5 normalized the path. V2.7 translated the text in place and retained the 10 headings in order."
+    },
+    "framer/basic/standards/website-baseline.md": {
+      "destination": "Framer/Basic/standards/website-baseline.md",
+      "reason": "V2.5 normalized the path. V2.7 translated the text in place and retained the 36 headings in order."
+    },
+    "framer/basic/workflows/build-checklist.md": {
+      "destination": "Framer/Basic/workflows/build-checklist.md",
+      "reason": "V2.5 normalized the path. V2.7 translated the text in place and retained the 19 headings in order."
+    },
+    "framer/basic/workflows/change-control.md": {
+      "destination": "Framer/Basic/workflows/change-control.md",
+      "reason": "V2.5 normalized the path. V2.7 translated the text in place and retained the 14 headings in order."
+    },
+    "framer/basic/workflows/image-workflow.md": {
+      "destination": "Framer/Basic/workflows/image-workflow.md",
+      "reason": "V2.5 normalized the path. V2.7 translated the text in place and retained the 22 headings in order."
+    },
+    "framer/basic/workflows/token-saving.md": {
+      "destination": "Framer/Basic/workflows/token-saving.md",
+      "reason": "V2.5 normalized the path. V2.7 translated the text in place and retained the 19 headings in order."
+    },
+    "framer/checklist.md": {
+      "destination": "Framer/checklist.md",
+      "reason": "V2.5 normalized the path. V2.7 translated the text in place and retained the 42 headings in order."
+    },
+    "inspiration/products/apple/inspiration.md": {
+      "destination": "Inspiration/products/apple/inspiration.md",
+      "reason": "V2.5 normalized the path. V2.7 translated the text in place and retained the 11 headings in order."
+    },
+    "inspiration/restaurant/ nirvana-on-vitoria/inspiration.md": {
+      "destination": "Inspiration/restaurant/ nirvana-on-vitoria/inspiration.md",
+      "reason": "V2.5 normalized the path. V2.7 translated the text in place and retained the 0 headings in order."
+    },
+    "inspiration/restaurant/balkan-bakery/inspiration.md": {
+      "destination": "Inspiration/restaurant/balkan-bakery/inspiration.md",
+      "reason": "V2.5 normalized the path. V2.7 translated the text in place and retained the 1 headings in order."
+    },
+    "inspiration/restaurant/dutch-treat-restaurant/case-study.md": {
+      "destination": "Inspiration/restaurant/dutch-treat-restaurant/case-study.md",
+      "reason": "V2.5 normalized the path. V2.7 translated the text in place and retained the 14 headings in order."
+    },
+    "inspiration/restaurant/masayoshi/insipiration.md": {
+      "destination": "Inspiration/restaurant/masayoshi/insipiration.md",
+      "reason": "V2.5 normalized the path. V2.7 translated the text in place and retained the 0 headings in order."
+    },
+    "inspiration/restaurant/dutch-treat-restaurant/HANDOFF.md": {
+      "destination": "Inspiration/restaurant/dutch-treat-restaurant/HANDOFF.md",
+      "reason": "The historical handoff remains retired. Its links now point to the actual Redesign manifest and preserved local handoff after directory normalization."
+    },
     "framer/advance-design/aurelia/text-reel.md": {
       "destination": "Framer/Advanced_Design/aurelia/reel-relative-design.md",
       "reason": "The Reel Text reference was renamed after integrating the Submit Roofing Button Arrow reel into one canonical reel-related pattern."
@@ -101,10 +173,10 @@
       "## Repository writing language",
       "New or revised repository-authored prose must be written in English",
       "not authorization for a repository-wide translation",
-      "## 轻量 Workflow Observation",
-      "history/workflow-observations/README.md",
-      "不是新的开工 Gate",
-      "普通建设不得预读 observations"
+      "## Lightweight Workflow Observation",
+      "History/workflow-observations/README.md",
+      "never a startup gate",
+      "Do not preload observations during ordinary construction"
     ],
     ".agents/skills/knowledge-maintenance/SKILL.md": [
       "repository-authored prose in English",
@@ -116,7 +188,7 @@
       "## Knowledge Base Version",
       "project-specific Content Library workspaces local-only",
       "## Workflow Observations",
-      "history/workflow-observations/"
+      "History/workflow-observations/"
     ],
     "Content_Library/README.md": [
       "## Git tracking boundary",
@@ -124,7 +196,7 @@
       "Git is not the backup for local-only project data",
       "## Local project discovery"
     ],
-    "history/workflow-observations/README.md": [
+    "History/workflow-observations/README.md": [
       "Do not preload",
       "one append-only file per project",
       "Do not create a file after every Prompt",
@@ -132,7 +204,7 @@
       "Workflow candidate",
       "not automatically a new rule"
     ],
-    "framer/README.md": [
+    "Framer/README.md": [
       "## 0. Live Canvas Hard Gate",
       "Gate remains closed",
       "Framer MCP gate receipt",
@@ -175,15 +247,15 @@
       "Framer MCP gate receipt",
       "Visual Direction Contract"
     ],
-    "framer/basic/workflows/change-control.md": [
-      "## 将知识规则编译进组件请求合同",
+    "Framer/Basic/workflows/change-control.md": [
+      "## Compile Knowledge Rules into the Component Request Contract",
       "## Component Requirement Contract",
       "Decision / N/A reason",
       "Contract status: Ready",
       "## Visual Direction Contract",
       "Visual contract receipt"
     ],
-    "framer/basic/workflows/build-checklist.md": [
+    "Framer/Basic/workflows/build-checklist.md": [
       "## 0A. Visual Direction Gate",
       "Contract status: Ready",
       "Visual contract receipt",
@@ -194,20 +266,20 @@
       "Structural status",
       "Visual status"
     ],
-    "framer/basic/standards/website-baseline.md": [
+    "Framer/Basic/standards/website-baseline.md": [
       "Max-width ownership rule",
       "deepest valid max-width owner",
       "senior structural parent",
       "bounded canvas / centered shell"
     ],
-    "framer/basic/workflows/preflight-audit.md": [
+    "Framer/Basic/workflows/preflight-audit.md": [
       "deepest valid max-width owner",
       "senior structural parent",
       "bounded-canvas exception"
     ],
-    "framer/checklist.md": [
+    "Framer/checklist.md": [
       "Component Requirement Contract",
-      "不得带未分类的 `[ ]` 结束",
+      "Do not finish with unclassified `[ ]` items",
       "Deferred",
       "Visual Direction Contract",
       "deepest valid max-width owner",
@@ -234,29 +306,29 @@
       "Structural status",
       "Visual status"
     ],
-    "framer/basic/workflows/token-saving.md": [
+    "Framer/Basic/workflows/token-saving.md": [
       "targeted read",
       "Component Definition",
       "width ownership"
     ],
-    "framer/basic/workflows/image-workflow.md": [
+    "Framer/Basic/workflows/image-workflow.md": [
       "≤ 1200px",
       "≤ 1MB",
       "≤ 2MP",
       "dataless",
       "Asset usage ledger"
     ],
-    "framer/basic/standards/layer-naming.md": [
+    "Framer/Basic/standards/layer-naming.md": [
       "scrollTargetEnabled"
     ],
-    "framer/basic/patterns/navbar-footer.md": [
+    "Framer/Basic/patterns/navbar-footer.md": [
       "SET_VARIANT"
     ],
-    "framer/basic/patterns/motion-design.md": [
+    "Framer/Basic/patterns/motion-design.md": [
       "82vh",
       "860px"
     ],
-    "framer/basic/standards/marketplace-guidelines.md": [
+    "Framer/Basic/standards/marketplace-guidelines.md": [
       "Marketplace"
     ],
     "Framer/Advanced_Design/aurelia/image-strip-number-reel.md": [
@@ -274,14 +346,14 @@
   "inactive_document_reasons": {},
   "required_routes": {
     "README.md": [
-      "framer/README.md#code-components"
+      "Framer/README.md#code-components"
     ],
     "AGENTS.md": [
-      "framer/README.md#code-components",
-      "framer/README.md",
+      "Framer/README.md#code-components",
+      "Framer/README.md",
       ".agents/skills/knowledge-maintenance/SKILL.md",
       ".agents/skills/knowledge-maintenance/SKILL.md#version-every-shared-revision",
-      "history/workflow-observations/README.md#closeout",
+      "History/workflow-observations/README.md#closeout",
       "Framer/README.md#template-packaging"
     ],
     ".agents/skills/knowledge-maintenance/SKILL.md": [
@@ -297,28 +369,28 @@
       "AGENTS.md#live-framer-canvas-gate"
     ],
     ".agents/skills/framer-components/SKILL.md": [
-      "framer/README.md#code-components",
+      "Framer/README.md#code-components",
       "AGENTS.md#live-framer-canvas-gate",
-      "framer/README.md#2-只选一个-primary-repo-skill",
-      "framer/basic/standards/website-baseline.md#max-width-ownership",
-      "framer/basic/standards/website-baseline.md#code-component-sizing",
-      "framer/basic/standards/website-baseline.md#code-component-verification",
-      "history/workflow-observations/README.md#closeout"
+      "Framer/README.md#2-choose-one-primary-repo-skill",
+      "Framer/Basic/standards/website-baseline.md#max-width-ownership",
+      "Framer/Basic/standards/website-baseline.md#code-component-sizing",
+      "Framer/Basic/standards/website-baseline.md#code-component-verification",
+      "History/workflow-observations/README.md#closeout"
     ],
     ".agents/skills/framer-layout-responsive/SKILL.md": [
       "AGENTS.md#live-framer-canvas-gate",
-      "framer/README.md#2-只选一个-primary-repo-skill",
-      "framer/basic/standards/website-baseline.md#max-width-ownership"
+      "Framer/README.md#2-choose-one-primary-repo-skill",
+      "Framer/Basic/standards/website-baseline.md#max-width-ownership"
     ],
     ".agents/skills/framer-interactions/SKILL.md": [
       "AGENTS.md#live-framer-canvas-gate",
-      "framer/README.md#2-只选一个-primary-repo-skill"
+      "Framer/README.md#2-choose-one-primary-repo-skill"
     ],
     ".agents/skills/framer-qa/SKILL.md": [
       "AGENTS.md#live-framer-canvas-gate",
-      "framer/README.md#2-只选一个-primary-repo-skill",
-      "framer/basic/standards/website-baseline.md#max-width-ownership",
-      "history/workflow-observations/README.md#closeout",
+      "Framer/README.md#2-choose-one-primary-repo-skill",
+      "Framer/Basic/standards/website-baseline.md#max-width-ownership",
+      "History/workflow-observations/README.md#closeout",
       "Framer/Basic/workflows/Template_Packaging.md",
       "Content_Library/README.md#current-state-contract"
     ],
@@ -339,18 +411,18 @@
     ],
     "Framer/README.md": [
       "AGENTS.md#live-framer-canvas-gate",
-      "Framer/basic/standards/website-baseline.md#max-width-ownership",
+      "Framer/Basic/standards/website-baseline.md#max-width-ownership",
       ".agents/skills/framer-components/SKILL.md",
-      "Framer/basic/standards/website-baseline.md#code-component-verification",
-      "Framer/basic/standards/website-baseline.md#code-component-sizing",
-      "history/workflow-observations/README.md#closeout",
+      "Framer/Basic/standards/website-baseline.md#code-component-verification",
+      "Framer/Basic/standards/website-baseline.md#code-component-sizing",
+      "History/workflow-observations/README.md#closeout",
       "Framer/Basic/workflows/Template_Packaging.md",
       ".agents/skills/framer-qa/SKILL.md"
     ],
     "Framer/checklist.md": [
       "AGENTS.md#live-framer-canvas-gate",
-      "Framer/basic/standards/website-baseline.md#code-component-verification",
-      "history/workflow-observations/README.md#closeout",
+      "Framer/Basic/standards/website-baseline.md#code-component-verification",
+      "History/workflow-observations/README.md#closeout",
       "Framer/Basic/workflows/Template_Packaging.md",
       "Framer/Basic/standards/layer-naming.md#packaging-review",
       "Framer/Basic/standards/layer-naming.md#scroll-section-naming",

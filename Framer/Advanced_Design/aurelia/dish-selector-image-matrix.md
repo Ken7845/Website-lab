@@ -1,30 +1,30 @@
 
-# Framer 高级组件：Dish Selector 图片矩阵与文字 Reel
+# Advanced Framer Component — Dish Selector Image Matrix and Text Reels
 
 > Status: **Canonical selector / reel; project-specific**.
 > Provenance: AURELIA fixed seven-item selector, exact recorded instance 2026-08-10.
 > Verification boundary: Parameters belong to this example; content count, width and breakpoint changes need fresh validation. Repository classification added 2026-10-03; no fresh Canvas verification.
 
-## 适用范围
+## When to use it
 
-用于固定数量的菜品、作品或产品选择器：点击缩略图后，当前主图横向推入，其他缩略图保持较暗和较小；数字、标题与说明在各自裁切窗口内同步滚动。
+Use this pattern for a selector with a fixed number of dishes, projects or products. Clicking a thumbnail slides the corresponding main image in horizontally. Other thumbnails remain dimmer and smaller. The number, title and description roll in sync within their own clipping windows.
 
-此模式适合“图片是叙事主体、文字是随选择状态更新的辅助信息”的场景。它不是普通 gallery grid，也不应用于条目数量会频繁增减的 CMS 列表。
+This pattern suits a visual narrative led by images, with supporting text that updates on selection. Avoid using it for an ordinary gallery grid or a CMS list whose item count changes frequently.
 
-## 交互目标
+## Interaction goals
 
-- 点击任一缩略图，切换到对应 Item Variant。
-- 当前缩略图放大并提高亮度；其余项缩小、降低亮度，但仍可点击。
-- 一个连续的 Image Strip 横向移动，令新图从右侧进入；不采用逐张显示/隐藏或 opacity crossfade。
-- Number、Title、Description 是三个独立的 vertical reel：同一状态一次只显示各自的一行。
-- 每个断点各有独立坐标系。Phone 不是 Desktop 的缩小副本。
+- Click any thumbnail to switch to the corresponding Item Variant.
+- Enlarge and brighten the current thumbnail. Shrink and dim the others while keeping them clickable.
+- Move one continuous Image Strip horizontally so the new image enters from the right. Avoid toggling individual images or crossfading opacity.
+- Number, Title and Description each use an independent vertical reel. Each reel shows one row per state.
+- Give each breakpoint an independent coordinate system. Phone requires its own layout instead of a scaled Desktop copy.
 
-## 推荐组件模型
+## Recommended component model
 
 ```text
 DishSelector Component
 ├── Content Properties
-│   ├── Dish 01–07 Image       # 同一属性绑定主图和缩略图
+│   ├── Dish 01–07 Image       # Bind the main image and thumbnail to the same Property
 │   ├── Dish 01–07 Title
 │   ├── Dish 01–07 Story       # Desktop / Tablet
 │   └── Dish 01–07 Phone Description
@@ -48,39 +48,39 @@ DishSelector Component
         └── Preview 07 → SET_VARIANT Item 07
 ```
 
-## 内容、状态与可替换路径
+## Content, state and replacement paths
 
-Variant 只负责“当前选中项 + 断点”的状态，不负责储存不同图片或菜品文案。每一项内容应由 Component Property 提供：主图和对应缩略图必须引用同一 Image Property，避免模板用户换图时只改到其中一处。
+Each Variant represents only the current selection and breakpoint. Store individual dish images and copy in Component Properties. The main image and its matching thumbnail must reference the same Image Property so template users can replace both in one edit.
 
-7 个固定内容项可使用 21 个状态（7 项 × 3 断点）；若数量会动态变化，应改用 CMS / Carousel，而不是继续堆叠 Variant。
+For 7 fixed items, use 21 states (7 items × 3 breakpoints). If the count changes dynamically, switch to CMS / Carousel instead of accumulating more Variants.
 
-## 图片矩阵的核心：固定裁切框，移动单一轨道
+## Image matrix — One moving track inside a fixed clipping frame
 
-`Image Viewport` 是裁切框和位移坐标系，必须 `layout: null`、`overflow: clip`，并在每个断点使用固定宽高。每张 slide 的固定宽高必须等于该断点的 Viewport。
+`Image Viewport` is both the clipping frame and the displacement coordinate system. Set `layout: null` and `overflow: clip`, with fixed width and height at each breakpoint. Every slide must match the Viewport's fixed width and height at that breakpoint.
 
 ```text
 Image Strip left = -(itemIndex × slidePitch) + opticalCorrection
 ```
 
-`slidePitch` 不是父容器剩余宽度，也不能用 `1fr` 或百分比推导。父级宽度变化时，只有 Viewport、slide 与 left 同属稳定坐标系，边框才不会露出上一张/下一张图或出现空隙。
+`slidePitch` is independent of the parent's remaining width. Never derive it from `1fr` or a percentage. As the parent changes width, the Viewport, slide and left offset must share a stable coordinate system to prevent gaps or glimpses of the previous or next image at the edges.
 
-### 底层实现逻辑：两个独立的尺寸系统
+### Implementation logic — Two independent sizing systems
 
-这个组件同时有两个系统，不能混为一谈：
+Keep the component's two sizing systems separate.
 
 ```text
-外部响应式系统
-Page Section → Component Instance → 可用空间 / breakpoint
+Outer responsive layout
+Page Section → Component Instance → available space / breakpoint
         │
-        └── 选择对应的 Desktop / Tablet / Phone Variant
+        └── Select the corresponding Desktop / Tablet / Phone Variant
 
-内部动画坐标系统
+Internal animation coordinates
 Fixed Viewport / Window → Fixed Slide / Reel Row → state left / top
 ```
 
-外部 Instance 可以随着页面收缩、换列或拥有 `max-width`；它的职责是提供足够的空间并切到正确的 Variant。内部 Viewport、slide、文字窗口和 reel row 的职责则是维持不变的像素坐标。不要让一个节点同时承担这两种职责。
+The external Instance can shrink with the page, change columns or have a `max-width`. Its job is to provide enough space and switch to the correct Variant. The internal Viewport, slides, text windows and reel rows maintain stable pixel coordinates. Keep these two responsibilities on separate nodes.
 
-对于图片：`Viewport.width === Slide.width === slidePitch`。对于文字：`Window.height === row.height`，而 `reelPitch === row.height + gap`。因此切换状态只是在同一条连续轨道上移动一个确定距离，而不是重新计算或缩放图片/文字。
+For images, `Viewport.width === Slide.width === slidePitch`. For text, `Window.height === row.height` and `reelPitch === row.height + gap`. A state change moves a continuous track a known distance without recalculating or scaling the images or text.
 
 ```text
 Selected index i (0-based)
@@ -90,61 +90,61 @@ titleReel.top   = -(i × titlePitch)
 bodyReel.top    = -(i × bodyPitch)
 ```
 
-先使用数学基准对齐边框，再允许每个状态做极小的 `opticalCorrection`。光学校正只能在截图证明边框准确后加入，不能用来掩盖错误 pitch。
+First align the edges mathematically. Only after screenshots confirm accurate boundaries may individual states receive a tiny `opticalCorrection`. Never use optical correction to conceal an incorrect pitch.
 
-### 为什么图片不会被过度拉伸
+### Preventing excessive image stretching
 
-外层 Section 可以响应；主图轨道不能响应式拉伸。正确关系如下：
+The outer Section can respond to width changes while the main image track retains its fixed dimensions.
 
 ```text
 Responsive outer section
-└── Component Instance (为当前 Variant 留出稳定可用空间)
+└── Component Instance (reserves stable space for the current Variant)
     └── Image Viewport — Fixed width + Fixed height + overflow clip
         └── Image Strip — Fixed total width, horizontal Stack, gap 0
             └── Each Slide — exactly Viewport width × Viewport height
-                └── Image Fill — 在自身 slide 内按既定 crop / focus 展示
+                └── Image Fill — displays each image with the intended crop / focus in its own slide
 ```
 
-- Viewport 是唯一的可见边界；它不使用 `Fill`、`%` 或 `1fr` 参与轨道计算。
-- 每张 slide 必须与 Viewport 同尺寸。`fit` / `cover` 只决定图像在 slide 内的裁切方式，不能改变 slide 尺寸。
-- Instance 若变窄到不能容纳该 Variant 的固定 Viewport，应由页面切到 Phone Variant、改外层排版或限制 Instance 最大宽度；绝不能让 Desktop slide 被压缩。
-- Preview 要测试“可用空间变化”而不只是设备名：调整页面实例所在父容器/Preview 宽度后，Viewport 边界、01/04/07 的 strip left、图片焦点与相邻 slide 残留都必须保持正确。
+- The Viewport is the sole visible boundary. Keep `Fill`, `%` and `1fr` out of its track calculations.
+- Each slide must match the Viewport dimensions. `fit` / `cover` control only cropping inside the slide and must leave its dimensions unchanged.
+- If the Instance becomes too narrow for a Variant's fixed Viewport, switch the page to the Phone Variant, change the outer layout or limit the Instance's maximum width. Never compress a Desktop slide.
+- Test changes in available space in Preview as well as named devices. Resize the page instance's parent container or the Preview width, then verify Viewport boundaries, strip left offsets for 01/04/07, image focus and the absence of neighboring slide fragments.
 
-缩略图 rail 不移动图片轨道；它只触发 `SET_VARIANT` 并显示 selected 状态。推荐将当前项的 scale / brightness 放在 Preview 本身，而非外层 rail，以免 hover 或 selected 状态推开相邻项。
+The thumbnail rail only triggers `SET_VARIANT` and displays the selected state. The Variant handles image track movement. Apply the current item's scale / brightness to the Preview itself so hover or selected states leave neighboring items in place.
 
-## Reel 的核心：窗口高度 + 实际 pitch
+## Reel fundamentals — Window height and actual pitch
 
-每段会滚动的文字都需要独立结构：固定高度、裁切溢出的 Window 包裹一个 vertical Stack Reel，Reel 中每项为独立 Rich Text。不要把所有数字或所有文案写进一个文本框。
+Each scrolling text element needs a separate structure. A fixed-height Window clips overflow around a vertical Stack Reel, with a separate Rich Text layer per item. Avoid combining all numbers or all copy in one text box.
 
 ```text
 reel top = -(itemIndex × rowPitch) + opticalCorrection
 rowPitch = actual rendered row height + stack gap
 ```
 
-必须按实际 Rich Text 的 line-height 和 Stack gap 测量 `rowPitch`，不能仅按 font-size 猜算。长说明与 Phone 短说明必须是两条不同轨道：两者行高、窗口高度和 pitch 不同。`/07` 等恒定部分放在 Number Reel 外，避免它随当前号码滚动。
+Measure `rowPitch` using the actual Rich Text line-height and Stack gap. Font size alone is insufficient. Long descriptions and short Phone descriptions need separate tracks because their line heights, window heights and pitches differ. Keep fixed text such as `/07` outside the Number Reel so it stays still as the current number rolls.
 
-所有轨道采用相近的原生 spring transition，使图片、数字、标题和说明在同一方向、相近时序完成；避免 opacity crossfade 造成图像残影或方向感消失。
+Use similar native spring transitions across tracks so images, numbers, titles and descriptions finish with a consistent sense of direction and similar timing. Avoid opacity crossfades that leave ghost images or obscure the direction of travel.
 
-### 文字改变后的对齐策略
+### Alignment after text changes
 
-文字变更不是只改内容：先判断它会不会改变 row 的实际高度。若 Phone Description 是一行模式，就必须同时满足：
+Before editing text, determine whether the change will affect the actual row height. Single-line Phone Descriptions must meet all of the following conditions.
 
-1. 每项文字可在 Short Description Window 内单行显示。
-2. 每个 Rich Text row 使用相同的固定 height；不要让某一条以 `auto` 高度换行。
-3. 文字 reel 的 `top` 按 `row.height + gap` 重算，所有 7 个 Phone 状态都使用同一 pitch。
-4. 只有上述三项成立时，才可以只改 Phone Description Property；不要顺手改图片轨道、数字轨道或 Desktop/Tablet 长说明。
+1. Every entry fits on one line within the Short Description Window.
+2. Every Rich Text row has the same fixed height. Never let a single row wrap using `auto` height.
+3. Recalculate the text reel's `top` using `row.height + gap`. All 7 Phone states must use the same pitch.
+4. Only when the first three conditions hold can the change be limited to the Phone Description Property. Leave the image track, number track and Desktop/Tablet long descriptions untouched.
 
-若一条文本无法单行容纳，优先缩短文案，而不是改小字号、减小 gap 或让单行轨道变成两行。若业务明确要求两行，应新建 Phone 两行说明 Variant / 独立 Reel，并完整重算 window、row height、pitch 与 7 个 state top；这不是一个“文案小改”。
+If one entry fails to fit on a single line, shorten the copy first. Avoid reducing font size, shrinking the gap or forcing a single-line track to hold two lines. If the requirement explicitly calls for two lines, create a two-line Phone description Variant / separate Reel and recalculate the window, row height, pitch and all 7 state top offsets. This requires structural work beyond a copy edit.
 
-## AURELIA 已验证尺寸（固定 7 项）
+## Verified AURELIA dimensions (7 fixed items)
 
-| 断点 | Image Viewport / Slide | Image Strip | 图片 left pitch | Number pitch | Title pitch | Description pitch |
+| Breakpoint | Image Viewport / Slide | Image Strip | Image left pitch | Number pitch | Title pitch | Description pitch |
 |---|---:|---:|---:|---:|---:|---:|
-| Desktop | 585px × 410px | 4091px × 410px | 585px（再做微小光学校正） | 约 108px | 52px | 94px |
-| Tablet | 500px × 410px | 4091px × 410px | 500px | 约 107px | 52px | 94px |
-| Phone | 350px × 250px | 2450px × 250px | 350px | 68px | 48px | 30px（短说明） |
+| Desktop | 585px × 410px | 4091px × 410px | 585px (plus a small optical correction) | About 108px | 52px | 94px |
+| Tablet | 500px × 410px | 4091px × 410px | 500px | About 107px | 52px | 94px |
+| Phone | 350px × 250px | 2450px × 250px | 350px | 68px | 48px | 30px (short description) |
 
-Phone 的完整状态位置：
+These offsets cover every Phone state.
 
 ```text
 Image Strip left: 0, -350, -700, -1050, -1400, -1750, -2100
@@ -153,76 +153,76 @@ Title Reel top:   0,  -48,  -96,  -144,  -192,  -240,  -288
 Short Reel top:   0,  -30,  -60,   -90,  -120,  -150,  -180
 ```
 
-Phone 短说明窗口为 230px × 20px；每一行说明必须在这一宽度内保持一行，避免换行改变 30px pitch 并破坏同步。AURELIA 当前 transition：文字/数字为 `spring-duration 0.42s 0.16 0s`，Phone 图片轨道为 `spring-duration 0.52s 0.18 0s`。
+The Phone short description window is 230px × 20px. Each description must fit on one line at this width to prevent wrapping from changing the 30px pitch and breaking synchronization. The recorded AURELIA transitions are `spring-duration 0.42s 0.16 0s` for text/numbers and `spring-duration 0.52s 0.18 0s` for the Phone image track.
 
-## 实施顺序
+## Implementation order
 
-1. 在页面实例中先确定每个断点可提供的空间。
-2. 在组件内建立独立的 Desktop、Tablet、Phone Variant；先固定 Viewport，再固定全部 slide。
-3. 绑定 Image / Title / Story / Phone Description Properties；同项主图和缩略图复用一个 Image Property。
-4. 建立 Number、Title、Long Description、Short Description 四条独立 Reel；仅在相应断点显示。
-5. 根据实际 row height + gap 计算每条 Reel 的 top；根据 slide 宽度计算 Image Strip left。
-6. 将每个 Preview 接到原生 `SET_VARIANT`；为 selected 状态设置清晰的亮度/缩放差异，Phone 不依赖 hover。
-7. 先在外部实例验证 Item 01、04、07，再检查中间项与不同可用宽度。
+1. Determine the space available to the page instance at each breakpoint.
+2. Build independent Desktop, Tablet and Phone Variants in the component. Fix the Viewport dimensions first, then those of every slide.
+3. Bind Image / Title / Story / Phone Description Properties. Reuse one Image Property for each item's main image and thumbnail.
+4. Build four separate Reels for Number, Title, Long Description and Short Description. Show each only at the appropriate breakpoints.
+5. Calculate each Reel's top offset from the actual row height + gap. Calculate Image Strip left from the slide width.
+6. Connect each Preview to native `SET_VARIANT`. Give the selected state a clear brightness/scale difference. Phone must work without hover.
+7. Verify Items 01, 04 and 07 in an external instance first, then check the intervening items and different available widths.
 
-## 外部 Preview：响应式验证方法
+## External Preview — Responsive verification
 
-预览不以 Component Canvas 为准，按以下顺序在实际页面 Instance 验证：
+Verify the actual page Instance in the following order. The Component Canvas alone is insufficient.
 
-1. 记录目标 breakpoint 的 Instance 可用宽度、Image Viewport 尺寸、slide 尺寸、各 reel window 尺寸与 state pitch。
-2. 在 Desktop / Tablet / Phone 分别选中 01、04、07；首项检查起点，中项检查同步，末项检查轨道尾部。
-3. 对每个断点只改变外层的可用空间一次：Desktop/Tablet 检查固定 Viewport 没有被父级拉伸；Phone 在 320px 与 390px 检查主图没有溢出、文本不换行、Preview 仍可触控。
-4. 触发一次缩略图切换，确认图片只由 Image Strip `left` 移动，数字/标题/文字只由各自 Reel `top` 移动；不能以 opacity 或 visibility 替代移动。
-5. 若问题出现，先沿着 `Section → Instance → Variant → Viewport/Window → Strip/Reel` 找第一个尺寸或状态不一致的节点。不要先缩字号或逐张移动图片。
+1. Record the available Instance width, Image Viewport dimensions, slide dimensions, each reel window's dimensions and the state pitch at the target breakpoint.
+2. On Desktop / Tablet / Phone, select 01, 04 and 07. Check the starting point on the first item, synchronization on the middle item and the end of the track on the last.
+3. At each breakpoint, change only the outer available space once. On Desktop/Tablet, confirm the parent leaves the fixed Viewport unstretched. On Phone at 320px and 390px, check for main image overflow, text wrapping and touch access to the Previews.
+4. Trigger a thumbnail switch. Confirm that only Image Strip `left` moves the image, and only each Reel's `top` moves its respective number, title or text. Opacity and visibility cannot substitute for movement.
+5. If something fails, follow `Section → Instance → Variant → Viewport/Window → Strip/Reel` to find the first node with inconsistent dimensions or state. Avoid starting with smaller type or individual image adjustments.
 
-### 一次性验收矩阵
+### Single-pass acceptance matrix
 
-| 检查项 | 01 | 04 | 07 | 宽度变化 | 通过标准 |
+| Check | 01 | 04 | 07 | Width change | Pass condition |
 |---|---:|---:|---:|---:|---|
-| 图片窗口 | 必测 | 必测 | 必测 | 必测 | 无露白、无相邻 slide、无非预期拉伸 |
-| 数字 Reel | 必测 | 必测 | 必测 | — | 当前数字完整，`/07` 不移动 |
-| 标题 Reel | 必测 | 必测 | 必测 | — | 仅当前标题处于窗口内 |
-| Phone 短说明 | 必测 | 必测 | 必测 | 320 / 390 | 单行、无裁切、top 为统一 pitch |
-| Preview rail | 必测 | 必测 | 必测 | 390 | 当前项显著且所有缩略图可点击 |
-| Desktop / Tablet 回归 | — | — | — | 各一次 | Phone 编辑未改变其文案、轨道或图片 |
+| Image window | Required | Required | Required | Required | No white gaps, neighboring slides or unintended stretching |
+| Number Reel | Required | Required | Required | — | Current number fully visible, `/07` stationary |
+| Title Reel | Required | Required | Required | — | Only the current title appears in the window |
+| Phone short description | Required | Required | Required | 320 / 390 | Single line, no clipping, consistent pitch for top offsets |
+| Preview rail | Required | Required | Required | 390 | Current item stands out and all thumbnails stay clickable |
+| Desktop / Tablet regression | — | — | — | Once each | Phone edits leave their copy, tracks and images unchanged |
 
-## 验收与回归检查
+## Acceptance and regression checks
 
-- Item 01：主图左边框、数字、标题与短说明同时落在窗口起点。
-- Item 04：图片没有相邻 slide 残留；三个文字 reel 都显示第 4 行。
-- Item 07：轨道末端不露白、不超出、不跳位。
-- Phone 320px 与 390px：短说明不换行，无横向溢出，Preview 仍可触控。
-- Desktop / Tablet：各自轨道位置不因 Phone 编辑被重算或覆盖。
-- 更换某项 Image Property：主图和缩略图同步变化，状态映射、轨道长度和数字总数不变。
-- Reduced Motion：最终选中项、数字与文字仍明确；动效不是理解状态的唯一手段。
+- Item 01 — The main image's left edge, number, title and short description all align with the start of their windows.
+- Item 04 — No neighboring slide is visible. All three text reels show row 4.
+- Item 07 — The end of the track shows no white gap, overflow or jump.
+- Phone at 320px and 390px — Short descriptions stay on one line, no horizontal overflow appears and Previews remain tappable.
+- Desktop / Tablet — Phone edits leave their track positions intact without recalculation or overrides.
+- Replacing an item's Image Property updates the main image and thumbnail together, preserving state mapping, track length and total count.
+- Reduced Motion — The final selection, number and text remain clear without relying on motion to communicate the state.
 
-## 常见失效模式
+## Common failure modes
 
-| 症状 | 常见原因 | 修正 |
+| Symptom | Common cause | Fix |
 |---|---|---|
-| 切换后露白或看到相邻图片 | Viewport/slide 使用 Fill、百分比或 `1fr` | 改为每断点 Fixed，并按真实 pitch 重算 left |
-| 数字或文字滚动后上下残留 | Window 未 clip，或每行不独立 | 固定 Window 高度 + `overflow: clip` + 独立 Rich Text 行 |
-| Phone 文案滚动错位 | 短说明换行，或复用了长说明 pitch | 保持单行；短说明单独 Window / Reel / 30px pitch |
-| 替换图片时主图和缩略图不一致 | 使用两份 Fill 而非同一个 Property | 两处绑定同一个 Image Property |
-| 选中缩略图推开其他项 | 对外层 rail 或布局容器做 scale | 只对 Preview 内部视觉层做 selected/hover 效果 |
-| Desktop / Tablet 被 Phone 改动污染 | 在主 Variant 改值，而非 Phone override | 只编辑对应 Phone Variant；回读其他两端关键值 |
+| A white gap or neighboring image appears after switching | Viewport/slide uses Fill, percentages or `1fr` | Use Fixed at each breakpoint and recalculate left from the actual pitch. |
+| Fragments remain above or below numbers or text after rolling | The Window lacks clipping or rows share one layer | Use a fixed Window height, `overflow: clip` and independent Rich Text rows. |
+| Phone copy rolls out of alignment | A short description wraps or uses the long description pitch | Keep one line and a separate Window / Reel for short descriptions with a 30px pitch. |
+| Replacing an image leaves the main image and thumbnail out of sync | Two independent Fills supply the images | Bind both to the same Image Property. |
+| Selecting a thumbnail pushes adjacent items away | The outer rail or layout container scales | Apply selected/hover effects only to the internal visual layer of the Preview. |
+| Phone edits affect Desktop / Tablet | Values changed on the primary Variant instead of a Phone override | Edit only the relevant Phone Variant and read back key values at both other breakpoints. |
 
-## 修改约束
+## Editing constraints
 
-若任务只要求缩短 Phone 文案：仅编辑 `Dish 01–07 Phone Description` Properties，并确认其一行长度。不得修改图片 Property、Image Strip、Image Viewport、slide 尺寸、数字/标题/短说明 Reel 的 top 或 gap，也不得改 Desktop / Tablet Variant。
+When the task only calls for shorter Phone copy, edit only the `Dish 01–07 Phone Description` Properties and verify that they fit on one line. Leave image Properties, Image Strip, Image Viewport, slide dimensions, the top offsets and gaps of the number/title/short description Reels and the Desktop / Tablet Variants unchanged.
 
-## 1:1 Example — AURELIA DishSelector（2026-08-10）
+## 1:1 Example — AURELIA DishSelector (2026-08-10)
 
-以下是当前 AURELIA 的固定七项实现。它可按相同结构、数值、绑定与状态复刻；图片源可替换，但数量必须仍为 7。
+This is the recorded fixed seven-item AURELIA implementation. Reproduce it with the same structure, values, bindings and states. Image sources can change, but the count must stay at 7.
 
-### Component、Properties 与状态
+### Component, Properties and states
 
 ```text
 Component: DishSelector
 
 Image properties:
 Dish 01 Image … Dish 07 Image
-  └── 每项同时绑定 Main Image NN 与 Preview NN
+  └── Bind each Property to both Main Image NN and Preview NN
 
 Text properties:
 Dish 01 Title … Dish 07 Title
@@ -237,9 +237,9 @@ Pasta Phone, Bread Phone, Dark course Phone, Blue plate Phone,
 Shellfish Phone, Avocado Phone, Salad Phone
 ```
 
-每个 `Preview NN` 使用原生 `SET_VARIANT` 指向同 index 的状态。当前项 Preview 亮、较大；未选中项保留可点击面积。Phone 不以 hover 作为当前项识别的唯一线索。
+Each `Preview NN` uses native `SET_VARIANT` to target the state at the same index. The current Preview is brighter and larger. Unselected items retain their clickable areas. On Phone, the current selection must be identifiable without hover.
 
-### AURELIA Phone 精确层级与值
+### Exact AURELIA Phone hierarchy and values
 
 ```text
 Pasta Phone … Salad Phone
@@ -283,9 +283,9 @@ Phone Description Properties (the only Phone text edited in this pass):
 07  Little Gem, herbs, vinaigrette.
 ```
 
-### AURELIA 复刻时的不可变约束
+### Constraints for reproducing AURELIA
 
-- Phone 的 7 张 Main Image 必须固定为 350px × 250px，Strip 总宽 2450px，gap 0px。
-- Phone Short Description 的每行必须是 20px 高，gap 10px；故 pitch 恒为 30px。不可因某一句更长而改单行高度。
-- Desktop/Tablet 使用各自的 `Story` 长说明与独立轨道；Phone 使用 `Phone Description`。三个断点不共用图像/文字的 state position。
-- 在外部页面预览 320px、390px 的 01/04/07，且 Desktop/Tablet 各抽查一次后，才可判为复制成功。
+- Fix all 7 Phone Main Images at 350px × 250px, with a total Strip width of 2450px and a 0px gap.
+- Every Phone Short Description row must be 20px high with a 10px gap, keeping the pitch at 30px. A longer sentence must never change an individual row's height.
+- Desktop/Tablet use their own long `Story` descriptions and independent tracks. Phone uses `Phone Description`. Each breakpoint has separate image and text state positions.
+- Before accepting the reproduction, preview 01/04/07 at 320px and 390px on an external page and spot-check Desktop and Tablet once each.

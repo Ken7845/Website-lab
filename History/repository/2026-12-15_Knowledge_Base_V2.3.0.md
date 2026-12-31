@@ -15,7 +15,7 @@
 
 ## Compatibility and verification
 
-The V2.2.3 English writing policy and local-only project boundary remain in effect. The validation configuration retains schema version 1. Earlier [V2.2.2 notes](../../history/repository/2026-10-13-knowledge-base-v2.2.2.md) remain available.
+The V2.2.3 English writing policy and local-only project boundary remain in effect. The validation configuration retains schema version 1. Earlier [V2.2.2 notes](../../History/repository/2026-10-13-knowledge-base-v2.2.2.md) remain available.
 
 The recovery client discovered nine Framer tools through Codex without opening a project. This verified tool availability only. Live project access still requires the [Canvas gate](../../AGENTS.md#live-framer-canvas-gate).
 

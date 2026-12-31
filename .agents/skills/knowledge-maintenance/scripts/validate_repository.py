@@ -33,10 +33,10 @@ REQUIRED_ROOT_FILES = (
     "README.md",
     "Content_Library/README.md",
     "Content_Library/project-manifest-template.md",
-    "framer/README.md",
-    "framer/basic/README.md",
+    "Framer/README.md",
+    "Framer/Basic/README.md",
     "Framer/Advanced_Design/README.md",
-    "framer/checklist.md",
+    "Framer/checklist.md",
 )
 COMPONENT_CONTRACT_HEADING = "## Component Requirement Contract"
 COMPONENT_CONTRACT_HEADERS = (
@@ -209,7 +209,7 @@ class Validator:
         checks = {
             "Available": ("active chat", "Framer/Basic/workflows/Framer_MCP_Recovery.md", "open_project", "read_docs", "exec", "https://mcp.framer.com/mcp"),
             "Connected": ("open_project", "project ID", "branch", "same session"),
-            "Routed": ("task mode", "framer/README.md", "read_docs"),
+            "Routed": ("task mode", "Framer/README.md", "read_docs"),
             "Verified": ("fresh targeted read", "read-only", "relevant property", "read back"),
         }
         steps = list(re.finditer(r"^(\d+)\. \*\*(\w+):\*\* (.+)$", gate, re.M))
@@ -633,7 +633,7 @@ class Validator:
         # indexes are historical. Git can store both capitalizations.
         if item.casefold() == "history/workflow-observations/readme.md":
             return False
-        if item.startswith(("history/", "History/")):
+        if item.partition("/")[0].casefold() == "history":
             return any(self.matches(folder + item[len("history"):], "inactive_text_globs")
                        for folder in ("history", "History"))
         return self.matches(item, "inactive_text_globs")
@@ -662,7 +662,7 @@ class Validator:
         for path in self.active_markdown():
             text = self.read_text(path)
             for term in self.config.get("stale_active_terms", []):
-                if term in text:
+                if term.casefold() in text.casefold():
                     self.error(
                         "route.stale_active_term",
                         path,
@@ -685,8 +685,8 @@ class Validator:
     def check_index_coverage(self) -> None:
         index_specs = (
             (
-                self.root / "framer" / "basic" / "README.md",
-                self.root / "framer" / "basic",
+                self.root / "Framer" / "Basic" / "README.md",
+                self.root / "Framer" / "Basic",
                 "index.basic_unlisted",
             ),
             (
@@ -719,10 +719,10 @@ class Validator:
                 continue
             if self.rel(p) not in linked:
                 self.error("index.project_unlisted", p, "Project is not directly linked from Content Library index.")
-        inspiration = self.root / "inspiration/README.md"
+        inspiration = self.root / "Inspiration/README.md"
         if inspiration.is_file():
             linked = self.local_linked_files(inspiration)
-            for p in (self.root / "inspiration").rglob("*.md"):
+            for p in (self.root / "Inspiration").rglob("*.md"):
                 if p != inspiration and self.rel(p) not in linked:
                     self.error("index.inspiration_unlisted", p, "Reference classification is missing from Inspiration index.")
         for index in self.content_root.glob("*/checklist/README.md"):

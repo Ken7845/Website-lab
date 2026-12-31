@@ -61,14 +61,14 @@ class KnowledgeRegressionTests(unittest.TestCase):
                 self.assertIn("framer.gate." + code, self.check("check_framer_gate"))
 
     def test_basic_index_mixed_case_must_refer_to_the_same_file(self):
-        self.write("framer/basic/README.md", "[Guide](../../Framer/Basic/Guide.md)\n")
-        guide = self.write("framer/basic/Guide.md", "# Guide\n")
-        alias = self.root / "Framer/Basic/Guide.md"
+        self.write("Framer/Basic/README.md", "[Guide](../../framer/basic/Guide.md)\n")
+        guide = self.write("Framer/Basic/Guide.md", "# Guide\n")
+        alias = self.root / "framer/basic/Guide.md"
         if not alias.exists():
-            self.write("Framer/Basic/Guide.md", "# Other guide\n")
+            self.write("framer/basic/Guide.md", "# Other guide\n")
         expected = [] if guide.samefile(alias) else ["index.basic_unlisted"]
         self.assertEqual(self.check("check_index_coverage"), expected)
-        self.write("framer/basic/Unlisted.md", "# Another source\n")
+        self.write("Framer/Basic/Unlisted.md", "# Another source\n")
         self.assertEqual(self.check("check_index_coverage").count("index.basic_unlisted"),
                          len(expected) + 1)
 

@@ -13,7 +13,7 @@ For live Framer inspection, first follow the [Live Framer Canvas Gate](../../../
 
 Apply this order whenever sources disagree:
 
-Apply [AGENTS authority by question](../../../AGENTS.md#权威优先级): user authorization governs allowed change; approved direction governs intent; targeted current implementation proves existence; approved sources govern facts; platform hard constraints govern feasibility. Inspiration and history do not override these authorities.
+Apply [AGENTS authority by question](../../../AGENTS.md#authority-by-question): user authorization governs allowed change; approved direction governs intent; targeted current implementation proves existence; approved sources govern facts; platform hard constraints govern feasibility. Inspiration and history do not override these authorities.
 
 Existing approved choices may legitimately include Inter, a custom cursor, a fixed light editorial system, or a deliberate dark transition. Never overturn them merely because a generic preference in the archived source says otherwise.
 
@@ -77,9 +77,9 @@ For an existing multi-page project, compare the target with relevant sibling pag
 - Use page roles to choose the distribution; do not enforce a novelty quota. For example, four Hero families across an eight-page site can be a reasonable plan, but it is neither a minimum nor a universal formula.
 - Preserve a repeated Contact layout when its function is unchanged, while adapting its title, copy and imagery to the page's actual context. Different content alone is not sufficient when the page hierarchy or narrative purpose calls for a different composition.
 
-Apply [image-workflow.md](../../../framer/basic/workflows/image-workflow.md) before selecting or reusing assets. Treat every image as a **content-relative image role**, not interchangeable decoration: understand what the image communicates, assign it to the Section whose narrative it supports, preserve its meaningful subject through cropping, and document a real reason for cross-page reuse. A new title or layout never makes an unrelated image appropriate.
+Apply [image-workflow.md](../../../Framer/Basic/workflows/image-workflow.md) before selecting or reusing assets. Treat every image as a **content-relative image role**, not interchangeable decoration: understand what the image communicates, assign it to the Section whose narrative it supports, preserve its meaningful subject through cropping, and document a real reason for cross-page reuse. A new title or layout never makes an unrelated image appropriate.
 
-Use [Contract lifecycle](../../../framer/basic/workflows/change-control.md#contract-lifecycle) for applicability, separate authorization, implementation and verification states, and scoped evidence links.
+Use [Contract lifecycle](../../../Framer/Basic/workflows/change-control.md#contract-lifecycle) for applicability, separate authorization, implementation and verification states, and scoped evidence links.
 
 Before implementation, emit: `Visual contract receipt: direction complete / preserved system named / sibling delta defined / assets assigned / proof planned`. Missing evidence keeps the contract `Draft`; a genuine direction conflict requires user confirmation.
 

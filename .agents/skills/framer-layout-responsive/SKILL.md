@@ -9,7 +9,7 @@ Preserve the page's existing design logic while giving each breakpoint an intent
 
 ## Platform gate
 
-Use the [Framer dispatcher](../../../framer/README.md#2-只选一个-primary-repo-skill) to confirm task mode and primary ownership. For live reads or writes, follow the canonical [Live Framer Canvas Gate](../../../AGENTS.md#live-framer-canvas-gate). The gate remains closed if required evidence is missing. Show the Framer MCP gate receipt before implementation. This Skill guides project work. Repository-only work skips the live connection.
+Use the [Framer dispatcher](../../../Framer/README.md#2-choose-one-primary-repo-skill) to confirm task mode and primary ownership. For live reads or writes, follow the canonical [Live Framer Canvas Gate](../../../AGENTS.md#live-framer-canvas-gate). The gate remains closed if required evidence is missing. Show the Framer MCP gate receipt before implementation. This Skill guides project work. Repository-only work skips the live connection.
 
 ## Start from evidence
 
@@ -23,7 +23,7 @@ Do not load the full Checklist or all Framer references before designing.
 
 ## Build a constraint lock
 
-For a second or later revision of the same Part, read [change-control.md](../../../framer/basic/workflows/change-control.md) and record the short constraint lock before writing. Treat new feedback as an addition or correction unless the user explicitly replaces the earlier direction.
+For a second or later revision of the same Part, read [change-control.md](../../../Framer/Basic/workflows/change-control.md) and record the short constraint lock before writing. Treat new feedback as an addition or correction unless the user explicitly replaces the earlier direction.
 
 For a new Page, substantial Section redesign, multi-page differentiation, or a request centered on a “different layout,” require a `Ready` [Visual Direction Contract](../design-taste/SKILL.md#compile-a-visual-direction-contract) before writing. This Skill consumes that direction; it does not invent a new aesthetic from Stack/Grid mechanics.
 
@@ -42,12 +42,12 @@ Page breakpoint root
 → media/text child
 ```
 
-- Keep the Page breakpoint root, outer Page Content, full-bleed Section, and any senior structural parent whose job is distributing available width fluid with Fill / `1fr`. Do not place `max-width` on them by default or automatically cap the first inner wrapper; trace to the **deepest valid max-width owner**—a local Content Wrapper, reading column, specific Grid, list, or component that genuinely needs the constraint. A deliberately bounded canvas is an exception only when approved by the project/user, wrapped by a separate full-viewport background owner, and verified across the relevant narrow and wide widths. Apply [Max-width ownership](../../../framer/basic/standards/website-baseline.md#max-width-ownership) before approving the width contract; its role test also covers existing caps, relative child sizing and platform/lint recommendations.
+- Keep the Page breakpoint root, outer Page Content, full-bleed Section, and any senior structural parent whose job is distributing available width fluid with Fill / `1fr`. Do not place `max-width` on them by default or automatically cap the first inner wrapper; trace to the **deepest valid max-width owner**—a local Content Wrapper, reading column, specific Grid, list, or component that genuinely needs the constraint. A deliberately bounded canvas is an exception only when approved by the project/user, wrapped by a separate full-viewport background owner, and verified across the relevant narrow and wide widths. Apply [Max-width ownership](../../../Framer/Basic/standards/website-baseline.md#max-width-ownership) before approving the width contract; its role test also covers existing caps, relative child sizing and platform/lint recommendations.
 - Let exactly one layer own horizontal gutters. Do not repair child alignment by stacking padding at multiple levels.
 - Prefer `Fill / 1fr` for page instances when the parent owns available width. Do not use `100% Relative` to hide an unclear ownership chain.
 - Fixed-coordinate tracks, reels, viewports, slides, and windows keep their internal fixed geometry; make the surrounding page responsive instead.
 
-Read [token-saving.md](../../../framer/basic/workflows/token-saving.md) only for the targeted-read, three-layer diagnosis, width-chain, batching, or recovery section needed by the task.
+Read [token-saving.md](../../../Framer/Basic/workflows/token-saving.md) only for the targeted-read, three-layer diagnosis, width-chain, batching, or recovery section needed by the task.
 
 ## Transform each breakpoint
 
@@ -67,8 +67,8 @@ Read [token-saving.md](../../../framer/basic/workflows/token-saving.md) only for
 
 ## Conditional references
 
-- Common layout choice: [pattern-recipes.md](../../../framer/basic/patterns/pattern-recipes.md)
-- Current-scope completion contract: relevant headings only in [website-baseline.md](../../../framer/basic/standards/website-baseline.md)
-- Image inspection, crop, screenshot, or visual QA: read [image-workflow.md](../../../framer/basic/workflows/image-workflow.md) before the first image view
-- Marketplace replacement stress: [marketplace-guidelines.md](../../../framer/basic/standards/marketplace-guidelines.md)
-- Advanced fixed-coordinate pattern: select one document through [Advanced_Design/README.md](../../../framer/Advanced_Design/README.md)
+- Common layout choice: [pattern-recipes.md](../../../Framer/Basic/patterns/pattern-recipes.md)
+- Current-scope completion contract: relevant headings only in [website-baseline.md](../../../Framer/Basic/standards/website-baseline.md)
+- Image inspection, crop, screenshot, or visual QA: read [image-workflow.md](../../../Framer/Basic/workflows/image-workflow.md) before the first image view
+- Marketplace replacement stress: [marketplace-guidelines.md](../../../Framer/Basic/standards/marketplace-guidelines.md)
+- Advanced fixed-coordinate pattern: select one document through [Advanced_Design/README.md](../../../Framer/Advanced_Design/README.md)

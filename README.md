@@ -4,16 +4,16 @@ Website-lab is a knowledge base for website design, project facts, and Framer de
 
 ## Knowledge Base Version
 
-- Repository version: `Website_Lab_V2.4.1`
-- Current release: `V2.4.1`
-- Release source: Local working tree on `main` based on `1dcbb59`
-- Previous release: `V2.4.0`
+- Repository version: `Website_Lab_V3.0.0`
+- Current release: `V3.0.0`
+- Release source: Local working tree on `main` based on `1d61398`
+- Previous release: `V2.7.0`
 - Architecture base: `v2.0.0`
 - Released: 2026-12-31
 - Updated: 2026-12-31
-- Current revision: Checks dated follow-ups and existing observation links during scoped project audits. Keeps project-specific Content Library workspaces local-only. [Version checks](.agents/skills/knowledge-maintenance/SKILL.md#version-every-shared-revision) apply to each shared revision.
-- Release notes: [Website_Lab V2.4.1](History/repository/2026-12-31_Knowledge_Base_V2.4.1.md)
-- Architecture migration record (v2.1.0 base): [Website-lab Visual Workflow Improvement — v2.1.0](history/repository/2026-09-16-visual-workflow-v2.1.0.md)
+- Current revision: Separates human-led deliverables from delegated website builds. Keeps project-specific Content Library workspaces local-only.
+- Release notes: [Website_Lab V3.0.0](History/repository/2026-12-31_Knowledge_Base_V3.0.0.md)
+- Architecture migration record (v2.1.0 base): [Website-lab Visual Workflow Improvement — v2.1.0](History/repository/2026-09-16-visual-workflow-v2.1.0.md)
 
 ## Architecture
 
@@ -31,12 +31,12 @@ AGENTS.md
 │   ├── project-manifest-template.md  Tracked reusable manifest template
 │   ├── Project_Information/      Local-only project and component description files
 │   └── <project>/                Local-only project facts, state, contracts, and assets
-├── inspiration/
+├── Inspiration/
 │   └── Creative references organized by website type; never current project state
-├── history/                       Retired manuals, migration evidence, and workflow observations; not read by default
-└── framer/
+├── History/                       Retired manuals, migration evidence, and workflow observations; not read by default
+└── Framer/
     ├── README.md                 The single Framer task router
-    ├── basic/                    Stable platform standards, Patterns, and Workflows
+    ├── Basic/                    Stable platform standards, Patterns, and Workflows
     ├── checklist.md              Part / Page / Website acceptance criteria
     └── Advanced_Design/           Verified project-level advanced patterns
 ```
@@ -50,22 +50,22 @@ AGENTS.md
 | Current build state | Project `STATUS.md` or PROJECT Current Status | Does not preserve an old-state timeline |
 | Durable design decisions and genuine exceptions | Project `DECISIONS.md` or PROJECT Decisions | Does not record every small operation |
 | Current recovery point | Project `RECOVERY.md` or PROJECT Recovery | Keeps only one latest checkpoint |
-| Closed Prompts, handoffs, and old snapshots | Project `HISTORY.md` / `history/` | Does not override current state |
+| Closed Prompts, handoffs, and old snapshots | Project `HISTORY.md` / `<project>/history/` | Does not override current state |
 | Approved page-level and request contracts | Project `checklist/` | Does not replace PROJECT or platform acceptance checks |
 | Listings and portfolio descriptions | [Description files](Content_Library/README.md#description-files) in `Content_Library/Project_Information/` | Project facts and assets stay in each project folder. |
 | Brand facts, approved copy, and assets | Approved sources linked from PROJECT | Does not infer facts from Inspiration |
 | Foundational design judgment | `.agents/skills/design-taste/SKILL.md` | Does not replace brand or platform constraints |
-| Framer implementation and acceptance | `framer/basic/`, `framer/checklist.md`, and the selected Framer Skill | Does not decide brand facts |
-| Creative references | `inspiration/` | Does not store project current status |
-| Retired repository-level manuals | `history/` | Does not participate in current routing or override active rules |
-| Lightweight observations from real construction work | `history/workflow-observations/` | Not current state, Recovery, or normal task-start context |
+| Framer implementation and acceptance | `Framer/Basic/`, `Framer/checklist.md`, and the selected Framer Skill | Does not decide brand facts |
+| Creative references | `Inspiration/` | Does not store project current status |
+| Retired repository-level manuals | `History/` | Does not participate in current routing or override active rules |
+| Lightweight observations from real construction work | `History/workflow-observations/` | Not current state, Recovery, or normal task-start context |
 | Knowledge additions, migrations, and structural validation | `.agents/skills/knowledge-maintenance/`, `.knowledge-validation.json` | Does not participate in ordinary website tasks |
 
 When information conflicts, follow the authority order in `AGENTS.md`.
 
 ## Making a Framer code component
 
-Start with [AGENTS.md](AGENTS.md) and the [code component route](framer/README.md#code-components). Describe the effect and its editable inputs. For example, “Make a before-and-after image component with a draggable divider.” Name a destination if it belongs to a specific site. Standalone Lab demos use the existing Lab project.
+Start with [AGENTS.md](AGENTS.md) and the [code component route](Framer/README.md#code-components). Describe the effect and its editable inputs. For example, “Make a before-and-after image component with a draggable divider.” Name a destination if it belongs to a specific site. Standalone Lab demos use the existing Lab project.
 
 ## Starting or Updating a Project
 
@@ -73,33 +73,33 @@ Start with [AGENTS.md](AGENTS.md) and the [code component route](framer/README.m
 2. Start a new project from `Content_Library/project-manifest-template.md`.
 3. Provide the website goal, target users, pages and CTA, brand direction, facts, copy, assets, and references.
 4. Mark unknown facts as `Missing` and demo facts as `Demo`; do not guess merely to make the source set appear complete.
-5. For a large project overview or a long, multi-part construction request, use `framer/basic/workflows/change-control.md` to determine the PROJECT, Checklist, and request records.
+5. For a large project overview or a long, multi-part construction request, use `Framer/Basic/workflows/change-control.md` to determine the PROJECT, Checklist, and request records.
 6. Keep current state up to date by replacing old values; move old Prompts, handoffs, and snapshots with long-term value into History.
 
 ## Current and History
 
 `PROJECT.md`, `STATUS.md`, and `RECOVERY.md` answer “What exists now?”, “How far has the work progressed?”, and “What comes next?”. Replace old values when updating them; do not append chat-style logs to the end of these files.
 
-`DECISIONS.md` stores decisions that still affect future work and marks replaced items as `Superseded`. `HISTORY.md` and `history/` preserve completed material worth tracing. Git tracks ordinary version changes, so a separate copy is not required for every earlier version.
+`DECISIONS.md` stores decisions that still affect future work and marks replaced items as `Superseded`. `HISTORY.md` and `<project>/history/` preserve completed material worth tracing. Git tracks ordinary version changes, so a separate copy is not required for every earlier version.
 
 ## Workflow Observations
 
 After implementation and targeted QA, a Framer or website task with meaningful construction value may naturally produce one short workflow observation. It records the user request, the route selected by the Agent, what was actually completed, the validation result, and any omissions discovered later. It supports periodic retrospectives and improvements to Routers, Skills, and References; it does not prove current state.
 
-This is not a work-log burden: small copy, link, naming, or single-point spacing fixes are not recorded by default; construction work does not maintain a step-by-step diary; and an observation does not copy the chat, tool output, or internal reasoning. Each project maintains only one short append-only observation file, and multiple Prompts from the same task are combined into one closing entry. Observations live in [`history/workflow-observations/`](history/workflow-observations/README.md). Ordinary tasks must not preload them; only retrospective or knowledge-maintenance work reads them as needed.
+This is not a work-log burden: small copy, link, naming, or single-point spacing fixes are not recorded by default; construction work does not maintain a step-by-step diary; and an observation does not copy the chat, tool output, or internal reasoning. Each project maintains only one short append-only observation file, and multiple Prompts from the same task are combined into one closing entry. Observations live in [`History/workflow-observations/`](History/workflow-observations/README.md). Ordinary tasks must not preload them; only retrospective or knowledge-maintenance work reads them as needed.
 
 ## How Agents Use This Repository
 
-Agents start with `AGENTS.md` and read only the local PROJECT, Approved sources, platform rules, and selected Skill required by the current Scope. This README explains the architecture; it is not a second implementation manual. Repository maintenance routes through [knowledge-maintenance](.agents/skills/knowledge-maintenance/SKILL.md); all Framer work routes through the [dispatcher](framer/README.md); local projects follow the [Content Library guide](Content_Library/README.md); and reference sites begin at the [Inspiration index](inspiration/README.md).
+Agents start with `AGENTS.md` and read only the local PROJECT, Approved sources, platform rules, and selected Skill required by the current Scope. This README explains the architecture; it is not a second implementation manual. Repository maintenance routes through [knowledge-maintenance](.agents/skills/knowledge-maintenance/SKILL.md); all Framer work routes through the [dispatcher](Framer/README.md); local projects follow the [Content Library guide](Content_Library/README.md); and reference sites begin at the [Inspiration index](Inspiration/README.md).
 
 Framer completion criteria and implementation details are managed through these entry points:
 
-- `framer/README.md`
+- `Framer/README.md`
 - `.agents/skills/framer-*/SKILL.md`
-- `framer/basic/README.md`
-- `framer/checklist.md`
-- `framer/basic/workflows/change-control.md`
-- `framer/basic/workflows/preflight-audit.md`
+- `Framer/Basic/README.md`
+- `Framer/checklist.md`
+- `Framer/Basic/workflows/change-control.md`
+- `Framer/Basic/workflows/preflight-audit.md`
 
 ## Template packaging
 

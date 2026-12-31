@@ -8,7 +8,7 @@ Use this workflow when preparing a Framer Marketplace template, auditing a packa
 |---|---|
 | Audit or readiness check | Use `framer-qa` and report gaps. Write a report only where requested. Leave the site and project records unchanged unless separately authorized. |
 | Prepare the package | Produce the requested deliverables and synchronize the authorized project records. Include the [shared draw.io sitemap](#shared-drawio-sitemap) by default for full packaging. Continue independent work when evidence is missing. Follow explicit exclusions, including deferred copy. |
-| Repair | Route each authorized defect through the [dispatcher](../../README.md#2-只选一个-primary-repo-skill). Recheck the edited properties and refresh affected text. Flag changed screenshot needs for the owner. |
+| Repair | Route each authorized defect through the [dispatcher](../../README.md#2-choose-one-primary-repo-skill). Recheck the edited properties and refresh affected text. Flag changed screenshot needs for the owner. |
 | Publish or submit | Follow [authorization and task mode](change-control.md#authorization-and-task-mode). Verify the exact version, destination and approval separately for site publication and Marketplace submission. |
 
 A repository-only request uses dated records. For any live inspection use the [Canvas gate](../../../AGENTS.md#live-framer-canvas-gate). Packaging alone grants no permission to change the site, remove drafts, incur charges, contact others or publish.

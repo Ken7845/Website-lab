@@ -26,10 +26,10 @@ Keep the repository's read path small while preserving the full value of its kno
 | Page scope and active request contract | Project checklist index → one page owner / one active request |
 | A lasting approved why-decision | `DECISIONS.md` |
 | One latest continuation checkpoint | `RECOVERY.md` |
-| Retired direction, closed Prompt, old Session, superseded implementation | `HISTORY.md` / `history/` |
-| Cross-project, platform-general Framer standard, pattern, or workflow | [Basic index](../../../framer/basic/README.md) |
+| Retired direction, closed Prompt, old Session, superseded implementation | `HISTORY.md` / `<project>/history/` |
+| Cross-project, platform-general Framer standard, pattern, or workflow | [Basic index](../../../Framer/Basic/README.md) |
 | Fully evidenced project-derived advanced component or interaction | [Advanced Design index](../../../Framer/Advanced_Design/README.md) |
-| Dated construction evidence | [Project observation log](../../../history/workflow-observations/README.md#closeout) |
+| Dated construction evidence | [Project observation log](../../../History/workflow-observations/README.md#closeout) |
 | Listings and portfolio profiles | [Description skill](../project-description/SKILL.md) and the local `Project_Information/` folder |
 | Reusable task-selection and reasoning method | `.agents/skills/` |
 
@@ -57,7 +57,7 @@ For a router, migration, current-state repair, or repository audit, use [mainten
 
 ## Write Basic and Advanced knowledge
 
-For Framer Basic, keep the rule platform-general and state its boundary, decision logic, failure mode, repair path, and verification method. Put the detail in the existing standards/patterns/workflows file and update only `framer/basic/README.md` when discovery changes.
+For Framer Basic, keep the rule platform-general and state its boundary, decision logic, failure mode, repair path, and verification method. Put the detail in the existing standards/patterns/workflows file and update only `Framer/Basic/README.md` when discovery changes.
 
 For Advanced Design, include enough evidence for another Agent to reproduce or safely adapt the pattern:
 

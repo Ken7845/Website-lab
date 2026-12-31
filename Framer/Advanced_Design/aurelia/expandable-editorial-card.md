@@ -1,25 +1,25 @@
-# Framer 高级组件：可展开 Editorial Card
+# Advanced Framer Component — Expandable Editorial Card
 
 > Status: **Canonical; project-specific**.
 > Provenance: AURELIA MenuDishCard, recorded verification 2026-08-11.
 > Verification boundary: Dated implementation evidence; runtime, new content and changed widths require targeted validation. Repository classification added 2026-10-03; no fresh Canvas verification.
 
-## 适用范围
+## When to use it
 
-用于菜单、作品、产品或案例列表中的长条卡片：Desktop / Tablet 默认显示图片、标题和短说明；点击后卡片变高、图片放大、短说明切换为较长故事；Phone 保持静态，避免把桌面 Hover 和展开逻辑强加给触控阅读。
+Use this pattern for wide cards in menu, portfolio, product or case study lists. On Desktop / Tablet, each card initially shows an image, title and short description. Clicking makes the card taller, enlarges the image and replaces the short description with a longer story. Phone keeps a static layout so touch users can read without Desktop hover and expansion interactions.
 
-## 核心决策
+## Key decisions
 
-- 一个共享 Component 服务全部条目；每条内容通过 Instance Properties 写入。
-- 普通 Variant 只表达断点与展开状态：`Desktop`、`Tablet`、`Phone`、`Desktop Expanded`、`Tablet Expanded`。
-- Hover 使用从对应折叠 Variant 创建的 Gesture Variant，不为每条记录复制 Hover。
-- `Story` 是一个多行 String Property；展开态同时隐藏 `Title` 与 `Description`，让文字区域只显示 `Story`，不创建内容 Variant。
-- 折叠态复用 Home 已存在的 `Arrow Essentials / Arrow Right`（24×24、`#1A1A1A`、Stroke Width 1.6），展开态使用同一 Icon Set 的 `Arrow Up`。
-- Phone 不继承点击事件，不显示箭头，也不依赖 Hover 才能获得信息。
-- Page Instance 的宽度由外层列表 Stack 拥有，使用 Fill（`1fr`）；不要用 `100%` Relative 或组件画布 Variant 的固定宽度代替页面响应式所有权。
-- 状态切换统一使用 `spring-physics 250 30 1 0s`；其中 stiffness 固定为 250。
+- Use one shared Component for all entries. Set each entry's content through Instance Properties.
+- Use regular Variants only for breakpoints and expansion states. These are `Desktop`, `Tablet`, `Phone`, `Desktop Expanded` and `Tablet Expanded`.
+- For Hover, create a Gesture Variant from each corresponding collapsed Variant. Reuse it across records.
+- `Story` is a multiline String Property. In the expanded state, hide both `Title` and `Description` so the text area displays only `Story`. No content Variants are needed.
+- In the collapsed state, reuse the existing `Arrow Essentials / Arrow Right` from Home (24×24, `#1A1A1A`, Stroke Width 1.6). In the expanded state, use `Arrow Up` from the same Icon Set.
+- Phone must inherit no click event, show no arrow and convey all the information without Hover.
+- The outer list Stack controls the Page Instance width via Fill (`1fr`). Keep responsive sizing at page level. Avoid substituting `100%` Relative or the fixed width of a Variant on the component canvas.
+- Use `spring-physics 250 30 1 0s` for all state changes, with stiffness fixed at 250.
 
-## 推荐层级
+## Recommended hierarchy
 
 ```text
 Expandable Editorial Card Component
@@ -46,15 +46,15 @@ Expandable Editorial Card Component
     └── Same external dimensions; surface, border, or arrow emphasis only
 ```
 
-## 原生交互模型
+## Native interaction model
 
-1. 从 Desktop / Tablet 折叠 Variant 各复制一个普通 Expanded Variant。
-2. 折叠卡片用原生 `SET_VARIANT` 精确指向同断点 Expanded；Expanded 精确返回同断点折叠态。
-3. 从两个折叠 Variant 各创建一个 `gesture="hover"` Variant。Hover 保持 width、height、padding、gap 和图片尺寸不变，只改变 Surface / Border / icon emphasis。
-4. Phone Replica 必须显式清除从主 Variant 继承的 `onTap`，并隐藏箭头。
-5. 使用 `auto` 高度与连续 transition，让父级 Stack 接受展开后的真实高度；不要用 Overlay 模拟卡片展开。
+1. Duplicate each collapsed Desktop / Tablet Variant to create a regular Expanded Variant.
+2. Use native `SET_VARIANT` on each collapsed card to target the Expanded state for that breakpoint. Expanded must return directly to the corresponding collapsed state.
+3. Create a `gesture="hover"` Variant from each of the two collapsed Variants. Preserve width, height, padding, gap and image dimensions on Hover. Change only the surface, border or icon emphasis.
+4. Explicitly clear the `onTap` inherited from the primary Variant on the Phone Replica and hide the arrow.
+5. Use `auto` height and a continuous transition so the parent Stack accommodates the actual expanded height. Avoid simulating expansion with an Overlay.
 
-## AURELIA 已验证实现（2026-08-11）
+## Verified AURELIA implementation (2026-08-11)
 
 ```text
 Component: MenuDishCard
@@ -77,29 +77,29 @@ Arrow affordance: 44×44 wrapper, Arrow Essentials Arrow Right / Arrow Up, icon 
 Transition: spring-physics 250 30 1 0s
 ```
 
-七个 `/menu` Page Instances 各自写入独立 Image、Dish Name、Description、Story 和 Image Alt。增加第八条时，只复制一个 Page Instance 并修改 Properties；不得增加新的内容 Variant。
+Each of the seven `/menu` Page Instances has its own Image, Dish Name, Description, Story and Image Alt. To add an eighth entry, duplicate one Page Instance and edit its Properties. Never add a content Variant.
 
-## 验收
+## Acceptance checks
 
-- 折叠态、Hover 态外部尺寸一致；Hover 不推开相邻卡片。
-- Desktop 与 Tablet 点击路径为 `Collapsed → Expanded → Collapsed`，且不会跨断点跳 Variant。
-- Expanded 图片明显增大，Title 与 Description 完全隐藏，文字列只显示完整 Story，箭头向上。
-- 在页面 Preview 中缩放父容器时，卡片宽度持续贴合外层边框；七个 Desktop、Tablet、Phone 实例都必须是 Fill（`1fr`）。
-- Phone 无箭头、无 Hover、无展开事件，阅读顺序保持图片 → 标题 →短说明。
-- 第一、中间、最后实例的 Story 与图片 Alt 均不同，Replica 正确继承 Page Instance 数据。
-- 长标题、最长 Story、横竖图片替换和缺失可选字段不造成横向溢出或空白分隔。
-- Reduced Motion 下最终折叠/展开状态仍清楚，信息不依赖动画本身。
+- Collapsed and Hover have identical outer dimensions. Hover leaves adjacent cards in place.
+- On Desktop and Tablet, the click path is `Collapsed → Expanded → Collapsed` and stays within the same breakpoint.
+- In Expanded, the image is visibly larger, Title and Description are fully hidden, the text column shows only the complete Story and the arrow points up.
+- As the parent container resizes in page Preview, the card width follows the outer border. All seven instances must use Fill (`1fr`) on Desktop, Tablet and Phone.
+- Phone has no arrow, Hover or expansion event. The reading order stays image → title → short description.
+- The first, middle and last instances have distinct Story and image Alt values. Replicas inherit Page Instance data correctly.
+- Long titles, the longest Story, landscape and portrait image swaps and missing optional fields cause no horizontal overflow or empty gaps.
+- With Reduced Motion, both final states remain clear. The information is understandable without the animation.
 
-## 常见失效模式
+## Common failure modes
 
-| 症状 | 原因 | 修正 |
+| Symptom | Cause | Fix |
 |---|---|---|
-| Phone 点击后跳到 Desktop Expanded | 主 Variant 事件被 Replica 继承 | 在 Phone Variant 上显式清除对应 `onTap` action |
-| Hover 时列表跳动 | Hover 改了图片、padding、gap 或外部 height | 恢复与折叠态相同尺寸，只改颜色、边框或图标强调 |
-| 七道菜需要七组 Variants | 把内容当成状态 | 保留一组结构 Variants，把内容移到 Properties / CMS |
-| 展开后仍显示短说明 | Description / Story visibility 未在 Expanded override | Expanded 明确设 Description hidden、Story visible |
-| 展开后仍显示菜名 | 只切换了 Description / Story | Expanded 同时设 Title hidden，文字区域只保留 Story |
-| 画布上正常、Preview 中卡片长度不跟随边框 | Page Instance 使用 `100%` Relative，宽度所有权不清楚 | 在父 Stack 中把每个 Page Instance 设为 Fill（`1fr`），组件内部 Copy 保持 `1fr` |
-| 箭头与 Home 风格不一致 | 只找了相似的 Phosphor 图标 | 读取 Home 参考节点，复用同一 `Arrow Essentials` 图标集、颜色、尺寸与 Stroke Width |
-| 修改一张图影响全部卡片 | 在 Component Definition 写入内容 | 回到 Page Instance 修改 Image Property 与 Alt |
-| Gesture Variant 截图失败 | Gesture Variant 不是普通 top-level Variant | 用结构回读验证尺寸与 token，并截图对应普通折叠 / 展开 Variant |
+| Tapping on Phone jumps to Desktop Expanded | The Replica inherited the primary Variant event | Explicitly clear the corresponding `onTap` action on the Phone Variant. |
+| The list jumps on Hover | Hover changed image size, padding, gap or outer height | Restore the collapsed dimensions. Change only color, border or icon emphasis. |
+| Seven dishes require seven sets of Variants | Content is modeled as state | Keep one set of structural Variants and move content to Properties / CMS. |
+| The short description remains visible after expansion | Expanded has no visibility override for Description / Story | Explicitly hide Description and show Story in Expanded. |
+| The dish name remains visible after expansion | Only Description / Story visibility changed | Hide Title in Expanded as well, leaving only Story in the text area. |
+| The card looks correct on the canvas but fails to follow the border in Preview | The Page Instance uses `100%` Relative and width ownership is unclear | Set each Page Instance to Fill (`1fr`) in the parent Stack and keep Copy inside the component at `1fr`. |
+| The arrow style differs from Home | A similar Phosphor icon was selected by appearance alone | Read the Home reference node and reuse its `Arrow Essentials` icon set, color, dimensions and Stroke Width. |
+| Editing one image changes all cards | Content was set on the Component Definition | Edit the Image Property and Alt on the Page Instance. |
+| A Gesture Variant screenshot fails | The Gesture Variant is outside the regular top-level Variant set | Verify dimensions and tokens through structural readback and capture the corresponding regular collapsed / expanded Variant. |

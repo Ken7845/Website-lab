@@ -236,3 +236,8 @@ The two padding controls moved to Advanced Settings → Lightbox. The responsive
 - Reviewed eight menu screenshots and corrected twelve alt fields without replacing an image. Restored the site and Home title, corrected the Home initial, preserved two About paragraphs without the placement note and moved business-specific privacy checks into the buyer guidance.
 - Rechecked 137 affected heading occurrences, including 40 local overrides. Verified 21 configured primary headings across the seven D/T/P layouts including Stack: Work. Checked the dynamic title binding and retained styling. Updated nested names, guide paths and the six page briefs. Kept the Inquiry hover state and anchor identifiers.
 - Saved headers and reference counts were verified. Framer returned blank crops for the Cloth Flex introduction and flagged spacing and width on the existing editorial layouts. Preserve the layout pending the owner’s visual review. No form submission, runtime journey, live HTML verification or publication.
+
+- Task reference: Dec 14 draft packaging repairs on Mina Calder main. This Dec 31 addendum indexes the account above.
+- Actions: Repaired draft destinations, copy, headings, alt text, guide paths and naming within the recorded scope. Social labels remained unlinked.
+- Verification: The Dec 14 account reports 137 checked heading occurrences and 21 configured primary headings. The Cloth Flex crops were blank. No new checks were run during reconciliation.
+- Outcome: Partial — the draft changes were recorded. Visual review, form submission, live HTML, runtime journeys and publication remain unverified.

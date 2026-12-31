@@ -1,26 +1,26 @@
-# Framer 高级组件：Scroll Reveal Text
+# Advanced Framer Component — Scroll Reveal Text
 
-> 状态：**Reference，project-derived**。  
-> Provenance：Submit Roofing 的 `ScrollRevealText.tsx`、`/reveal-text-test` Desktop 实例、官方 Framer Agent live source / instance readback 与 strict typecheck，2026-08-26。  
-> 验证范围：源码和单一 Desktop 测试实例已验证；Tablet、Phone、实际滚动视觉效果和键盘/屏幕阅读器体验**尚未验证**。不要把这里的参数当作跨项目默认值。
+> **Status** — Project-derived reference.\
+> **Provenance** — Submit Roofing `ScrollRevealText.tsx`, the `/reveal-text-test` Desktop instance, official Framer Agent live source / instance readback and strict typecheck, 2026-08-26.\
+> **Verification scope** — The source and a single Desktop test instance were verified. Tablet, Phone, the visual effect during real scrolling and the keyboard/screen reader experience **remain unverified**. These parameters apply to this example only.
 
-## 何时使用 / 不使用
+## When to use it and when to avoid it
 
-适合：一段本身可完整阅读的展示文案，滚动时从低对比色逐字符过渡到完成色。例如品牌宣言、章节开场或一段短的解释性文字。
+Use this effect for a passage of display copy that reads clearly on its own and transitions character by character from a low-contrast color to its final color on scroll. Examples include a brand statement, section opener or short explanation.
 
-不适合：关键行动文案、导航、表单标签、需要可预测逐词阅读的长文章、频繁更新的 CMS 正文，或必须不引入 Custom Code 的 Marketplace 成品。该效果只是增强；文字在静态渲染与 reduced motion 下必须直接呈现完成色。
+Avoid it for critical action copy, navigation, form labels, long articles that require predictable word-by-word reading, frequently updated CMS body copy or Marketplace products that prohibit Custom Code. The effect is an enhancement only. Static rendering and reduced motion must show the final color immediately.
 
-## 已验证的组件责任
+## Verified component responsibilities
 
-| 层级 | 责任 | 证据 |
+| Layer | Responsibility | Evidence |
 |---|---|---|
-| `ScrollRevealText.tsx` code component | 文字拆分、滚动进度、逐字符颜色插值、静态 / reduced-motion fallback 与编辑控制项 | 2026-08-26 live source readback；strict typecheck 0 diagnostics |
-| Root `<p>` | 滚动 target、可访问名称、整段宽度、换行与对齐 | 源码：`ref`、`aria-label`、`width: 100%`、flex-wrap |
-| `Character` motion span | 每个字符的颜色插值；以 `aria-hidden` 避免逐字重复朗读 | 源码 readback |
-| Page instance | 文案、字族、字重、字号、色彩、滚动区间与可用宽度 | `/reveal-text-test` Desktop instance |
-| Test page | 隔离验证，不属于 Home 或 Marketplace buyer-facing scope | live page-tree readback |
+| `ScrollRevealText.tsx` code component | Text splitting, scroll progress, per-character color interpolation, static / reduced-motion fallback and editing controls | Live source readback on 2026-08-26 and strict typecheck with 0 diagnostics |
+| Root `<p>` | Scroll target, accessible name, paragraph width, wrapping and alignment | Source shows `ref`, `aria-label`, `width: 100%` and flex-wrap |
+| `Character` motion span | Interpolates each character's color and uses `aria-hidden` to avoid repeated character-by-character announcements | Source readback |
+| Page instance | Copy, font family, weight, size, colors, scroll range and available width | `/reveal-text-test` Desktop instance |
+| Test page | Isolated verification outside Home and Marketplace buyer-facing scope | Live page-tree readback |
 
-## 精确实现合同
+## Exact implementation contract
 
 ```text
 ScrollRevealText
@@ -32,19 +32,19 @@ ScrollRevealText
 └── static renderer / reduced motion → activeColor
 ```
 
-代码组件声明：`@framerSupportedLayoutWidth any-prefer-fixed`、`@framerSupportedLayoutHeight auto`。它以 `Array.from(text)` 拆分字符；设字符数量为 `N`（至少为 1），第 `i` 个字符的颜色区间为 `i / N → (i + 1) / N`。因此字符按阅读顺序依次完成，而不是整段同时淡入。
+The code component declares `@framerSupportedLayoutWidth any-prefer-fixed` and `@framerSupportedLayoutHeight auto`. It splits the text with `Array.from(text)`. For a character count `N` of at least 1, character `i` transitions over `i / N → (i + 1) / N`. This completes each character in reading order without fading in the whole paragraph at once.
 
-滚动 offset 直接由两个百分比控制项计算：
+Two percentage controls directly determine the scroll offset.
 
 ```text
 ["start " + startOffset / 100, "start " + endOffset / 100]
 ```
 
-这是当前 Submit Roofing 的精确实现，不是对 Framer Motion offset 语法的通用建议；复用前必须在新页面实际滚动验证。
+This is the exact implementation recorded for Submit Roofing. It offers no general guidance on Framer Motion offset syntax. Test actual scrolling on the new page before reuse.
 
-## 已验证源码
+## Verified source
 
-以下为 2026-08-26 从 Submit Roofing `ScrollRevealText.tsx` 读取、并以 strict typecheck 获得 0 diagnostics 的完整源文件。新项目可从该文件开始，但必须先完成本文的响应式、Preview、性能和无障碍验证；不要将它直接视为 Marketplace 成品。
+The following is the complete source read from Submit Roofing `ScrollRevealText.tsx` on 2026-08-26. Strict typecheck returned 0 diagnostics. New projects can start from this file. Complete the responsive, Preview, performance and accessibility checks in this document before treating it as a finished Marketplace product.
 
 ```tsx
 import { addPropertyControls, ControlType, useIsStaticRenderer } from "framer"
@@ -262,67 +262,67 @@ addPropertyControls(ScrollRevealText, {
 })
 ```
 
-## 可编辑 Properties
+## Editable Properties
 
-| Property | 当前默认值 | 范围 / 作用 |
+| Property | Current default | Range / purpose |
 |---|---:|---|
-| Text | `Clear communication starts with every detail.` | 多行 String；实际输出按字符处理 |
-| Font | `Inter` | `Inter` 或 `Big Shoulders` |
+| Text | `Clear communication starts with every detail.` | Multiline String, processed character by character for output |
+| Font | `Inter` | `Inter` or `Big Shoulders` |
 | Size | `48px` | 12–144px |
 | Weight | `600` | 400 / 500 / 600 / 700 / 800 |
 | Line Height | `1.12` | 0.8–2 |
 | Tracking | `-0.02em` | -0.1–0.2em |
-| Align | Left | Left / Center / Right，控制 flex 对齐 |
-| Before | `#6C767D` | 未完成字符颜色 |
-| After | `#F5F6F5` | 已完成字符颜色，同时用于静态和 reduced-motion fallback |
-| Start | `72%` | Scroll target 起始位置 |
-| Finish | `22%` | Scroll target 结束位置 |
+| Align | Left | Left / Center / Right, controlling flex alignment |
+| Before | `#6C767D` | Color of characters before completion |
+| After | `#F5F6F5` | Color of completed characters, also used for static and reduced-motion fallback |
+| Start | `72%` | Starting position of the scroll target |
+| Finish | `22%` | Ending position of the scroll target |
 
-### 已验证实例
+### Verified instance
 
-`/reveal-text-test` 当前仅有一个 Desktop 实例：可用宽度为 Fill，文字尺寸 `64px`、字重 `700`、行高 `1.08`、Tracking `-0.04em`、Left 对齐、Before `#6C767D`、After `#F5F6F5`、Start `78%`、Finish `22%`。测试页采用深蓝表面，内容容器最大宽度 `900px`、内边距 `96px 64px`、高度 `1628px`。
+The sole Desktop instance on `/reveal-text-test` uses Fill for available width, text size `64px`, weight `700`, line height `1.08`, Tracking `-0.04em`, Left alignment, Before `#6C767D`, After `#F5F6F5`, Start `78%` and Finish `22%`. The test page uses a dark blue surface and a content container with maximum width `900px`, padding `96px 64px` and height `1628px`.
 
-Framer 实例读回使用 `$control__font`、`$control__size`、`$control__weight`、`$control__tracking`、`$control__before`、`$control__after`、`$control__start` 和 `$control__finish` 等键；这些键与源码 Props 的命名并不完全一致。复用或改名控制项前先 readback 控制面板，不能依据源码自行推断 Instance 属性键。
+Framer instance readback uses keys such as `$control__font`, `$control__size`, `$control__weight`, `$control__tracking`, `$control__before`, `$control__after`, `$control__start` and `$control__finish`. These differ in places from the source Props names. Read back the controls panel before reusing or renaming controls. Never infer Instance property keys from the source alone.
 
-## 响应式与可访问性边界
+## Responsive layout and accessibility limits
 
-- 组件根可换行且宽度 Fill；这不等于其大字号文本已在窄屏通过验证。
-- 当前没有 Tablet 或 Phone 实例，也没有字长、宽度或不同语言的替换压力测试。新项目必须独立确定字号、行高、字距、换行、Start / Finish，并在 320 / 390 / 810 / 1200 / 1440+ 复测。
-- Root `<p>` 提供整段 `aria-label`；字符 spans 全部 `aria-hidden`。保留这一组合，避免辅助技术逐字朗读。
-- 静态 renderer 和 `useReducedMotion()` 都输出 After 色；不要把可见内容、CTA 或唯一信息只放在滚动前的 Before 色。
-- Before / After 与其背景的对比度必须在新表面单独审查；本组件不保证任何配色组合合规。
+- The component root allows wrapping and uses Fill width. Narrow-screen behavior with large text remains unverified.
+- There are currently no Tablet or Phone instances and no replacement stress tests for text length, width or different languages. Each new project must independently set font size, line height, tracking, wrapping, Start / Finish and retest at 320 / 390 / 810 / 1200 / 1440+.
+- The root `<p>` supplies an `aria-label` for the whole paragraph. All character spans use `aria-hidden`. Preserve this combination to avoid character-by-character announcements by assistive technology.
+- The static renderer and `useReducedMotion()` both output the After color. Never put visible content, a CTA or unique information exclusively in the pre-scroll Before color.
+- Review the contrast of Before / After against each new background separately. The component cannot guarantee compliance for any color combination.
 
-## 实施与替换顺序
+## Implementation and replacement order
 
-1. 确认该文案不是唯一关键内容，也不违反项目的 Custom Code / Marketplace scope。
-2. 在 Framer Code Components 中复用或复制此实现；保留默认导出、布局注释、typed props 和 `framer-motion` imports。
-3. 先在独立测试 Section 放置单个实例，设置文案、字体、颜色、Start / Finish 和 Fill 宽度。
-4. 分别检查静态画布、reduced motion 与真实滚动；再放入目标页面，不要先替换正式 Home 标题。
-5. 分别设定 Desktop、Tablet、Phone 实例的排版与滚动区间。若正文变成很长或多语言内容，放弃此模式，改用普通 Rich Text 或更粗粒度的分段 reveal。
-6. 若将测试页纳入 Marketplace，补齐它的 Metadata、导航可达性和编辑说明；否则在发布前经确认移除测试页和不再使用的代码文件。
+1. Confirm that this copy is not the sole source of critical information and that the effect complies with the project's Custom Code / Marketplace scope.
+2. Reuse or copy this implementation in Framer Code Components. Preserve the default export, layout annotations, typed props and `framer-motion` imports.
+3. Place one instance in an isolated test Section first. Set copy, font, colors, Start / Finish and Fill width.
+4. Check the static canvas, reduced motion and actual scrolling separately before placing it on the target page. Keep the production Home heading in place during these initial tests.
+5. Set typography and scroll ranges separately on Desktop, Tablet and Phone instances. If the body becomes very long or multilingual, switch to ordinary Rich Text or reveal larger sections at a time.
+6. If the test page enters Marketplace scope, complete its Metadata, navigation access and editing instructions. Otherwise, obtain confirmation before removing the test page and any unused code files before publication.
 
-## 验证矩阵
+## Verification matrix
 
-| 检查 | 已有证据 | 新项目必须补充 |
+| Check | Existing evidence | Required for a new project |
 |---|---|---|
-| Source / export / typecheck | Default export `ScrollRevealText`；0 diagnostics | 改码后重新 typecheck |
-| Static / reduced motion | 源码明确输出 After 色 | Canvas 和真实 reduced-motion 环境各确认一次 |
-| Desktop geometry | 单一 1200px 测试页实例 | 目标页面文本与容器宽度 |
-| Tablet / Phone | 无 | 810 / 390 / 320px 的换行、文字大小和滚动节奏 |
-| Scroll behavior | 结构已读回；视觉未验证 | 一次真实从 Start 到 Finish 的滚动路径 |
-| Accessibility | 语义和 `aria` 结构已读回 | 对比度、键盘阅读与屏幕阅读器抽查 |
+| Source / export / typecheck | Default export `ScrollRevealText`, 0 diagnostics | Rerun typecheck after code changes. |
+| Static / reduced motion | Source explicitly outputs the After color | Check once on Canvas and once in an actual reduced-motion environment. |
+| Desktop geometry | One 1200px test page instance | Verify text and container width on the target page. |
+| Tablet / Phone | None | Check wrapping, type size and scroll pacing at 810 / 390 / 320px. |
+| Scroll behavior | Structure read back, visuals unverified | Scroll from Start to Finish in a real test. |
+| Accessibility | Semantics and `aria` structure read back | Spot-check contrast, keyboard reading and screen reader output. |
 
-## 失败模式与修复
+## Failure modes and repairs
 
-| 现象 | 原因 | 修复 |
+| Symptom | Cause | Repair |
 |---|---|---|
-| 长文滚动卡顿 | 每个字符都会创建一个 motion span 和 transform | 缩短文案；改为逐词或分段 reveal；不要用于 CMS 长文 |
-| Emoji / 组合字符显示不自然 | `Array.from` 处理 code point，不等同于用户感知的 grapheme cluster | 避免 emoji / 复杂组合文字；需要支持时改用 grapheme 分词并重新测试 |
-| 窄屏出现糟糕断行 | Root 允许 wrap，但字号和 Tracking 仍由实例决定 | 为 Phone 独立降低字号 / 调整 Tracking，或使用普通文本 |
-| 静态画布看起来已完成 | static renderer 有意直接使用 After 色 | 在 Preview 才判断滚动动画，不把静态状态当作交互证据 |
-| 颜色过渡不可读 | Before 色与背景对比不足 | 提高 Before 对比度，或让该效果只用于非关键信息 |
-| 实例控制项写入无效 | Framer 控制键与源码 Props 名不同 | 每次先 readback 当前 controls / instance，不猜 `$control__*` 名称 |
+| Scrolling stutters on long text | Each character creates a motion span and transform | Shorten the copy or reveal by word or section. Avoid using it on long CMS articles. |
+| Emoji / combined characters look unnatural | `Array.from` operates on code points, which can differ from the grapheme clusters users perceive | Avoid emoji / complex combined text. If support is required, switch to grapheme segmentation and retest. |
+| Poor line breaks on narrow screens | The root wraps, but the instance still determines font size and Tracking | Reduce Phone type size or adjust Tracking independently, or use ordinary text. |
+| The static canvas already looks complete | The static renderer deliberately uses the After color immediately | Judge the scroll animation in Preview. The static state supplies no interaction evidence. |
+| The color transition is unreadable | Before has insufficient contrast with the background | Increase Before contrast or restrict the effect to noncritical information. |
+| Writes to instance controls have no effect | Framer control keys differ from source Props names | Read back the current controls / instance first each time. Never guess `$control__*` names. |
 
-## 保留的不确定性
+## Remaining uncertainties
 
-这是 Submit Roofing 的开发测试，不是已批准的 Home 体验，也未完成视觉或交互 Preview。它保留为 Advanced Design **Reference**，供需要逐字符滚动显色的项目有选择地读取；在其经过多端、性能、无障碍和真实页面验证前，不应升级为 Canonical。
+This was a Submit Roofing development test. It has no approval as a Home experience, and visual and interaction Preview checks remain incomplete. Retain it as an Advanced Design **Reference** for selective use by projects that need a character-by-character color reveal on scroll. Require cross-device, performance, accessibility and real-page verification before promoting it to Canonical.

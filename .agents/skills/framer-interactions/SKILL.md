@@ -9,7 +9,7 @@ Use the smallest native pattern that communicates hierarchy, story, feedback, or
 
 ## Platform gate
 
-Use the [Framer dispatcher](../../../framer/README.md#2-只选一个-primary-repo-skill) to confirm task mode and primary ownership. For live reads or writes, follow the canonical [Live Framer Canvas Gate](../../../AGENTS.md#live-framer-canvas-gate). The gate remains closed if required evidence is missing. Show the Framer MCP gate receipt before implementation. This Skill guides project work. Repository-only work skips the live connection.
+Use the [Framer dispatcher](../../../Framer/README.md#2-choose-one-primary-repo-skill) to confirm task mode and primary ownership. For live reads or writes, follow the canonical [Live Framer Canvas Gate](../../../AGENTS.md#live-framer-canvas-gate). The gate remains closed if required evidence is missing. Show the Framer MCP gate receipt before implementation. This Skill guides project work. Repository-only work skips the live connection.
 
 ## Audit the existing behavior
 
@@ -17,7 +17,7 @@ Use the [Framer dispatcher](../../../framer/README.md#2-只选一个-primary-rep
 2. Check whether the interaction or an equivalent component already exists before creating one.
 3. Identify the interaction's purpose in one sentence. If it has no communicative purpose, omit it.
 4. Preserve approved project motion language. Generic motion defaults never override the current Canvas or user direction.
-5. On second or later revisions, apply [change-control.md](../../../framer/basic/workflows/change-control.md) before writing.
+5. On second or later revisions, apply [change-control.md](../../../Framer/Basic/workflows/change-control.md) before writing.
 
 ## Select the native model
 
@@ -48,9 +48,9 @@ Use Custom Code only when native Framer cannot satisfy the approved interaction 
 
 ## Conditional references
 
-- Native selection, motion, overlay, and Lightbox details: relevant headings in [motion-design.md](../../../framer/basic/patterns/motion-design.md)
-- Fast pattern decision: [pattern-recipes.md](../../../framer/basic/patterns/pattern-recipes.md)
-- Navbar drawer and relative menu: [navbar-footer.md](../../../framer/basic/patterns/navbar-footer.md)
-- A specific advanced device: select one document through [Advanced_Design/README.md](../../../framer/Advanced_Design/README.md)
-- Any screenshot, Gallery image, crop, or cursor-preview asset: read [image-workflow.md](../../../framer/basic/workflows/image-workflow.md) before viewing
-- Marketplace interaction replacement stress: [marketplace-guidelines.md](../../../framer/basic/standards/marketplace-guidelines.md)
+- Native selection, motion, overlay, and Lightbox details: relevant headings in [motion-design.md](../../../Framer/Basic/patterns/motion-design.md)
+- Fast pattern decision: [pattern-recipes.md](../../../Framer/Basic/patterns/pattern-recipes.md)
+- Navbar drawer and relative menu: [navbar-footer.md](../../../Framer/Basic/patterns/navbar-footer.md)
+- A specific advanced device: select one document through [Advanced_Design/README.md](../../../Framer/Advanced_Design/README.md)
+- Any screenshot, Gallery image, crop, or cursor-preview asset: read [image-workflow.md](../../../Framer/Basic/workflows/image-workflow.md) before viewing
+- Marketplace interaction replacement stress: [marketplace-guidelines.md](../../../Framer/Basic/standards/marketplace-guidelines.md)

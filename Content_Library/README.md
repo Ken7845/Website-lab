@@ -1,6 +1,6 @@
 # Content Library
 
-`content-library` 保存每个网站项目的 current 事实、品牌、正式内容、素材、执行合同和恢复状态。聊天记录、Inspiration 和历史 handoff 都不能代替项目入口。
+`Content_Library` holds each site's current facts, brand, approved content, assets, execution contracts and recovery information. Start from the project entry. Chat, Inspiration and past handoffs are supporting context.
 
 ## Git tracking boundary
 
@@ -20,17 +20,17 @@ Keep all project, template and standalone component descriptions directly in `Co
 
 Keep briefs, facts, assets and build records in the project folder. Link to descriptions from the manifest using paths relative to the manifest’s own directory. Follow the [description skill](../.agents/skills/project-description/SKILL.md) for copy and formatting.
 
-## 唯一入口
+## One project entry
 
-每个项目必须有：
+Every local project needs an entry at its actual location.
 
 ```text
-content-library/<project-name>/PROJECT.md
+Content_Library/<category>/<project-name>/PROJECT.md
 ```
 
-新项目从 `project-manifest-template.md` 创建。`PROJECT.md` 是项目的 current manifest 与资料索引，不是把所有内容复制到一个文件的笔记本。
+Use [the manifest template](project-manifest-template.md) for new projects. `PROJECT.md` is the current manifest and source index. Link to detailed material instead of duplicating it.
 
-## 推荐结构
+## Suggested structure
 
 ```text
 <project-name>/
@@ -48,61 +48,63 @@ content-library/<project-name>/PROJECT.md
 └── references/
 ```
 
-小项目可以把 STATUS、DECISIONS 和 RECOVERY 作为 `PROJECT.md` 内的明确章节；一旦拆成独立文件，PROJECT 只保留 current 摘要和链接，不再维护第二份明细。
+Small projects may keep Status, Decisions and Recovery in named sections of `PROJECT.md`. Once split, keep only a summary and link in the manifest.
 
-## 文件职责
+## File responsibilities
 
-| 文件或目录 | 负责 | 更新方式 |
+| File or folder | Owns | Update method |
 |---|---|---|
-| `PROJECT.md` | 当前目标、Scope、页面、事实摘要、权威资料地图 | 覆盖式更新 current 值 |
-| `STATUS.md` | 当前 Build Status Matrix、阻塞、当前阶段与下一步 | 旧状态被新状态替换 |
-| `DECISIONS.md` | 会持续影响未来工作的批准决定和真实例外 | 保留决定；被替代时标 `Superseded` |
-| `RECOVERY.md` | 当前 Session、目标 Part、最后成功动作、已验证范围、下一动作 | 永远只保留最新 checkpoint |
-| `HISTORY.md` | 历史索引和必要背景 | 只链接已关闭记录，不声明 current truth |
-| `history/` | 已关闭 Prompt、handoff、旧计划和有复用价值的快照 | 使用日期与语义名称，默认不预读 |
-| `checklist/` | 已批准的页面长期合同与请求级工作合同 | 状态必须与 STATUS / PROJECT 同步 |
-| `BRAND_VOICE.md` | 语气、词汇、禁用表达和示例 | Approved 内容优先 |
-| `STYLE_GUIDE.md` | 项目视觉方向 | 不替代平台 Baseline |
-| `CONTENT.md` | 已审核文案与结构化事实 | 每项标明事实状态 |
-| `images/` | 原始素材和明确命名的网页输出 | 原图与输出分开，不静默覆盖 |
-| `references/` | 当前项目特定参考 | 不替代类型级 `inspiration` |
+| `PROJECT.md` | Current goals, scope, pages, fact summary and authoritative source map | Replace current values |
+| `STATUS.md` | Current build matrix, blockers, phase and next action | Replace the previous state |
+| `DECISIONS.md` | Approved decisions that still matter and genuine exceptions | Keep decisions and mark replacements `Superseded` |
+| `RECOVERY.md` | Current session context, target, last successful action, verified scope and next action | Keep the latest checkpoint only |
+| `HISTORY.md` | History index and necessary background | Link closed records and keep current claims elsewhere |
+| `<project>/history/` | Closed prompts, handoffs, previous plans and useful snapshots | Use dated, meaningful filenames. Skip during ordinary startup |
+| `checklist/` | Approved page and request contracts | Synchronize with STATUS or PROJECT |
+| `BRAND_VOICE.md` | Tone, vocabulary, prohibited phrasing and examples | Give approved copy priority |
+| `STYLE_GUIDE.md` | Project visual direction | Retain platform baseline requirements |
+| `CONTENT.md` | Reviewed copy and structured facts | Record the status of each fact |
+| `images/` | Originals and named web exports | Separate originals from exports and avoid silent replacement |
+| `references/` | Current project references | Keep category research in `Inspiration` |
 
-## Current 状态必须覆盖更新
+## Replace current state in place
 
-- PROJECT、STATUS 和 RECOVERY 只回答当前状态。更新时修改原字段，不在文件尾部累积每日过程。
-- 当前值变化前，只有仍会影响未来工作的理由进入 DECISIONS。
-- 已结束的原始 Prompt、handoff 或旧快照只有具备追溯价值时才进入 HISTORY；普通版本变化由 Git 保存。
-- HISTORY 不参与默认读取，也不得覆盖 Approved source、Canvas readback 或 current PROJECT。
-- Checklist 中的页面/Part 状态与 STATUS / PROJECT 不一致时，先通过 targeted readback 查明实际状态，再同步 current 文件。
+- PROJECT, STATUS and RECOVERY describe the present. Replace existing fields instead of appending a daily log.
+- Before replacing a value, move only reasons that will influence future work into DECISIONS.
+- Keep closed prompts, handoffs and prior snapshots in History when they preserve useful evidence. Recover private versions from a verified local backup. Git tracks the shared guide and template only.
+- Skip HISTORY by default. It cannot override an approved source, Canvas readback or current PROJECT.
+- When a checklist contradicts STATUS or PROJECT, resolve the affected state through authorized targeted readback before synchronizing current records. Flag any unverified difference.
 
-## Checklist 边界
+## Checklist boundaries
 
-- 页面长期 Checklist 与某次长篇 Prompt 的请求 Checklist 必须分开。
-- Checklist 只保存已批准的执行合同，不保存聊天转录。
-- 长篇 Prompt 的逐字记录、确认 Gate、连续修改约束锁和目录规则见 `../framer/basic/workflows/change-control.md`。
-- 项目没有触发 Checklist 时，在 PROJECT 中写 `Not created / Not required`，不创建空目录。
+- Keep the enduring page checklist separate from a detailed request checklist.
+- Use checklists for execution contracts and any required original request. Exclude complete chat transcripts.
+- Follow [change control](../Framer/Basic/workflows/change-control.md) for verbatim long requests, confirmation, constraints across revisions and directory structure.
+- If a checklist is unnecessary, record `Not created / Not required` in PROJECT. Avoid empty folders.
 
-## 事实状态
+## Fact status
 
-- `Approved`：可以直接用于正式交付。
-- `Draft`：可用于设计，发布前仍需审核。
-- `Missing`：不得猜测，需要用户提供。
-- `Demo`：虚构演示内容，必须保留声明。
-- `Superseded`：曾经有效、已被新决定替代，不再控制 current work。
+- `Approved` material may be used in the authorized deliverable.
+- `Draft` material can inform design and needs review before publication.
+- `Missing` means obtain the fact from an authoritative source. Never guess.
+- `Demo` marks fictional template material internally. Follow the [repository fact rules](../AGENTS.md) for visitor copy and preserve any required public disclosure.
+- `Superseded` marks a previously valid choice that no longer controls the work.
 
-地址、价格、营业时间、人员、联系方式、产品事实、版权和授权必须有来源与状态。
+Record sources and status for addresses, prices, opening hours, staff, contact details, product facts, copyrights and licenses.
 
-## 旧项目兼容
+## Legacy projects
 
-旧项目没有 `PROJECT.md` 时：
+For an existing local project without `PROJECT.md`, follow these steps within the authorized maintenance scope.
 
-1. 只读取现有 brief、prompt、info、品牌和 TODO 中与当前 Scope 相关的部分。
-2. 用模板建立 PROJECT，并把不确定内容标为 `Missing`。
-3. 通过实际 Canvas / current implementation 回读当前建设状态。
-4. 把仍有效资料链接到 PROJECT；已关闭材料归入 History。
-5. 后续任务统一从 PROJECT 进入，不再每次重新拼接旧文件。
+1. Read only relevant sections of the brief, prompt, information, brand and TODO material.
+2. Use the template to create the manifest. Mark uncertain facts `Missing`.
+3. Check current implementation through authorized targeted readback. Mark it `Needs refresh` when working offline.
+4. Link current sources in PROJECT. Move closed material to History after preserving it.
+5. Resume future work through PROJECT.
 
 ## Current state contract
+
+Keep one current checkpoint per owner. Move superseded checkpoints to dated local history with source links. Preserve the recorded implementation date when reconciling older evidence. A new record revision never extends a live verification claim. When an implementation task ends, use `None — reason` for the active request and record any unverified work separately. Never choose between competing copy sources by timestamp alone.
 
 Every current PROJECT declares `State schema: 1`, a linked `Current status owner` and `Recovery owner`. Owners may be inline headings or split files. This metadata points to existing current knowledge; it is not a second state store.
 

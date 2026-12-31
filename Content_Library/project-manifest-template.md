@@ -1,8 +1,8 @@
 # Project Manifest Template
 
-复制到 `content-library/<project-name>/PROJECT.md` 后填写。删除说明性占位内容；未知事实标为 `Missing`，不要为了完整而猜测。
+Copy this template to the actual local project location as `PROJECT.md`. Adjust links for category and `Work_Document` depth. Remove instructional placeholders. Mark unknown facts `Missing`.
 
-PROJECT 是 current manifest 与资料地图。默认可内嵌 Current Status、Decisions 和 Recovery；项目变复杂后可拆到 `STATUS.md`、`DECISIONS.md`、`RECOVERY.md`，但不得同时维护两份明细。
+PROJECT is the current manifest and source map. Keep Current Status, Decisions and Recovery inline or split them into `STATUS.md`, `DECISIONS.md` and `RECOVERY.md` as complexity grows. Use exactly one detailed owner for each responsibility.
 
 ## Current ownership metadata
 
@@ -31,7 +31,7 @@ PROJECT 是 current manifest 与资料地图。默认可内嵌 Current Status、
 - Current implementation differences:
 - Items requiring confirmation:
 
-冲突时使用仓库 `AGENTS.md` 的优先级。实际 Canvas / current implementation 记录“当前存在什么”；Approved sources 记录事实与批准方向。
+Resolve conflicts through `AGENTS.md`. Canvas or implementation evidence establishes what exists. Approved sources establish facts and approved direction.
 
 ## 3. Knowledge Map
 
@@ -47,15 +47,15 @@ PROJECT 是 current manifest 与资料地图。默认可内嵌 Current Status、
 | Decisions | Inline §13 / `DECISIONS.md` |  |
 | Recovery | Inline §14 / `RECOVERY.md` |  |
 | Checklist index |  | Not created / Active / Complete |
-| History index | `HISTORY.md` / `history/` |  |
+| History index | `HISTORY.md` / `<project>/history/` |  |
 
-如果职责已拆到独立文件，本文件只保留摘要和链接。
+For a split responsibility, retain only its summary and link here.
 
 ## 4. Website Goal
 
-- 网站为谁服务？
-- 用户进入后需要理解什么？
-- 最重要的实际结果：
+- Who does the site serve?
+- What should visitors understand when they arrive?
+- What is the most important practical outcome?
 - Primary CTA:
 - Secondary CTA:
 - Success evidence:
@@ -79,7 +79,7 @@ PROJECT 是 current manifest 与资料地图。默认可内嵌 Current Status、
 - Motion character:
 - Avoid:
 
-具体规范链接到 Brand Voice / Style Guide，不在这里复制全文。
+Link to detailed Brand Voice and Style Guide rules instead of copying them here.
 
 ## 7. Content Facts
 
@@ -93,7 +93,7 @@ PROJECT 是 current manifest 与资料地图。默认可内嵌 Current Status、
 | Prices |  |  |  |
 | Legal / copyright |  |  |  |
 
-Missing 事实不得根据视觉需要补写；Demo 事实必须在最终展示中保留声明。
+Leave unsupported facts marked `Missing`. Label fictional template material `Demo` internally. Follow [repository fact rules](../AGENTS.md) for authorized fictional examples. Preserve any required public disclosure and keep editorial reminders out of visitor copy.
 
 ## 8. Sitemap and Page Goals
 
@@ -101,7 +101,7 @@ Missing 事实不得根据视觉需要补写；Demo 事实必须在最终展示�
 |---|---|---|---|---|---|
 | Home | `/` |  |  |  | Planned |
 
-每个页面必须有独立目的；不因“网站通常有这个页面”而新增。
+Give every page a distinct purpose. Avoid adding pages solely by convention.
 
 ## 9. Narrative and Conversion
 
@@ -127,7 +127,7 @@ Landing
 
 ### Page Visual Identity
 
-本表只保存当前批准的页面身份与页面间差异；完整合同与判断方法由 `.agents/skills/design-taste/SKILL.md` 和页面 Checklist 中的 `Visual Direction Contract` 负责。
+Keep current approved page identities and differences here. The design-taste skill and the page checklist’s `Visual Direction Contract` own the complete contract and decision method.
 
 | Page | Visual memory point | Dominant composition | Colour rhythm | Sibling difference | Status |
 |---|---|---|---|---|---|
@@ -146,7 +146,7 @@ Landing
 - Third-party dependency:
 - Custom Code: No / Proposed / Approved
 
-Framer 项目从 `../../framer/basic/README.md` 路由；不要在 PROJECT 复制平台 Baseline。
+Start Framer tasks at the [dispatcher](../Framer/README.md). Keep platform baseline rules in their shared owner.
 
 ## 11. Responsive, Interaction and Assets
 
@@ -171,20 +171,20 @@ Framer 项目从 `../../framer/basic/README.md` 路由；不要在 PROJECT 复�
 
 ### Asset Usage Ledger
 
-本表只保存当前素材分配与使用事实；选图、复用理由、裁切和视觉预算规则由 [image-workflow.md](../framer/basic/workflows/image-workflow.md) 负责。
+Record only current asset assignments and uses here. Follow [image-workflow.md](../Framer/Basic/workflows/image-workflow.md) for selection, reuse rationale, cropping and visual budget.
 
 | Asset | Narrative qualities | Approved role | Current use | Reuse decision / reason | Crop / focal notes | Status |
 |---|---|---|---|---|---|---|
 |  |  |  |  |  |  | Candidate / Allocated / Used / Reassigned / Blocked |
 
-图片工作遵循 [image-workflow.md](../framer/basic/workflows/image-workflow.md)。
+Follow [image-workflow.md](../Framer/Basic/workflows/image-workflow.md) for image work.
 
 ## 12. Current Status
 
 - State revision: YYYY-MM-DD
 - Active request: None — replace with the authorized request link when one exists.
 
-本节为覆盖式 current state。若使用 `STATUS.md`，这里只写摘要、最后验证时间和链接。
+Replace current values in place. When `STATUS.md` owns the details, keep only a summary, last verification date and link here.
 
 - Current phase:
 - Active page / component:
@@ -196,17 +196,17 @@ Framer 项目从 `../../framer/basic/README.md` 路由；不要在 PROJECT 复�
 |---|---|---|---|---|---|---|---|---|---|---|
 | Home | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ |
 
-旧状态被新状态替换，不在本节追加日期流水。
+Replace old state. Keep chronological logs in History.
 
 ## 13. Decisions and Exceptions
 
-只记录会持续影响未来工作的批准决定。若使用 `DECISIONS.md`，本节只保留 active 摘要和链接。
+Record only approved decisions that affect future work. When `DECISIONS.md` owns the details, keep an active summary and a link here.
 
 | Decision | Reason | Scope | Status | Date | Supersedes |
 |---|---|---|---|---|---|
 |  |  |  | Active / Superseded |  |  |
 
-普通微调和工具调用不进入 Decisions。
+Omit routine tweaks and tool calls from Decisions.
 
 ## 14. Recovery
 
@@ -214,7 +214,7 @@ Framer 项目从 `../../framer/basic/README.md` 路由；不要在 PROJECT 复�
 - Active request: None — must match the Status pointer.
 - State reference: [Current Status](#12-current-status)
 
-本节永远只保留一个最新 checkpoint。若使用 `RECOVERY.md`，这里只保留链接和更新时间。
+Keep one latest checkpoint. If `RECOVERY.md` owns it, keep a link and update time here.
 
 - Active session / connection:
 - Current page / component:
@@ -226,7 +226,7 @@ Framer 项目从 `../../framer/basic/README.md` 路由；不要在 PROJECT 复�
 - Important local asset paths:
 - Updated at:
 
-新 checkpoint 覆盖旧 checkpoint。需要长期追溯的旧 handoff 才移入 History。
+Replace the old checkpoint. Preserve an earlier handoff in History only when it has lasting value.
 
 ## 15. Checklist and Change Control
 
@@ -236,7 +236,7 @@ Framer 项目从 `../../framer/basic/README.md` 路由；不要在 PROJECT 复�
 - Checklist status: Not created / In progress / Pass / Blocked
 - Last synchronization with Current Status:
 
-长篇、多分点 Prompt 的逐字记录、确认 Gate、页面长期/请求 Checklist 分层，以及连续修改约束锁，遵循 [change-control.md](../framer/basic/workflows/change-control.md)。Checklist 状态必须与 §12 或 `STATUS.md` 同步。
+Follow [change control](../Framer/Basic/workflows/change-control.md) for long requests, verbatim records, authorization, page and request checklist separation and constraints across revisions. Synchronize checklist status with §12 or `STATUS.md`.
 
 ## 16. History
 
@@ -244,17 +244,17 @@ Framer 项目从 `../../framer/basic/README.md` 路由；不要在 PROJECT 复�
 - Closed prompt / handoff records:
 - Superseded plans worth retaining:
 
-History 只解释过去，不控制 current work。普通版本变化由 Git 保存，不为每次编辑复制快照。
+Use History to explain earlier work. Current decisions and evidence govern active work. Follow the [private backup rules](README.md#git-tracking-boundary) for local project versions. Preserve significant changes without duplicating every edit.
 
 ## 17. Definition of Ready
 
-- [ ] 当前 Scope 与 non-goals 明确。
-- [ ] 网站目标、目标用户和页面目的明确。
-- [ ] Primary CTA 与转化路径明确。
-- [ ] 品牌方向和必要 Inspiration 明确。
-- [ ] 正式事实有来源与状态；Missing 未被猜测填充。
-- [ ] 主要内容和素材足以开始，或阻塞已明确。
-- [ ] 当前实现差异与需要确认的选择已记录。
-- [ ] Checklist / change-control 需求已判定。
+- [ ] Scope and exclusions are clear.
+- [ ] The website goal, audience and page purpose are clear.
+- [ ] The primary CTA and conversion route are clear.
+- [ ] Brand direction and required references are identified.
+- [ ] Formal facts have a source and status. No missing fact was guessed.
+- [ ] Core content and assets are sufficient to start, or blockers are identified.
+- [ ] Implementation differences and choices requiring confirmation are recorded.
+- [ ] Checklist and change-control requirements have been assessed.
 
-未通过 Ready 时可以做只读审计与结构探索，但不能把猜测写成正式事实或完成状态。
+Until ready, read-only audits and structural exploration may proceed. Keep assumptions out of confirmed facts and completion claims.

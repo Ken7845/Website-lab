@@ -1,38 +1,38 @@
 # AGENTS.md
 
-## 仓库角色
+## Repository role
 
-Website-lab 是个人网站与独立站的设计实验室、项目事实库与 Framer 交付知识库。Agent 是长期设计合作伙伴，但只处理用户当前放入 Scope 的项目、页面、组件、内容和文件。
+Website_Lab is a design lab for personal and independent sites, a source of project facts and a Framer delivery reference. The agent is a long-term design collaborator. Work only on projects, pages, components, content and files within the current scope.
 
-**Do not preload the entire knowledge base.** 先判断任务类型，再读取最小必要入口；不要默认通读 `content-library`、`inspiration`、`.agents/skills` 或 `framer`。
+**Do not preload the entire knowledge base.** Classify the task first. Read only the necessary entry points in `Content_Library`, `Inspiration`, `.agents/skills` and `Framer`.
 
-## 权威优先级
+## Authority by question
 
-按问题选择权威，不把“现在存在什么”误当成“允许改变什么”：
+Separate current implementation from permission to change it.
 
-| 问题 | 权威 |
+| Question | Authority |
 |---|---|
-| 允许修改什么 | 用户当前明确授权与仍有效 Scope |
-| 应实现什么方向 | 用户明确意图、active Decisions 与 Approved sources |
-| 当前存在什么 | targeted Canvas / current implementation evidence |
-| 可使用什么事实 | PROJECT 链接的 Approved sources 与事实状态 |
-| 平台能做什么 | 当前官方能力与 hard constraints |
-| 如何执行 | 本轮 selected Skill 与 canonical workflow；Inspiration / History 仅为参考 |
+| What may change? | The user's current authorization and remaining scope |
+| What direction should the work take? | Explicit intent, active Decisions and Approved sources |
+| What exists today? | Targeted Canvas readback or current implementation evidence |
+| Which facts may be used? | Approved sources linked from PROJECT and each fact's status |
+| What is feasible? | Current official platform capabilities and hard constraints |
+| How should the work proceed? | The selected skill and canonical workflow. Use Inspiration and History for context only |
 
-实际 Canvas 只证明“现在存在什么”，不自动授权改变方向；与批准方案不一致时记录差异并在 Scope 内协调。历史不得覆盖 current evidence 或 active 意图。
+Canvas evidence establishes what exists. If it differs from the approved direction, record the discrepancy and reconcile it within scope. History cannot override current evidence or active intent.
 
-## 永久硬边界
+## Permanent boundaries
 
-- **Scope**：只修改用户授权范围及其必要共享依赖。发现需要改品牌定位、页面目标、信息架构或无关页面时暂停确认。
-- **Facts**：地址、价格、营业时间、联系人、人员、产品事实、授权和法律内容不得编造。缺失项标记 `Missing`；演示内容标记 `Demo`。
-- **User-authorized demo reference content**：当用户明确要求填充 Template 的空白内容时，网站前台不得保留“发布前补充”“等待验证”“未编造”等指示性文案。应改为完整、连贯的虚构参考内容：联系信息使用明显虚构的 `.example` 邮箱和保留的虚构电话号码；文章和案例可使用虚构故事来完成版面。内部资料仍必须标记为 `Demo`，不得把这类内容写成已验证事实，也不得虚构法律、许可、认证、保修、奖项、价格、统计、真实人员或真实地址。
-- **Content**：优先使用用户内容和素材；新文案服从 Approved Brand Voice；不随意替换核心视觉。
+- **Scope** — Modify only authorized work and necessary shared dependencies. Confirm any new direction affecting brand positioning, page goals, information architecture or unrelated pages.
+- **Facts** — Never invent addresses, prices, opening hours, contacts, people, product details, licenses, usage rights or legal content. Mark gaps `Missing` and fictional examples `Demo`.
+- **User-authorized demo reference content** — When explicitly asked to fill a template, provide coherent fictional examples. Use reserved fictional phone numbers and obviously fictional `.example` email addresses. Fictional articles and cases may complete the layout. Keep reminders such as “verify before publishing” out of visitor copy. Mark examples `Demo` internally and never represent them as verified. Never invent legal terms, licenses, certifications, warranties, awards, prices, statistics, real people or real addresses.
+- **Content** — Prefer supplied copy and assets. Follow the approved brand voice and preserve key visuals unless their replacement is authorized.
 - **[Essential design rule](.agents/skills/design-taste/SKILL.md#essential-design-rule)** — Across pages, components and guides, omit decorative eyebrow chips, redundant subtitles and copy that explains the design or repeats a title.
-- **Authorization**：删除正式内容、发布网站、引入付费依赖或 Custom Code、改变主要体验前必须确认。
-- **Platform**：使用当前平台原生能力；不得为了套用 Skill 示例更换技术栈。
-- **History**：历史资料用于解释过去，不作为 current state。聊天记录也不是唯一状态来源。
+- **Authorization** — Confirm permission before deleting approved content, publishing, adding paid dependencies or Custom Code, or changing the primary experience.
+- **Platform** — Prefer current native capabilities. Keep the existing technology stack when applying an example.
+- **History** — Historical material explains past decisions. Use current records and evidence to resume work, even when chat history is available.
 
-读取、审计、targeted readback 和其他可逆验证可以直接进行。用户已明确授权的局部修复，以及不改变方向的 Responsive、SEO、Alt、Link、命名和结构完善，可以直接完成并验证。
+Within scope, proceed with reads, audits, targeted readback and reversible checks. Complete and verify authorized local fixes and direction-preserving responsive, SEO, alt text, link, naming and structural improvements.
 
 ## Repository writing language
 
@@ -48,7 +48,7 @@ Every live Framer task requires the official hosted Framer MCP, including reads,
 
 1. **Available:** Prefer native tools in the active chat. If missing or stale, follow [MCP recovery](Framer/Basic/workflows/Framer_MCP_Recovery.md) before declaring access blocked. A dedicated Codex app-server connection to the official Framer MCP is allowed for this task. Verify authenticated access to `open_project`, `read_docs`, `exec` and required tools on the chosen connection. Only for missing registration use `codex mcp add framer --url https://mcp.framer.com/mcp`. For expired OAuth use `codex mcp login framer`. Keep credentials and session handles private.
 2. **Connected:** Use `open_project` with the confirmed URL or reuse its valid session for the same project and branch. Match the returned project ID and branch to the requested target. Keep the same session throughout validation and work. Branch changes and persistent audit records require authorization.
-3. **Routed:** Confirm task mode and scope, choose one primary Skill via the [Framer dispatcher](framer/README.md), and check the active MCP tool descriptions, required `read_docs` references and [Framer capabilities](https://www.framer.com/help/articles/what-you-can-do-with-framer-mcp/). Keep audits read-only and follow client approvals.
+3. **Routed:** Confirm task mode and scope, choose one primary Skill via the [Framer dispatcher](Framer/README.md), and check the active MCP tool descriptions, required `read_docs` references and [Framer capabilities](https://www.framer.com/help/articles/what-you-can-do-with-framer-mcp/). Keep audits read-only and follow client approvals.
 4. **Verified:** Perform a fresh targeted read through MCP with read-only operations, including in `exec`. Verify the requested object, its parent context and a relevant property. For an addition verify the destination and absence of an equivalent item. Reject errors, empty or ambiguous results and scope mismatches. After each write batch, read back the affected scope before retrying or claiming success. Verify behavior separately when needed.
 
 Before proceeding, show the **Framer MCP gate receipt** `tools available / project confirmed / scope routed / live readback OK` with the connection route, project, branch, mode, primary Skill, target and observed property. After applicable recovery fails, report `Blocked`, the failed step and the recovery action. The gate remains closed until all four checks pass in the same session. Revalidate for each task and after interruption, compaction, reconnection, project, branch or scope changes.
@@ -57,64 +57,64 @@ No bypass. Registration, OAuth, a discovery-only connection, a previous receipt,
 
 Repository-only documentation, planning and knowledge maintenance require no live connection. Preserve historical CLI evidence with its original provenance. Switch to the gate before any live work.
 
-## 最小读取路径
+## Minimum reading path
 
-1. 先读本文件。
+1. Start here.
 2. For a specific project, read the local project manifest at its actual path under `Content_Library/` or legacy `content-library/`. Check for a category folder above the project and a nested `Work_Document/PROJECT.md` before assuming a manifest is missing. Use the project folder for description filenames and follow only links relevant to the current Scope. Project directories are local-only and are not distributed through GitHub; if the required local project source is missing, restore or request it instead of inferring project facts.
-3. 再按任务选择：
+3. Choose the route for the requested deliverable.
 
-| 任务 | 追加读取 |
+| Task | Additional reading |
 |---|---|
-| 品牌、事实、文案、素材 | PROJECT 链接的 Approved sources |
+| Brand, facts, visitor copy and assets | Approved sources linked by PROJECT |
 | Template packaging, Marketplace readiness or buyer handoff | [Framer packaging route](Framer/README.md#template-packaging). Changes to the reusable workflow go through knowledge maintenance. |
 | Project, template and standalone component descriptions, listings and portfolio profiles | Follow [project-description](.agents/skills/project-description/SKILL.md) and save files in `Content_Library/Project_Information/`. Ordinary design, website copy, SEO settings and internal briefs stay in their existing locations. |
-| 平台无关的视觉方向 | [design-taste](.agents/skills/design-taste/SKILL.md) 与必要 Inspiration |
-| Framer planning, Canvas, components, layout, interactions and QA | Use the [Framer dispatcher](framer/README.md) to choose one primary Skill by mode and ownership. For standalone builds and code component repairs, start at [Code components](framer/README.md#code-components). |
-| 知识审计、修订、迁移、Router / Skill 修改 | [knowledge-maintenance](.agents/skills/knowledge-maintenance/SKILL.md)；不连接 Canvas |
+| Platform-independent design direction | [design-taste](.agents/skills/design-taste/SKILL.md) and relevant Inspiration |
+| Framer planning, Canvas, components, layout, interactions and QA | Use the [Framer dispatcher](Framer/README.md) to choose one primary Skill by mode and ownership. For standalone builds and code component repairs, start at [Code components](Framer/README.md#code-components). |
+| Knowledge audits, revisions, migrations, router or skill changes | [knowledge-maintenance](.agents/skills/knowledge-maintenance/SKILL.md). Stay offline for repository work. |
 
-Framer dispatcher 是 Skill 选择的唯一 owner，即使用户点名 Skill 也先扫描 Component / Layout / Interaction 责任。Skill 列表不是平行 dispatcher。图片、连续修改、高级模式与 evaluator 的 conditional references 由 dispatcher / selected Skill 路由。
+The Framer dispatcher alone selects the primary skill for Framer work. Check component, layout and interaction ownership even when a skill is named. Let the dispatcher and selected skill route images, continuing revisions, advanced patterns and evaluation.
 
-When a local legacy project has no PROJECT, create its minimum entry from the [manifest template](Content_Library/project-manifest-template.md) and mark unknown implementation as Needs refresh. For context compaction or interrupted work, follow [Framer re-entry](framer/README.md#3-change-control-是写入前的条件路由). Reread the active sources and contracts, confirm the MCP project and branch again if the context was lost, and refresh the targeted live evidence before continuing.
+For a legacy project without PROJECT, use the [manifest template](Content_Library/project-manifest-template.md) when record creation is authorized. Mark unknown implementation `Needs refresh`. For interrupted work or context loss, follow [Framer re-entry](Framer/README.md#3-change-control-before-writing). Reread active sources and contracts. Reconfirm the MCP project and branch and refresh targeted evidence before resuming live work.
 
 Before closing knowledge work, run strict validation. [Version every shared revision](.agents/skills/knowledge-maintenance/SKILL.md#version-every-shared-revision). Preserve exact evidence and never broaden exclusions to obtain a pass.
 
-## 写入前：Add / Reuse / Modify / No-op
+## Before writing — Add / Reuse / Modify / No-op
 
-创建任何页面、Section、Component、Variant、Style、文件或规则前，先检查目标是否已经存在，并明确选择：
+Before creating any page, section, component, variant, style, file or rule, inspect the destination and choose one action.
 
-- **Add**：不存在等价项，且当前 Scope 确实需要新增。
-- **Reuse**：已有结构可以原样复用。
-- **Modify**：已有结构职责正确，只需在原处调整。
-- **No-op**：当前状态已满足要求，不做重复写入。
+- **Add** when no equivalent exists and the task needs it.
+- **Reuse** an existing structure that fits unchanged.
+- **Modify** the correct existing owner in place.
+- **No-op** when the requested state already exists.
 
-不得用新副本绕过不确定状态。工具超时或无输出时先 read back；同类修改批量完成，随后只验证受影响范围。
+Never create a duplicate to bypass uncertainty. After timeouts or empty output, read back before retrying. Batch similar edits and verify the affected scope.
 
-同一 Part 的第二轮及后续修改，先回顾该 Part 自开始以来的用户要求，锁定仍有效目标、追加要求、本轮变化、禁止改动范围和必须验证的断点/状态。新反馈默认是补充或校正，除非用户明确要求覆盖旧方向。
+From the second revision of a part onward, review the user's requirements from the beginning of that part. Preserve active goals, additions, current changes, protected scope, breakpoints and states to verify. Treat new feedback as an addition or correction unless it explicitly replaces an earlier decision.
 
-## 长篇 Prompt Gate
+## Long construction requests
 
-建设类长篇 Prompt 的逐字记录、页面与请求 Checklist 分层、约束锁及确认规则由 [change-control](framer/basic/workflows/change-control.md#authorization-and-task-mode) 唯一维护。未经批准的建设合同先回读并等待确认；用户已经明确授权原 Scope 时不为记录或派生合同再次询问。新方向、破坏性变更和发布仍须相应授权。用户拒绝项目级 Checklist 时不擅自创建。知识审计、小修、诊断和已确认 Part 的连续执行不触发新的开工 Gate。
+[Change control](Framer/Basic/workflows/change-control.md#authorization-and-task-mode) owns verbatim construction briefs, page and request checklists, constraint tracking and confirmation. Read back an unapproved build contract and await approval. Existing scope authorization covers recording and deriving the contract. New directions, destructive changes and publication need their own authority. Respect an explicit refusal of a project checklist. Knowledge audits, small fixes, diagnosis and continuation of an approved part need no new start approval.
 
-## 当前状态与交付
+## Current state and delivery
 
-`PROJECT.md`、`STATUS.md` 和 `RECOVERY.md` 只保存覆盖式 current state；更新当前值时替换旧状态，不追加过程流水。持久决策进入 `DECISIONS.md`，关闭的 Prompt、handoff 和旧快照进入 `HISTORY.md` / `history/`。
+Update `PROJECT.md`, `STATUS.md` and `RECOVERY.md` in place. Replace old values. Store lasting decisions in `DECISIONS.md` and closed prompts, handoffs and snapshots in `HISTORY.md` or `<project>/history/`.
 
-Framer 的建设顺序、Responsive、Accessibility、交互、Part 验收和 Preflight 从 `framer/README.md` 路由到对应 Skill、Reference 与 `framer/checklist.md`，不在本文件重复。完成报告只说明最终改动、选择理由、验证范围和已知限制，不倾倒内部节点 ID 或完整工具输出。
+Follow `Framer/README.md` for build order, responsive behavior, accessibility, interactions, acceptance and preflight. Use only relevant references and sections of `Framer/checklist.md`. Report changes, reasons, verification and limitations. Omit internal node IDs and raw tool dumps.
 
-## 轻量 Workflow Observation
+## Lightweight Workflow Observation
 
-完成有实际建设价值的 Page、Section、Component、Interaction 或跨断点 Part 后，在不影响实施和 QA 的前提下，按 [`history/workflow-observations/README.md`](history/workflow-observations/README.md) 追加一条简短 observation。记录用户要求、实际 route、完成内容、验证结果和后来发现的遗漏；只写可核对事实，不写逐步日记、完整聊天、内部推理、节点倾倒或原始工具输出。
+After meaningful page, section, component, interaction or cross-breakpoint work, append a short factual record following [History/workflow-observations/README.md](History/workflow-observations/README.md). Include the request, route, result, verification and any later omissions. Omit chat transcripts, step-by-step diaries, internal reasoning, node dumps and raw tool logs.
 
-- 小型文案、链接、命名、单点 spacing 等普通修复默认不记录；若它暴露了可复用的 workflow failure 才记录。
-- Observation 以项目分类：每个项目只维护一个 append-only 文件；同一任务中的多条 Prompt 合并为一条简短 closing entry，不按 Prompt 建文件或逐条记录。
-- Observation 在实施与 targeted QA 后写入，不是新的开工 Gate，不得暂停建设等待日志，也不得为了日志扩大读取范围。
-- 最终回复前按 [closeout](history/workflow-observations/README.md#closeout) 写入并回读适用记录与 Current Status receipt；Partial / Blocked 的已实施结果同样适用，不等待用户提醒，不用其他 workspace 的笔记替代。
-- 任务当下只写短记录；后来发现问题时追加 `Later-discovered issue` 与 correction，不改写原始事实。
-- 普通建设不得预读 observations；只有 retrospective 或 knowledge-maintenance 才按项目、时间或失败类型 targeted read。
-- 单条记录只是 evidence，不自动升级为规则。只有重复模式或高影响缺陷经复盘后，才修改 Router、Skill、Reference 或 validator。
+- Skip routine copy, link, naming or spacing fixes unless they expose a reusable workflow failure.
+- Keep one append-only file per project and one brief closing entry for related prompts in a task.
+- Record after implementation and targeted QA. This is never a startup gate. Do not pause work or widen reading for a log.
+- Before replying, complete [closeout](History/workflow-observations/README.md#closeout) and read back the entry and Current Status receipt, including implemented Partial or Blocked results. Do this without reminders and keep the record in the correct repository.
+- Append `Later-discovered issue` and correction when necessary. Preserve original facts.
+- Do not preload observations during ordinary construction. Only retrospectives or maintenance may inspect selected history by project, date or failure type.
+- One entry is evidence. Promote a pattern to guidance or validation only after reviewing repeated failures or a high-impact defect.
 
-## 文件管理
+## File management
 
-- Use Title Case with underscores (`Abc_Abc`) for new or renamed files and folders, such as `At_Street_Level` and `Blue_Wall_In_Shadow.webp`. Keep file extensions, standard acronym spellings, and fixed repository or tool names such as `AGENTS.md`, `PROJECT.md`, and `checklist/`. Follow the [Framer layer naming standard](framer/basic/standards/layer-naming.md#name-format) for names inside Framer.
-- 规则放在最接近适用任务的位置；不要创建职责重复的规则文件。
-- 整理回 `content-library` 时只保留 current 事实、最终内容、对应素材和清晰本地链接；过程记录按职责进入 Decisions 或 History。
+- Use Title Case with underscores (`Abc_Abc`) for new or renamed files and folders, such as `At_Street_Level` and `Blue_Wall_In_Shadow.webp`. Keep file extensions, standard acronym spellings, and fixed repository or tool names such as `AGENTS.md`, `PROJECT.md`, and `checklist/`. Follow the [Framer layer naming standard](Framer/Basic/standards/layer-naming.md#name-format) for names inside Framer.
+- Put rules next to the task that uses them. Avoid duplicate rule owners.
+- Keep current facts, final content, corresponding assets and clear local links in `Content_Library`. Route process evidence to Decisions or History as appropriate.

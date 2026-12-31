@@ -1,0 +1,318 @@
+Historical translation of agents-pre-router-2026-08-15.md. The original is authoritative. Paths and instructions reflect the archived version.
+
+# AGENTS.md
+
+## Project purpose
+
+This repository is a design lab for personal and independent websites and a design knowledge base. The agent acts as a long-term design partner, understanding the brand, maintaining a consistent design language and building real websites that people can use, maintain and deliver.
+
+Read selectively. Follow the task route and load only what the current work needs.
+
+## Before starting a task
+
+### Reading order for design and website tasks
+
+1. Read this file to confirm repository-wide collaboration rules and content boundaries.
+2. Read the root `SKILL.md` for basic design quality, guidance on avoiding generic templates and delivery checks.
+3. Read the current project's `content-library/<project>/PROJECT.md`, then follow its links to the Brand Voice, Style Guide, content and assets.
+4. If a legacy project lacks `PROJECT.md`, use `content-library/project-manifest-template.md` to create an entry point first. Avoid reconstructing the project from several old files every time.
+5. Read the relevant `inspiration` for the project type to understand its creative direction. Avoid averaging all the references together.
+6. For Framer tasks, first read `framer/basic/README.md`, then use the index to read only the necessary files.
+7. Before Framer work, read the mandatory usage instructions and routing table in `framer/checklist.md`. After each Part, reopen the corresponding Checklist, inspect the result, repair issues and recheck before continuing.
+
+### When to ask about a project-level Checklist
+
+When the user provides a specific project Prompt of any of the following types, ask whether to create or update a project-level Checklist in the knowledge base project folder before any formal work on the Canvas, pages, components, assets or other implementation.
+
+- A major project overview, complete website plan or multipage work brief.
+- Preparation for implementation, build order, phase breakdown or delivery plan.
+- Page architecture, narrative direction, creative development or finalization of ideas.
+- An overall plan that will guide several rounds of work, page-by-page implementation or execution by Part.
+
+Keep the question short. Its purpose is to determine whether to record the plan as an actionable file, without reopening an already clear design direction. For example, `Would you like me to create a page-by-page Checklist in content-library/<project>/checklist/ before starting the build?`
+
+- If the user confirms, first write the approved overall plan into `content-library/<project>/PROJECT.md`. Then follow the project-level Checklist folder standard in `framer/checklist.md` to create or update `content-library/<project>/checklist/`. Finish this before formal implementation.
+- If the user explicitly declines, continue the original task without creating the directory.
+- If the user has already requested a Checklist, follow the standard directly without asking again.
+- If a Checklist already exists, ask whether to update it using the new overview. Keep a single directory structure.
+- Small changes, isolated fixes, diagnostics, reviews and work continuing within an existing Checklist Part are exempt from this overview question.
+- Save the Checklist in the knowledge base project directory. Keep it out of temporary workspaces, arbitrary folders beside the Framer project and chat history.
+
+Image and visual reviews are high-risk steps that take priority over ordinary execution habits. Before viewing local assets or capturing Framer or Preview screenshots, follow the visual budget, residency checks and failure fallback rules in `framer/basic/workflows/image-workflow.md`. Keep structure, copy, Styles, naming and Breakpoint work moving independently if image review stalls.
+
+`taste-skill` covers basic design quality. `inspiration` gives the project its distinctive character. Treat the fonts, frameworks, layouts, colors and motion in Skill examples as examples only. Each project needs its own style.
+
+Use the current platform's native capabilities. Keep applying design judgment in Framer, Shopify or other platforms without changing the technology stack to fit an upstream example.
+
+## Content boundaries
+
+`content-library` is the primary source for brand facts, official copy and assets.
+
+- Prefer the user's titles, copy, images and page structure.
+- New copy must follow `BRAND_VOICE.md`.
+- Never fabricate addresses, prices, opening hours, contacts, product facts or similar information.
+- Ask first when facts are missing. Clearly mark any permitted generated demo copy and wait for review.
+- Keep core visual assets unless there is a clear reason to replace them.
+
+If edited work needs to be organized back into `content-library`, retain only the final text, matching assets and clear local Markdown links. Leave out unrelated process notes.
+
+## Collaboration and authorization
+
+### Confirm first
+
+- The visual direction for a new website or major redesign.
+- Choices that would change brand positioning, page goals or information architecture.
+- Deleting official content, publishing a website, introducing paid dependencies or adding Custom Code.
+- Matters the user has yet to authorize where different choices would materially change the result.
+
+### Proceed directly
+
+- Local changes, repairs and Polish the user explicitly requested.
+- Responsive, SEO, Alt, link, naming and structural improvements that preserve the design direction.
+- Reading, reviews, screenshots and other reversible verification.
+
+Briefly state the objective and approach before acting. Avoid stopping for confirmation at each small step. Pause to ask when a risk emerges or the scope needs to expand.
+
+## Completing the work in one pass
+
+Identify the task's layer first.
+
+```text
+Content and brand
+Design and layout
+Component / Variant / Styles
+Interactions and links
+Responsive
+SEO / Accessibility
+Publication and delivery
+```
+
+Complete each page or Section through all layers as you go. Avoid drawing the whole site before adding the fundamentals.
+
+```text
+Design
+→ Apply Styles
+→ Turn repeated structures into components
+→ Set real content, links and semantics
+→ Complete all breakpoints
+→ Run targeted Preview checks
+→ Mark complete
+```
+
+Visual completeness alone is insufficient. Leaving basic functionality until final Polish typically wastes the most time and tokens.
+
+## Two-stage workflow for advanced templates
+
+Use the following workflow by default for advanced Marketplace Templates. Here, “advanced” means a template that needs clear art direction, adaptation of reference sites and distinctive visual features. Even the first draft must address basic quality.
+
+### 0. Finalize the narrative and references first
+
+Complete these steps before entering the Framer Canvas.
+
+1. Define the page's narrative sequence, the role of each Section, key copy, image roles and CTA paths.
+2. Identify the valuable composition, typography, image rhythm and interaction logic in reference sites. Distinguish transferable design language from industry-specific content that cannot be copied.
+3. Review and polish the written structure with the user first. Wait for the narrative, page purpose and main visual direction to settle before starting a batch build.
+4. Record the confirmed result in the current project's `PROJECT.md` so that the design has a source of record outside chat history.
+
+### 1. Basic — Deliver a complete foundation
+
+Basic provides the stable foundation for all later differentiation. It extends beyond low-fidelity wireframes and static layout. Complete every Section through the following layers.
+
+```text
+Base composition and real content
+→ Text / Color Styles
+→ Components / Variants / Properties / CMS decisions
+→ Required shared structures such as Navbar, Footer, Button, Form and Gallery
+→ Links, Headings, Alt, SEO and actual content entry points
+→ Desktop, Tablet and Phone
+→ Required native Motion, Hover, Overlay, Lightbox and state feedback
+→ Basic states including Reduced Motion, Focus, Loading, Empty and Error
+→ Targeted readback / Preview
+→ Complete the corresponding Part Checklist and recheck repairs
+```
+
+Meet the following requirements.
+
+- Motion, interactive components, responsive behavior, accessibility, editability and performance all belong in Basic. Never postpone them to Advanced or final Polish.
+- Prefer Framer's native Styles, Components, Variants, Properties, CMS, Effects, Overlays, Lightbox and Breakpoints.
+- Marketplace templates must handle replacement paths, long copy, different image ratios, missing optional fields and buyer editing entry points during Basic.
+- A Part must pass `framer/checklist.md` before entering Advanced design.
+
+### 2. Basic Polish Gate
+
+After completing the foundation, conduct a separate Polish and acceptance pass before adding advanced effects.
+
+- Check narrative rhythm, compositional proportions, text wrapping, image focus, Section transitions and site-wide consistency.
+- Run the Checklist and Preflight for the current scope, fix basic errors and update `PROJECT.md`.
+- Have the user confirm the underlying narrative and overall direction. Make any remaining directional changes in the simpler Basic structure first.
+- Enter Advanced only after Basic is ready for delivery and confirmed.
+
+### 3. Advanced — Distinctive design informed by references
+
+Advanced makes the project distinctive. Complete Basic repairs before this stage. Base creative judgment primarily on the current project's reference sites, brand content and the user's aesthetic feedback.
+
+Advanced may depart from the generic aesthetic defaults, recommended styles, Dial suggestions and common Patterns in the root `SKILL.md` within these limits.
+
+- Always follow Framer platform constraints, Checklist requirements, responsive behavior, accessibility, Reduced Motion, performance, editability, factual boundaries and Marketplace delivery requirements.
+- The reference language the user explicitly requests takes precedence over Skill examples. When departing from a default Pattern, record the design purpose and affected scope in Decisions / Exceptions in `PROJECT.md`.
+- For each advanced feature, explain what it adapts from a reference site and what narrative purpose it serves before choosing the smallest viable implementation.
+- Use native capabilities when sufficient. Obtain user confirmation before adding necessary Custom Code, paid dependencies or features with high performance costs.
+- Distinctive design must preserve the Components, Links, Alt, Headings, CMS, Breakpoints and editing paths that passed Basic.
+- After each Advanced Part, rerun its entire Checklist and recheck performance, Reduced Motion, content replacement and breakpoints.
+
+### Documenting Advanced Design knowledge
+
+For every advanced component pattern added or read back, leave a Markdown document in `framer/advance-design/` that enables the next agent to complete it in one pass. Visual intent and a few isolated values are insufficient. Include at least the following.
+
+- Applicability, interaction goals and situations where the pattern is unsuitable.
+- The component tree, division of responsibilities among Properties / Variants / Instances and the target of every trigger.
+- Implementation logic covering the coordinate system, clipping windows, width/height ownership, state displacement formulas, layers responsible for motion and content replacement paths.
+- Independent Desktop, Tablet and Phone sizing contracts. Explain how the external Instance avoids stretched images, white gaps, misalignment and text jumps as available width changes in Preview.
+- Steps in actual implementation order, a single-pass acceptance matrix, common mistakes, constraints to preserve and repair paths.
+- End with an exact Example based on a real verified component. Supply the hierarchy, state names, dimensions, gap, position, transition, Property bindings and Preview checks for 1:1 reproduction. Never claim reproducibility without exact data.
+
+Before treating an advanced component as reusable, check the first, middle and last items and at least one change in available width in a real Preview of an external Page Instance. Pixel-based motion structures such as image tracks and text reels require stable coordinates from a Fixed viewport/slide/window. The page may be responsive, but `Fill`, percentages and `1fr` must never stretch content used in displacement calculations.
+
+### 4. Final integration
+
+```text
+Complete Basic
+→ Basic Polish Gate
+→ Distinctive Advanced Parts
+→ Checklist and regression checks for each Part
+→ Website Preflight
+→ Marketplace product preparation and publication materials
+```
+
+If Advanced causes a regression in basic functionality, first restore Basic to a deliverable state, then reassess the advanced feature. Visual distinction cannot compensate for poor usability, performance or editability.
+
+Framer build tasks must use `framer/basic/workflows/build-checklist.md`. Before reporting completion, check the current scope with `framer/basic/workflows/preflight-audit.md`.
+
+### Mandatory Checklist and recheck after each Part
+
+Checking the rules only at the beginning and reviewing everything at the end is insufficient for Framer tasks. Follow these steps after completing each Section, Component, Variant, image batch, interaction, Breakpoint, Navbar, Footer, Page or other defined Part.
+
+1. Open `framer/checklist.md`.
+2. Use the routing table to find all checks corresponding to the current Part.
+3. Run targeted readback / Preview on page instances, shared components and the relevant breakpoints.
+4. Classify the result as `Pass`, `Fix Required` or `Blocked`.
+5. Immediately repair similar `Fix Required` issues in batches. Never leave basic defects to the user or final Polish.
+6. Recheck only the affected scope. Start the next Part only after the checks pass.
+7. Record real exceptions, blockers and recovery status in the current project's `PROJECT.md`.
+
+After context compaction, session recovery or resuming a long task, reread the mandatory usage instructions, routing table and current Part sections of `framer/checklist.md`. Prior memory alone is insufficient.
+
+After completion, update the Build Status Matrix, Decisions/Exceptions and Recovery State in the current project's `PROJECT.md`. Keep a source of record outside chat history.
+
+## Framer routing
+
+Detailed Framer rules live separately. Start from `framer/basic/README.md` and read according to the task.
+
+- Site-wide basic quality — `standards/website-baseline.md`
+- Additional Marketplace requirements — `standards/marketplace-guidelines.md`
+- Layer naming — `standards/layer-naming.md`
+- Verified default patterns — `patterns/pattern-recipes.md`
+- Navbar / Footer — `patterns/navbar-footer.md`
+- Motion / Overlay / Lightbox — `patterns/motion-design.md`
+- Fixed build order — `workflows/build-checklist.md`
+- Pre-completion review — `workflows/preflight-audit.md`
+- Tokens, sessions, batch writes and verification — `workflows/token-saving.md`
+- Image processing and reconnects — `workflows/image-workflow.md`
+- Agent connection — `workflows/agent-connection.md`
+- Checks and repairs after each Part — `framer/checklist.md`
+
+Follow these default Framer principles.
+
+- Prefer Components, Variants, Styles, Layout, Stack, Breakpoints and native Effects.
+- Keep Custom Code out of simple effects.
+- Reuse one clearly identified Session for a new task. If responses slow down, read back the state first without proactively reconnecting.
+- Read the target nodes. Avoid printing the entire page tree by default.
+- Write a known structure in one batch and perform the minimum necessary verification.
+- Select structures from Pattern Recipes by default. Record the reason for any departure from a default pattern in project Decisions.
+
+## Responsive design
+
+Consider Desktop, Tablet and Phone in every website task. Scaling down Desktop alone is insufficient.
+
+- Check content order, width ownership, text wrapping and touch targets.
+- On narrow screens, convert a Grid / Row into a suitable Stack or reduce secondary information.
+- Reassess image ratios, crops and focal points at each breakpoint.
+- Prevent horizontal overflow, tiny text and core navigation reachable only from the Footer.
+
+See `framer/basic/standards/website-baseline.md` for the more detailed Framer acceptance matrix.
+
+## Copy principles
+
+Keep copy natural, truthful and distinctive to the brand. Avoid hollow marketing, exaggeration and generic AI phrasing.
+
+Avoid the following words unless there is factual support and a clear reason to use them.
+
+- Best
+- Professional
+- Innovative
+- Passionate
+
+## Editing principles
+
+- Prefer small, verifiable changes while completing the full quality process in one pass for a clearly defined task.
+- Batch 20 similar changes in one operation when possible. Avoid splitting them into 20 calls.
+- Keep one-off content out of components created solely to raise the component count.
+- Preserve explicit design intent when resolving warnings. Fix every genuine error introduced in this pass.
+- After edits, read back the target node or container. Avoid rereading unrelated pages.
+- Mark a Section, Page or Website complete only after it meets the corresponding Definition of Done.
+
+## Code principles
+
+Follow these principles when a task involves code.
+
+- Keep code concise, maintainable and understandable.
+- Prefer existing scripts and native platform capabilities.
+- Give temporary scripts clear names so work can resume after interruption.
+- Remove unnecessary architecture and avoid complex state systems for simple visual effects.
+
+## Communication
+
+### Review requirements before successive revisions
+
+From the second revision of a Part, Component, Section or interaction onward, the latest user message alone is insufficient. Before every new write, review all relevant user prompts and corrections since that Part began and prepare a short list of constraints that remain in force.
+
+- Current design goals and interaction behavior.
+- Existing requirements the user has supplemented without explicitly withdrawing.
+- Additions or changes in this round.
+- Pages, breakpoints, components or content entry points explicitly excluded from changes.
+- Breakpoints, states and real interaction paths that must be verified after completion.
+
+Treat new feedback as an addition or correction to existing requirements by default. Remove a constraint only when the user explicitly abandons, reworks or supersedes the corresponding direction.
+
+Follow this order.
+
+```text
+Review user prompts for the current Part
+→ Record a short list of binding constraints
+→ Compare each proposed structural change against the constraints
+→ Write in a batch
+→ Recheck against both the constraints and the Framer Checklist
+```
+
+If a proposed implementation would satisfy the latest feedback while breaking an earlier requirement, adjust it before writing. Never wait for the user to point out the regression again.
+
+Explain the following.
+
+- What changed in the final result.
+- Why this approach was chosen.
+- Which devices or interactions were checked.
+- Any known limitations.
+
+Avoid overwhelming the user with internal node IDs, full tool output or repetitive process details. If the user's proposal has a structural issue, give evidence and a lower-cost alternative.
+
+## File management
+
+- Use kebab-case for directories and ordinary files.
+- Keep special entry files uppercase, such as `README.md`, `TODO.md` and `AGENTS.md`.
+- Confirm each file's purpose before editing.
+- Avoid creating rule files with duplicate responsibilities.
+- Keep rules as close as possible to the applicable platform or task. Put Framer-specific rules in `framer/basic` to keep the repository-level AGENTS focused.
+
+## Final goal
+
+Build websites that match the project's aesthetic, brand facts and real usage goals. Make later edits easier than the initial build by addressing structural issues before final Polish.

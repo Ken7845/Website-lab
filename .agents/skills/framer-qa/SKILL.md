@@ -9,21 +9,21 @@ Evaluate the implemented scope against evidence. Do not redesign from a memorize
 
 ## Platform gate
 
-Use the [Framer dispatcher](../../../framer/README.md#2-只选一个-primary-repo-skill) to confirm task mode and primary ownership. For live reads or writes, follow the canonical [Live Framer Canvas Gate](../../../AGENTS.md#live-framer-canvas-gate). The gate remains closed if required evidence is missing. Show the Framer MCP gate receipt before implementation. This Skill guides project work. Repository-only work skips the live connection.
+Use the [Framer dispatcher](../../../Framer/README.md#2-choose-one-primary-repo-skill) to confirm task mode and primary ownership. For live reads or writes, follow the canonical [Live Framer Canvas Gate](../../../AGENTS.md#live-framer-canvas-gate). The gate remains closed if required evidence is missing. Show the Framer MCP gate receipt before implementation. This Skill guides project work. Repository-only work skips the live connection.
 
 ## Define the audit
 
 1. Identify the deliverable. For routine packaging, use the [packaging workflow](../../../Framer/Basic/workflows/Template_Packaging.md) and [§16 checklist](../../../Framer/checklist.md#16-marketplace-template) before selecting other checks. For ordinary QA, identify the Section, Component, interaction, breakpoint, Page or Website.
 2. Declare Audit only or Repair, exclusions and the active constraint lock. Audit only reports issues; it does not mutate the target.
 3. Inspect the current implementation before reading detailed QA material.
-4. If the scope created, duplicated, or reassigned a reusable Component, locate its active `Component Requirement Contract`; apply the [contract lifecycle and legacy policy](../../../framer/basic/workflows/change-control.md#contract-lifecycle). Missing Required contracts in schema 1 are Fix Required; missing later-introduced contracts in a legacy audit are an evidence limitation, not a redesign instruction.
+4. If the scope created, duplicated, or reassigned a reusable Component, locate its active `Component Requirement Contract`; apply the [contract lifecycle and legacy policy](../../../Framer/Basic/workflows/change-control.md#contract-lifecycle). Missing Required contracts in schema 1 are Fix Required; missing later-introduced contracts in a legacy audit are an evidence limitation, not a redesign instruction.
 5. If the scope created a Page, substantially redesigned a Section, differentiated sibling pages, or promised a “different layout,” locate its active `Visual Direction Contract`; apply the same lifecycle policy. New work needs Ready direction; a legacy audit preserves dated evidence and labels uncertainty.
-6. Locate applicable headings with `rg -n '^##|^###'` and load only those sections from [framer/checklist.md](../../../framer/checklist.md).
+6. Locate applicable headings with `rg -n '^##|^###'` and load only those sections from [Framer/checklist.md](../../../Framer/checklist.md).
 7. For full packaging, include the [shared draw.io sitemap](../../../Framer/Basic/workflows/Template_Packaging.md#shared-drawio-sitemap) by default. Verify the applicable agent rows in the packaging workflow. Keep audits read-only and limited requests within scope. Use the owner handoff in the workflow. Do not automatically run website preflight, interaction or remix tests, release checks or component packaging. Ordinary site QA keeps its existing evidence requirements.
 
 ## Evidence ladder
 
-Use the canonical [evidence selection](../../../framer/basic/workflows/image-workflow.md#evidence-selection) for property, composition and runtime claims. User confirmation counts only for the explicitly observed scope. Structure, diagnostics and successful writes do not prove visual or runtime Pass. Observe the workflow's residency, budget and two-attempt stopping limits before visual operations.
+Use the canonical [evidence selection](../../../Framer/Basic/workflows/image-workflow.md#evidence-selection) for property, composition and runtime claims. User confirmation counts only for the explicitly observed scope. Structure, diagnostics and successful writes do not prove visual or runtime Pass. Observe the workflow's residency, budget and two-attempt stopping limits before visual operations.
 
 ## Targeted matrix
 
@@ -33,7 +33,7 @@ For ordinary site QA, check only what the scope can affect:
 
 - Existence and duplication: the requested function appears once where intended; no redundant Section or CTA intent was added.
 - Structure and ownership: Definition → Instance → Breakpoint Override; full-bleed, wrapper, gutter, and component boundaries are coherent. Page root, full-bleed Section, and senior structural parents remain fluid; `max-width` belongs to the deepest valid max-width owner. A bounded-canvas exception passes only with approved intent, a separate full-viewport background owner, and narrow/wide evidence.
-- Width-policy validity: check [Max-width ownership](../../../framer/basic/standards/website-baseline.md#max-width-ownership) and active user direction before accepting the planned contract. Matching an incorrectly capped contract is still Fix Required; generic lint suggestions do not authorize restoring caps.
+- Width-policy validity: check [Max-width ownership](../../../Framer/Basic/standards/website-baseline.md#max-width-ownership) and active user direction before accepting the planned contract. Matching an incorrectly capped contract is still Fix Required; generic lint suggestions do not authorize restoring caps.
 - Contract symmetry: for every Component concern, compare planned Decision / Owner with the actual Canvas owner, then replace planned readback/Preview proof with evidence or an explicit Blocked reason.
 - Content and facts: Approved/Draft/Demo/Missing states remain honest; links and labels lead to real destinations.
 - Breakpoints: actual Desktop, Tablet, Phone, and any project-specific widths are inspected; narrow layouts transform rather than mechanically shrink.
@@ -45,9 +45,9 @@ For ordinary site QA, check only what the scope can affect:
 
 Use relevant headings only from:
 
-- [website-baseline.md](../../../framer/basic/standards/website-baseline.md)
-- [preflight-audit.md](../../../framer/basic/workflows/preflight-audit.md)
-- [marketplace-guidelines.md](../../../framer/basic/standards/marketplace-guidelines.md), only when applicable
+- [website-baseline.md](../../../Framer/Basic/standards/website-baseline.md)
+- [preflight-audit.md](../../../Framer/Basic/workflows/preflight-audit.md)
+- [marketplace-guidelines.md](../../../Framer/Basic/standards/marketplace-guidelines.md), only when applicable
 
 ## Close the loop
 
@@ -67,6 +67,6 @@ For authorized persistent updates, follow the [current state contract](../../../
 - Keep Recovery to the latest continuation pointer and necessary re-entry details.
 - Save new durable decisions in Decisions and completed implementation context in History or the relevant request record.
 
-Before the final response, complete [observation closeout](../../../history/workflow-observations/README.md#closeout) for eligible outcomes. Read back the saved entry and Current Status receipt in the actual knowledge repository; a Partial/Blocked implementation still needs its record.
+Before the final response, complete [observation closeout](../../../History/workflow-observations/README.md#closeout) for eligible outcomes. Read back the saved entry and Current Status receipt in the actual knowledge repository; a Partial/Blocked implementation still needs its record.
 
 Report only the outcome, verified widths/paths, fixes, blockers, and known limits. Never mark a scope complete because Desktop merely looks finished.
