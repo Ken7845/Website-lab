@@ -1,10 +1,11 @@
 # Framer Advanced Design Guide
 
-This directory collects advanced native component and interaction patterns tested in real projects. Routine Framer tasks do not require reading it. First use [`../README.md`](../README.md) to choose one primary Skill from `framer-interactions`, `framer-components` and `framer-layout-responsive`, then read only the relevant pattern.
+This directory collects advanced component and interaction patterns alongside source references. Each entry states its evidence limits. Routine Framer tasks do not require reading it. First use [`../README.md`](../README.md) to choose one primary Skill from `framer-interactions`, `framer-components` and `framer-layout-responsive`, then read only the relevant pattern.
 
 ## Scope and limits
 
 - `Canonical` marks the preferred starting point for similar tasks today. The project dimensions in these documents are specific to each example.
+- `Reference` marks evidence that requires adaptation or additional verification. Source alone establishes no live installation, design approval or runtime result.
 - `Legacy` marks material preserved for lossless migration and historical reference. Start new work with the corresponding Canonical document.
 - Project names, dates, component names, dimensions, offsets and transitions document the provenance of each example. When reusing a pattern, preserve the underlying contract and retest with the new project's external instances, breakpoints and content.
 - Read this directory selectively. For components with fixed coordinates, tracks or clipping, test the first, middle and last items in an external Page Instance and change the available width at least once.
@@ -25,6 +26,7 @@ This directory collects advanced native component and interaction patterns teste
 | [Custom Cursor Hover Preview](ken-studio/custom-cursor-hover-preview.md) | Reference with mixed provenance | Ken Studio Works, later extended with the AURELIA Fixed Cursor Reel | When the task explicitly requires a Desktop pointer preview, a shared Cursor Component or a fixed Reel. Read only the applicable sections. |
 | [Submit Roofing Navbar Component Hierarchy](summit-roofing/navbar-component-architecture.md) | Project-derived reference. Structure verified, runtime unverified. | Submit Roofing Navbar, three menus, Text Row / Text Link / Menu Button / Button, official live readback on 2026-10-06 | To study nested state ownership in a complex Navbar, Property types, Control Reference, repeated static / CMS rows and the Drawer across three device classes. Recheck dimensions and runtime behavior before relying on either. |
 | [Scroll Reveal Text](summit-roofing/scroll-reveal-text.md) | Project-derived reference | Submit Roofing `ScrollRevealText.tsx` and `/reveal-text-test`, live source / instance readback on 2026-08-26 | When a passage needs to change from a low-contrast color to its final color character by character on scroll, and a code component and the per-character DOM cost are acceptable. |
+| [Counter source](counter.tsx) | Reference · source only | Local React component. It uses a one-time in-view trigger at 0.4 and displays the final value for static rendering. Live placement and runtime behavior are unverified. The source ignores the root `style` prop, lacks a reduced-motion branch and uses different suffix defaults in code and controls. | For authorized code work only. Confirm the number and units from approved evidence. Test formatting, static and animated output, reduced motion and breakpoint fit before adoption. |
 | [Cloth Flex](Mina_Calder/Cloth_Flex.md) · [TSX](Mina_Calder/Cloth_Flex.tsx) | Reference | Mina Calder source synced 2026-12-15. Lab Preview checked 2026-12-12 | Use for a photograph with scroll bending, pointer deformation and an optional lightbox that tracks the thumbnail while scrolling. |
 
 ## Choosing between Canonical and Legacy

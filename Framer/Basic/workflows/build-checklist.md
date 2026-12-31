@@ -1,12 +1,20 @@
 # Framer Build Checklist
 
-This checklist sets the order of work for a Framer website. The Baseline defines quality, and this file integrates those requirements into the initial build.
+## Automated build
 
-Apply it to a Section, a Page, or an entire website. Select the current scope and cover every aspect of quality it requires.
+Use this route when the user delegates design and implementation of a part, page or site. Start at the [dispatcher](../../README.md). For [human-led work](../../../Content_Library/README.md#who-leads-the-design), take only the applicable implementation checks. A plan, screenshot critique or copy draft ends before construction.
+
+1. Confirm the deliverable, protected work and approvals. Complete the [Canvas gate](../../../AGENTS.md#live-framer-canvas-gate) before any live work. Prepare the [site plan and visitor copy](../../../Content_Library/README.md#site-plan-and-visitor-copy) as needed. Trace important claims to approved evidence. A missing number blocks that claim, including its counter.
+2. Set visual direction for the delegated design. Follow the applicable [contracts](change-control.md#contract-lifecycle), then establish styles, reusable components and the shared shell. Use existing approved direction where supplied. Proceed within authority without asking again at each step.
+3. **Prove one representative section before replication.** Choose a real section that exercises the difficult shared dependencies. Check fluid ancestors at normal and wide widths, local text caps, breakpoint inheritance, component overrides, content fit, destinations and relevant interaction states. Verify actual behavior when required. Correct shared defects before copying. If a critical check is blocked, hold dependent repeats and continue independent work.
+4. Complete the remaining sections and pages in scope. Reuse proven systems, preserve exceptions and inspect each changed target. Reconcile owner edits at every handoff. If the scope is one section, finish there.
+5. Verify each part with [targeted QA](../../README.md#4-verify-after-implementation). Use the relevant [preflight](preflight-audit.md) checks for a completed section and the full applicable checks before claiming page or site completion. Record unresolved evidence and the next owner. Packaging, release review, submission and publishing each require the corresponding scope.
+
+Apply the checks below to the deliverable in scope.
 
 ## 0. Scope and Readiness
 
-- [ ] Define the scope for this round as Section / Page / Website / Audit.
+- [ ] Define the construction scope for this round as Section / Page / Website. For an audit alone, follow [the dispatcher](../../README.md#2-choose-one-primary-repo-skill) and leave the site unchanged.
 - [ ] Read the current project's `PROJECT.md`.
 - [ ] Confirm the target audience, page purpose, and CTA.
 - [ ] Confirm content status as Approved / Draft / Missing / Demo.
@@ -17,7 +25,7 @@ If a critical fact is `Missing`, stop writing production content. Structural wor
 
 ## 0A. Visual Direction Gate
 
-For a new Page, a substantial Section redesign, differentiation across pages, or a request primarily for a “different layout,” complete the `Visual Direction Contract` in the canonical page or request document before creating nodes in bulk. If there is no file-based contract and the user declines a Checklist, keep it in working state.
+When [visual change control](change-control.md#compile-visual-rules-into-the-page-or-section-request-contract) applies, complete the `Visual Direction Contract` before implementing the design. Use the canonical page or request document when applicable. Otherwise keep the contract in working state. Preserve the human designer’s approved choices.
 
 - [ ] A one-line Design Read identifies the page type, audience, conversion goal, and project's visual language.
 - [ ] Preserve / Transform / Avoid distinguish the shared system, permitted changes, and default patterns to avoid.
@@ -76,7 +84,7 @@ Build only the system you will reuse. Do not create Styles or Components to reac
 - [ ] The Section order supports the narrative of the content. Avoid mechanically copying a template structure.
 - [ ] Desktop, Tablet, and Phone structures are all in place.
 - [ ] There are no duplicate bare Frames for the Content Placeholder (if used), Navbar, or Footer. Each page retains only the shared component instances it needs.
-- [ ] Inspect the first visually representative Section on the target canvas or in a screenshot. Confirm the visual language works before applying it across the page. A successful command cannot replace this check.
+- [ ] Inspect the first representative section visually, then complete the [checks before replication](#automated-build). A successful command cannot establish visual quality.
 
 ## 3. Complete Each Section End to End
 
@@ -107,7 +115,7 @@ Finish one Section before moving to the next so Styles, Links, and Phone do not 
 - [ ] No Lorem Ipsum or unexplained placeholders.
 - [ ] Appropriate behavior at widths of 320 / 390 / 810 / 1200 / 1440+.
 - [ ] One completed Preview check of the page.
-- [ ] Recheck the implementation against the Visual Direction Contract and move it from `Ready` to `Pass` or an evidence-backed `Blocked`.
+- [ ] When the Visual Direction Contract applies, replace `Ready` with the observed `Pass`, `Fix Required` or `Blocked` result and record proof under the [contract lifecycle](change-control.md#contract-lifecycle).
 - [ ] Record Structural status and Visual status separately. Both must Pass before reporting a Page Pass.
 
 Do not mark the Page Done until it meets all the conditions above.
@@ -171,7 +179,7 @@ If a departure from the default pattern will continue to affect future work, rec
 - [ ] Key Preview paths pass.
 - [ ] Record known exceptions with ongoing effects in `DECISIONS.md` or PROJECT Decisions. Record current gaps in Status.
 
-For Marketplace projects, also run `Framer/Basic/standards/marketplace-guidelines.md`.
+For a Marketplace template, use the applicable [product standards](../standards/marketplace-guidelines.md). The [owner handoff](Template_Packaging.md#owner-responsibilities) governs separate buyer tests and release review.
 
 ## 9. Key Preview Paths
 
@@ -191,11 +199,11 @@ For each key interaction, verify one success path and one close or return path.
 
 ## 10. Delivery Report
 
-Complete these updates before reporting.
+For authorized persistent updates, follow the [current state contract](../../../Content_Library/README.md#current-state-contract).
 
-- [ ] Update the project's Build Status Matrix in `STATUS.md` or PROJECT Current Status.
-- [ ] Update `DECISIONS.md` or PROJECT Decisions / Exceptions.
-- [ ] For long tasks, update only `RECOVERY.md` or the single latest Recovery checkpoint in PROJECT.
+- [ ] Record the scoped build and QA result in the declared Status owner and keep Recovery synchronized.
+- [ ] Record only durable approved decisions in the existing Decisions owner.
+- [ ] Complete [observation closeout](../../../History/workflow-observations/README.md#closeout) once for qualifying work before the final response.
 
 Limit the report to the following.
 

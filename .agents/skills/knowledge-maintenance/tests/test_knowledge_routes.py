@@ -262,6 +262,51 @@ class KnowledgeRegressionTests(unittest.TestCase):
             self.assertIsNone(v.pointer(source, "[owner](" + target + ")"))
         self.assertIsNone(v.field("- Active request: \n- State revision: ok", "Active request"))
 
+class SectionRouteTests(unittest.TestCase):
+    def setUp(self):
+        sandbox = tempfile.TemporaryDirectory()
+        self.addCleanup(sandbox.cleanup)
+        self.root = Path(sandbox.name).resolve()
+        self.guide = self.root / "Content_Library/README.md"
+        self.guide.parent.mkdir()
+        (self.root / "AGENTS.md").write_text("## Live gate\n\n## Planning\n")
+        self.owner = "Content_Library/README.md#review-or-sync"
+        self.link = "[Permission](../AGENTS.md#live-gate)"
+
+    def routes(self, text):
+        self.guide.write_text(text)
+        config = {"required_routes": {self.owner: ["AGENTS.md#live-gate"]}}
+        validator = MODULE.Validator(self.root, config, True)
+        validator.check_required_routes()
+        return [(f.code, f.path) for f in validator.findings]
+
+    def test_subsection_can_link_the_live_gate(self):
+        text = "## Review or sync\n### Live comparison\n[`Permission`](../AGENTS.md#live-gate)\n"
+        self.assertEqual(self.routes(text), [])
+
+    def test_missing_or_commented_owner_is_distinct_from_missing_handoff(self):
+        text = "<!--\n## Review or sync\n-->\n## Other\n" + self.link
+        self.assertEqual(self.routes(text), [("route.section_missing", self.owner)])
+
+    def test_other_sections_and_wrong_authority_cannot_cover_the_live_gate(self):
+        text = ("## Other\n" + self.link + "\n## Review or sync\n"
+                "[Permission](../AGENTS.md#planning)\n## Further reading\n" + self.link)
+        self.assertEqual(self.routes(text), [("route.required_missing", self.owner)])
+
+    def test_examples_are_not_active_handoffs(self):
+        for example in ("`{}`", "``use `example` {}``", "<!--\n{}\n-->", "```md\n{}\n```", "~~~\n{}\n~~~", "!{}", r"\{}"):
+            with self.subTest(example=example):
+                text = "## Review or sync\n" + example.format(self.link)
+                self.assertEqual(self.routes(text), [("route.required_missing", self.owner)])
+
+    def test_same_document_target_is_relative_to_the_source_file(self):
+        self.guide.write_text("## Review or sync\n[Compare](#evidence)\n## Evidence\n")
+        config = {"required_routes": {self.owner: ["Content_Library/README.md#evidence"]}}
+        validator = MODULE.Validator(self.root, config, True)
+        validator.check_required_routes()
+        self.assertEqual(validator.findings, [])
+
+
 class PackagingRouteTests(unittest.TestCase):
     def setUp(self):
         sandbox = tempfile.TemporaryDirectory()

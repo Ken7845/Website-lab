@@ -1,6 +1,6 @@
 ---
 name: design-taste
-description: "Infer, critique, or establish the visual direction of marketing sites, portfolios, editorial sites, and design-led pages without falling into generic template patterns. Use for greenfield art direction, redesign audits, visual-language decisions, layout diversity, design critique, or anti-slop review. Do not trigger for a purely mechanical Framer breakpoint, component, link, or QA fix whose approved project language is already clear."
+description: "Critique a supplied screen or establish delegated visual direction for marketing, portfolio and editorial sites. Use for design reviews, creative exploration, redesigns, composition and visual differentiation. Preserve owner decisions. Skip planning or visitor copy alone, mechanical Framer edits and technical QA."
 ---
 
 # Design Taste
@@ -27,15 +27,17 @@ Check before drafting and again in the rendered design. The archived reference�
 
 ## Design read
 
+For a supplied screenshot, describe the visible hierarchy, contrast, content and intent. Prioritize recommendations. Mark other widths, hidden states, code and runtime behavior unverified. A critique ends with feedback. A [plan or copy request](../../../Content_Library/README.md#site-plan-and-visitor-copy) uses project sources. Neither task opens a build contract or a live connection by itself.
+
 Before proposing a direction:
 
 1. Identify page kind, audience, conversion goal, brand assets, reference signals, and quiet constraints.
 2. Classify the task as greenfield, preserve-mode redesign, or approved overhaul.
-3. For an existing project, audit the actual implementation before choosing any aesthetic move. Extract its typography, palette, spacing rhythm, image behavior, recurring compositions, interaction language, and intentional exceptions.
+3. Before implementing a design change on an existing site, inspect the actual scope. For a critique based on supplied evidence, limit recommendations to what is visible. Extract its typography, palette, spacing rhythm, image behavior, recurring compositions, interaction language, and intentional exceptions.
 4. State one short design read. Do not force numeric dials when the existing project already provides a clearer language; use dials only as a discussion aid.
 5. Separate hard constraints from design guidance. Accessibility, truthful content, valid interaction, and explicit scope are hard constraints. Editorial, restrained, asymmetric, cinematic, playful, or minimal are guidance that must be interpreted in context.
 
-If a request changes only one Desktop composition, treat it as Desktop intent. Independently design Tablet and Phone behavior from content priority, available width, touch use, and the project's existing patterns.
+If a request changes only Desktop, protect Tablet and Phone and check for inherited effects. When responsive design is also delegated, adapt each width to content priority, available space, touch use and established patterns.
 
 ## Existing-project audit
 
@@ -49,7 +51,7 @@ Before creating or replacing a section:
 
 ## Compile a Visual Direction Contract
 
-Before a new Page, substantial Section redesign, multi-page differentiation pass, or a request whose main requirement is “use a different layout,” compile the applicable visual decisions before implementation. Mechanical copy, link, metadata, naming, or narrow breakpoint fixes do not require this contract.
+For construction of a new page, substantial section redesign, differentiation across pages or implementation of a different layout, compile the visual decisions before writing. Treat owner-supplied design as the approved direction. Exercise creative judgment over delegated decisions. Mechanical copy, link, metadata, naming, or narrow breakpoint fixes do not require this contract.
 
 If a request Checklist exists, persist one `## Visual Direction Contract` there. Otherwise keep the contract in the working response unless project change control requires a file. Use exactly these columns and concerns:
 

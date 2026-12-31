@@ -38,40 +38,19 @@ Framer/Basic/
 | Reference | When to use |
 |---|---|
 | [Change control](workflows/change-control.md) | Before writing on a detailed construction brief, a later revision or conflicting requirements |
-| [Build checklist](workflows/build-checklist.md) | New sections, pages, websites and multi-part sequencing. Skip for isolated naming or link repairs. |
+| [Automated build](workflows/build-checklist.md#automated-build) | Delegated design and implementation, including a representative section before replication. For owner-directed work see [bounded implementation](../README.md#bounded-implementation). |
 | [Efficient operations](workflows/token-saving.md) | Targeted inspection, Definition / Instance / Breakpoint ownership, batch edits, width chains and recovery |
 | [Image workflow](workflows/image-workflow.md) | **Before selecting, reusing, uploading, placing, cropping or viewing assets or capturing Canvas or Preview.** Review narrative roles, repetition, budget, memory, contact sheets and failure recovery. |
 | [In-template guides](workflows/Template_Guides.md) | Build or check the Design System and Getting Started boards. Include project skills and a walkthrough only for an Agent Template. |
 | [Template packaging](workflows/Template_Packaging.md) | Prepare template deliverables and records, including the [shared draw.io sitemap](workflows/Template_Packaging.md#shared-drawio-sitemap) for full packages. Separate agent checks from owner release work. |
-| [Preflight](workflows/preflight-audit.md) | Page and website checks after implementation and delivery reporting |
+| [Preflight](workflows/preflight-audit.md) | Section, page and site completion checks within the requested scope |
 
 For live project access, follow the [Live Framer Canvas Gate](../../AGENTS.md#live-framer-canvas-gate). If tools are missing or stale, use [MCP recovery](../../Framer/Basic/workflows/Framer_MCP_Recovery.md).
 
 ## References after skill selection
 
-| Decision | Skill selected by the dispatcher | Minimum references |
-|---|---|---|
-| Brand, narrative, direction and reference interpretation | `design-taste` | PROJECT, brand and relevant Inspiration. Add baseline sections as needed. |
-| Composition, stack, grid, responsive layout and width | `framer-layout-responsive` | Baseline layout and responsive sections, width chain and image workflow if applicable |
-| Styles, components, variants, properties, CMS and shared shell | `framer-components` | Recipes, relevant Button or Navbar reference, naming and baseline component requirements |
-| Motion, hover, overlay, lightbox, cursor and sticky behavior | `framer-interactions` | Recipes and relevant motion section. Follow the advanced index only for a matching effect. |
-| Audit, diagnosis, preflight or acceptance | `framer-qa` | Applicable checklist sections, preflight and Marketplace when relevant |
-
-Use the image workflow for both narrative selection and placement. Keep the primary skill selected by the dispatcher.
-
-Use the [dispatcher’s precedence rules](../README.md#multi-domain-primary-skill-precedence) to determine when visual direction must precede implementation.
+The [dispatcher](../README.md#2-choose-one-primary-repo-skill) owns selection and [precedence](../README.md#multi-domain-primary-skill-precedence). Use the tables above to find the specific standards that implement that decision. For asset selection or placement use the [image workflow](workflows/image-workflow.md).
 
 ## Evaluation after implementation
 
-After completing a section, component, variant, image batch, interaction, breakpoint, Navbar, Footer, page or other defined part, verify it as follows.
-
-```text
-Open the ../checklist.md route table
-→ Read only the section for the current part
-→ Perform targeted readback and Preview where needed
-→ Pass / Fix Required / Blocked
-→ Batch similar authorized repairs
-→ Retest only the affected scope
-```
-
-Page and website reports identify the scope, verified widths, evidence method, missing or blocked items and justified exceptions. Leave unrelated references unloaded.
+Follow [verification after implementation](../README.md#4-verify-after-implementation). Report the scope, verified widths, evidence, justified exceptions and unresolved checks.

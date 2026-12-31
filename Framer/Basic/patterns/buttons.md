@@ -138,7 +138,7 @@ Bind the Link to the Stack that defines the visible button bounds. If a wrapper 
 - [ ] Dimensions stay constant on Hover and text contrast remains adequate.
 - [ ] For a compact use case, provide a Small Variant and check Small Hover against the regular state logic.
 - [ ] The Link target matches the visible button bounds.
-- [ ] After changing a shared Component, spot-check all affected instances.
+- [ ] After changing a shared component, verify structural values on every affected instance and override. Use [scoped runtime checks](../../checklist.md) and state which interactions were exercised.
 
 ## Pattern verified in Ken Studio
 

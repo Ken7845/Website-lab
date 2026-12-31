@@ -9,11 +9,11 @@ Build reusable systems only where reuse or state actually exists.
 
 ## Platform gate
 
-Use the [Framer dispatcher](../../../Framer/README.md#2-choose-one-primary-repo-skill) to confirm task mode and primary ownership. For live reads or writes, follow the canonical [Live Framer Canvas Gate](../../../AGENTS.md#live-framer-canvas-gate). The gate remains closed if required evidence is missing. Show the Framer MCP gate receipt before implementation. This Skill guides project work. For source-only or repository-only work, skip live inspection, Canvas changes and project closeout. Apply the relevant sizing rules and local checks, and state what remains unverified in Framer.
+Use the [Framer dispatcher](../../../Framer/README.md#2-choose-one-primary-repo-skill) to confirm task mode and primary ownership. For live reads or writes, follow the canonical [Live Framer Canvas Gate](../../../AGENTS.md#live-framer-canvas-gate). The gate remains closed if required evidence is missing. Show the Framer MCP gate receipt before implementation. This Skill guides project work. For source-only or repository-only work, skip live inspection, Canvas changes and project closeout. Apply the relevant sizing rules and local checks. State verification limits in the requested format. For code-only delivery, use a short source comment if a caveat is needed.
 
 ## Inspect before creating
 
-1. Read the current project manifest and inspect the live component list, target page instances, and relevant breakpoints.
+1. Read the current project manifest for a named project. For live work inspect the component list, target page instances and affected breakpoints. For source-only requests, work locally and respect the requested output format. Do not imply Canvas or Preview verification.
 2. Search for the same function, CTA intent, or shared shell before creating a component. Decide `Reuse`, `Extend`, `Repair`, `Create`, or `No-op`.
 3. Inspect all three layers before diagnosing:
 
@@ -70,7 +70,7 @@ Before implementation, show one concise **Component contract receipt**: `owners 
 
 ## Preserve behavior and editability
 
-- Reuse existing Style, Button, icon, and navigation systems before adding near-duplicates.
+- Reuse existing Style, Button, icon and navigation systems. For an approved white Button, first find the equivalent variant. If missing, extend the existing definition and preserve properties, links, event routes and overrides. Changing a Hover fill is a property repair. Changing its trigger or timing follows [interaction precedence](../../../Framer/README.md#multi-domain-primary-skill-precedence).
 - Keep Button visual padding and hit area inside the Button Component; keep the outer page Stack responsible for placement and available width.
 - Bind trigger and target explicitly. Recheck every `SET_VARIANT`, Link Property, Overlay target, scroll target, and breakpoint route after renaming or duplicating.
 - Preserve `scrollTargetEnabled` and real `elementId` contracts when names change.
@@ -79,13 +79,13 @@ Before implementation, show one concise **Component contract receipt**: `owners 
 
 ## Implement in one layer at a time
 
-1. Implement the `Ready` contract in ownership order; do not invent a second layout model while writing.
-2. Fix the canonical Component Definition first when the defect is shared.
+1. Where a new contract applies, implement the `Ready` decisions in ownership order. For property-only work, follow the existing contract.
+2. Fix a shared defect at its definition when the affected scope is authorized. For an isolated request, protect unaffected uses and choose a local override where appropriate.
 3. Fix Page Instance content/width only when the definition is correct.
 4. Fix a Breakpoint Override only when the difference is intentionally breakpoint-specific.
-5. Batch the known changes, then read back each contract row through Definition, representative first/middle/last Instances, affected Breakpoint Overrides, standalone Component, and real Page Preview as applicable.
+5. For [repeated edits](../../../Framer/README.md#bounded-implementation), compare structural values for every affected instance and override. Follow [evidence selection](../../../Framer/Basic/workflows/image-workflow.md#evidence-selection). For unchanged appearance and behavior, verify properties and dependencies without screenshots. For visual review, sample first, middle and last uses across distinct states. Test relevant behavior in context and report coverage limits.
 6. Replace planned proof with scoped evidence under [Contract lifecycle](../../../Framer/Basic/workflows/change-control.md#contract-lifecycle). Record `Fix Required` for a reproduced defect and `Blocked` for missing required evidence. Use `Pass` only when all applicable checks are verified.
-7. Invoke `framer-qa` after the system is implemented; do not preload the entire QA checklist. Before the final response, complete [observation closeout](../../../History/workflow-observations/README.md#closeout) for the implemented outcome, including Partial or Blocked work.
+7. Invoke `framer-qa` after the system is implemented; do not preload the entire QA checklist. Before the final response, complete [observation closeout](../../../History/workflow-observations/README.md#closeout) once per eligible task, including implemented Partial or Blocked outcomes.
 
 ## Conditional references
 

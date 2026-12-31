@@ -4,7 +4,7 @@ Run this audit before reporting a Section, Page, or Website complete. Look for s
 
 ## Review Principles
 
-- Begin with automated or structured checks, then directly review the static visual result on the current canvas or a targeted screenshot. Browser Preview is not the default review step.
+- Begin with structured checks. For visual changes, inspect the current Canvas or a targeted screenshot. Use Preview for behavior when required by [evidence selection](image-workflow.md#evidence-selection). Skip screenshots when a nonvisual edit leaves appearance unchanged.
 - Check only the current scope and its shared dependencies.
 - In Audit only, report defects without repair or persistent changes. In Repair, batch authorized fixes by cause and recheck affected paths. Evaluate warnings against design intent and resolve new errors within scope.
 - Report Pass, Fix Required or Blocked with supporting evidence.

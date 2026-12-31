@@ -1,4 +1,4 @@
 interface:
   display_name: "Framer Layout & Responsive"
-  short_description: "Audit and adapt Framer layouts across breakpoints"
-  default_prompt: "Use $framer-layout-responsive to modify this Framer layout without breaking existing patterns or breakpoints."
+  short_description: "Adapt Framer layouts while protecting approved widths"
+  default_prompt: "Use $framer-layout-responsive to adapt Phone and verify that the approved Desktop and Tablet layouts are preserved."

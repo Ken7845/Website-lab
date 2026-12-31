@@ -1,6 +1,6 @@
 ---
 name: framer-qa
-description: "Secondary repository evaluation for a completed Framer Section, Component contract, interaction, breakpoint, Page, or Website through targeted evidence, ownership symmetry, responsive/accessibility checks, scoped template packaging, separately requested release reviews, preflight and status updates. Use after implementation, for audits or diagnoses, or before delivery. For live Canvas work, complete the official Framer MCP Canvas Gate. It is a verifier, not a design generator."
+description: "Evaluate Framer work against scoped evidence for audits, component contracts, breakpoints, interactions, accessibility, site preflight, template packaging and separately requested release reviews. Use the official Framer MCP Canvas Gate for live work. Leave design generation and unrequested repairs outside the audit."
 ---
 
 # Framer QA
@@ -14,8 +14,8 @@ Use the [Framer dispatcher](../../../Framer/README.md#2-choose-one-primary-repo-
 ## Define the audit
 
 1. Identify the deliverable. For routine packaging, use the [packaging workflow](../../../Framer/Basic/workflows/Template_Packaging.md) and [§16 checklist](../../../Framer/checklist.md#16-marketplace-template) before selecting other checks. For ordinary QA, identify the Section, Component, interaction, breakpoint, Page or Website.
-2. Declare Audit only or Repair, exclusions and the active constraint lock. Audit only reports issues; it does not mutate the target.
-3. Inspect the current implementation before reading detailed QA material.
+2. State the requested deliverable, permissions and exclusions. Audit only reports issues. Repair covers authorized changes and verification. For [comparison or records sync](../../../Content_Library/README.md#review-or-sync), leave the site untouched. Follow the [packaging scope](../../../Framer/Basic/workflows/Template_Packaging.md#choose-the-scope) for preparation versus draft changes.
+3. For live checks inspect the current implementation before reading detailed QA material. For an offline review report only what the supplied evidence supports.
 4. If the scope created, duplicated, or reassigned a reusable Component, locate its active `Component Requirement Contract`; apply the [contract lifecycle and legacy policy](../../../Framer/Basic/workflows/change-control.md#contract-lifecycle). Missing Required contracts in schema 1 are Fix Required; missing later-introduced contracts in a legacy audit are an evidence limitation, not a redesign instruction.
 5. If the scope created a Page, substantially redesigned a Section, differentiated sibling pages, or promised a “different layout,” locate its active `Visual Direction Contract`; apply the same lifecycle policy. New work needs Ready direction; a legacy audit preserves dated evidence and labels uncertainty.
 6. Locate applicable headings with `rg -n '^##|^###'` and load only those sections from [Framer/checklist.md](../../../Framer/checklist.md).
@@ -24,6 +24,8 @@ Use the [Framer dispatcher](../../../Framer/README.md#2-choose-one-primary-repo-
 ## Evidence ladder
 
 Use the canonical [evidence selection](../../../Framer/Basic/workflows/image-workflow.md#evidence-selection) for property, composition and runtime claims. User confirmation counts only for the explicitly observed scope. Structure, diagnostics and successful writes do not prove visual or runtime Pass. Observe the workflow's residency, budget and two-attempt stopping limits before visual operations.
+
+For a [batch](../../../Framer/README.md#bounded-implementation), distinguish coverage of saved properties from runtime sampling. To report that every instance works, exercise every relevant instance and state. Otherwise name the sample, the untested combinations and any blocked claim.
 
 ## Targeted matrix
 

@@ -507,14 +507,25 @@ class Validator:
         return visited
 
     def check_required_routes(self) -> None:
+        """An optional owner fragment binds the handoff to that section and its subsections."""
         for source, targets in self.config.get("required_routes", {}).items():
-            p = self.root / source
-            if not p.is_file():
+            p, section = self.resolve_link(self.root / "README.md", source)
+            if not p or not self.allowed_target(p) or not p.is_file():
                 self.error("route.owner_missing", source, "Canonical route owner is missing.")
                 continue
+            # Remove comments before selecting the owner. They can hide headings as well as links.
+            prose = "\n".join(self.prose_lines(self.read_text(p)))
+            prose = re.sub(r"<!--.*?(?:-->|\Z)", "", prose, flags=re.S)
+            body = self.owner_section(p, section, lines=prose.splitlines())
+            if section and not body:
+                self.error("route.section_missing", source, f"Canonical route section is missing: #{section}")
+                continue
+            body = re.sub(r"(?<!`)(`+)(?!`).*?(?<!`)\1(?!`)", " ", body, flags=re.S)
             actual = set()
-            for raw in LINK_RE.findall("\n".join(self.prose_lines(self.read_text(p)))):
-                candidate, fragment = self.resolve_link(p, self.extract_target(raw))
+            for link in LINK_RE.finditer(body):
+                if link[0].startswith("!") or (link.start() and body[link.start() - 1] == "\\"):
+                    continue
+                candidate, fragment = self.resolve_link(p, self.extract_target(link[1]))
                 if candidate:
                     actual.add((str(candidate), fragment.casefold()))
             for target in targets:
@@ -799,8 +810,9 @@ class Validator:
                         f"RECOVERY.md has {recovery_lines} lines; it may be accumulating history.",
                     )
 
-    def owner_section(self, path: Path, fragment: str) -> str:
-        lines = self.prose_lines(self.read_text(path))
+    def owner_section(self, path: Path, fragment: str, *, lines: list[str] | None = None) -> str:
+        if lines is None:
+            lines = self.prose_lines(self.read_text(path))
         if not fragment:
             return "\n".join(lines)
         for index, level, names in self.headings(lines):

@@ -25,13 +25,14 @@ PROJECT is the current manifest and source map. Keep Current Status, Decisions a
 ## 2. Scope and Authority
 
 - Current scope:
-- Explicit non-goals:
+- Design owner and delegated deliverable for this part:
+- Protected choices, exclusions and next handoff:
 - Primary page / component:
 - User-approved direction:
 - Current implementation differences:
 - Items requiring confirmation:
 
-Resolve conflicts through `AGENTS.md`. Canvas or implementation evidence establishes what exists. Approved sources establish facts and approved direction.
+Use the [working relationship](README.md#who-leads-the-design) when responsibilities change. Keep only useful fields and reuse the current scope for a small task. Resolve conflicts through `AGENTS.md`. Canvas or implementation evidence establishes what exists. Approved sources establish facts and approved direction.
 
 ## 3. Knowledge Map
 
@@ -236,7 +237,7 @@ Replace the old checkpoint. Preserve an earlier handoff in History only when it 
 - Checklist status: Not created / In progress / Pass / Blocked
 - Last synchronization with Current Status:
 
-Follow [change control](../Framer/Basic/workflows/change-control.md) for long requests, verbatim records, authorization, page and request checklist separation and constraints across revisions. Synchronize checklist status with §12 or `STATUS.md`.
+Leave construction checklists uncreated for planning or copy alone. Follow [change control](../Framer/Basic/workflows/change-control.md) for long build requests, verbatim records, authorization, page and request checklist separation and constraints across revisions. Synchronize checklist status with §12 or `STATUS.md`.
 
 ## 16. History
 

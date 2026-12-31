@@ -345,6 +345,63 @@
   },
   "inactive_document_reasons": {},
   "required_routes": {
+    "README.md#choose-the-deliverable": [
+      "Content_Library/README.md#who-leads-the-design",
+      "Framer/Basic/workflows/build-checklist.md#automated-build",
+      "Framer/README.md#bounded-implementation"
+    ],
+    "AGENTS.md#minimum-reading-path": [
+      "Content_Library/README.md#who-leads-the-design",
+      "Content_Library/README.md#site-plan-and-visitor-copy",
+      "Content_Library/README.md#review-or-sync",
+      "Framer/README.md#bounded-implementation",
+      "Framer/Basic/workflows/build-checklist.md#automated-build"
+    ],
+    "Content_Library/README.md#who-leads-the-design": [
+      "Content_Library/README.md#site-plan-and-visitor-copy",
+      "Content_Library/README.md#review-or-sync",
+      ".agents/skills/design-taste/SKILL.md#design-read",
+      "Framer/README.md#bounded-implementation",
+      "Framer/README.md#template-packaging",
+      "Framer/Basic/workflows/build-checklist.md#automated-build",
+      "AGENTS.md#permanent-boundaries"
+    ],
+    "Content_Library/README.md#review-or-sync": [
+      "AGENTS.md#live-framer-canvas-gate",
+      "Content_Library/README.md#current-state-contract",
+      ".agents/skills/knowledge-maintenance/SKILL.md"
+    ],
+    "Framer/README.md#1-inspect-and-reconcile": [
+      "Content_Library/README.md#who-leads-the-design",
+      "Framer/Basic/workflows/build-checklist.md#automated-build",
+      "Framer/README.md#bounded-implementation",
+      "Framer/Basic/workflows/change-control.md#authorization-and-task-mode"
+    ],
+    "Framer/README.md#bounded-implementation": [
+      "Framer/README.md#multi-domain-primary-skill-precedence",
+      "AGENTS.md#live-framer-canvas-gate",
+      "Framer/Basic/workflows/change-control.md#authorization-and-task-mode"
+    ],
+    "Framer/Basic/workflows/build-checklist.md#automated-build": [
+      "Framer/README.md",
+      "AGENTS.md#live-framer-canvas-gate",
+      "Content_Library/README.md#site-plan-and-visitor-copy",
+      "Framer/Basic/workflows/change-control.md#contract-lifecycle",
+      "Framer/README.md#4-verify-after-implementation",
+      "Framer/Basic/workflows/preflight-audit.md"
+    ],
+    "Framer/Basic/workflows/Template_Packaging.md#choose-the-scope": [
+      "AGENTS.md#live-framer-canvas-gate",
+      "Framer/Basic/workflows/change-control.md#authorization-and-task-mode",
+      "Framer/Basic/workflows/Template_Packaging.md#owner-responsibilities",
+      "Framer/README.md#bounded-implementation"
+    ],
+    "Framer/checklist.md#16-marketplace-template": [
+      "Framer/Basic/workflows/Template_Packaging.md#choose-the-scope"
+    ],
+    "Framer/Advanced_Design/README.md#pattern-index": [
+      "Framer/Advanced_Design/counter.tsx"
+    ],
     "README.md": [
       "Framer/README.md#code-components"
     ],

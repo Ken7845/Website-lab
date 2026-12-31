@@ -1,4 +1,4 @@
 interface:
   display_name: "Framer QA"
   short_description: "Verify scoped Framer work and template packaging"
-  default_prompt: "Use $framer-qa to verify the requested scope, separate owner duties from packaging checks and report Pass, Fix Required, or Blocked with evidence."
+  default_prompt: "Use $framer-qa to audit the requested scope without edits and separate runtime samples, owner tasks and unverified claims."

@@ -61,15 +61,15 @@ Repository-only documentation, planning and knowledge maintenance require no liv
 
 1. Start here.
 2. For a specific project, read the local project manifest at its actual path under `Content_Library/` or legacy `content-library/`. Check for a category folder above the project and a nested `Work_Document/PROJECT.md` before assuming a manifest is missing. Use the project folder for description filenames and follow only links relevant to the current Scope. Project directories are local-only and are not distributed through GitHub; if the required local project source is missing, restore or request it instead of inferring project facts.
-3. Choose the route for the requested deliverable.
+3. [Identify the design owner](Content_Library/README.md#who-leads-the-design) for the current part. Keep human-led work within the requested deliverable. For delegated design and construction, use the [Framer dispatcher](Framer/README.md) and [automated build](Framer/Basic/workflows/build-checklist.md#automated-build).
 
 | Task | Additional reading |
 |---|---|
-| Brand, facts, visitor copy and assets | Approved sources linked by PROJECT |
+| Site plans, visitor copy, brand, facts and assets | [Site plan and visitor copy](Content_Library/README.md#site-plan-and-visitor-copy) and approved project sources. For a comparison or records update, use [review or sync](Content_Library/README.md#review-or-sync). |
 | Template packaging, Marketplace readiness or buyer handoff | [Framer packaging route](Framer/README.md#template-packaging). Changes to the reusable workflow go through knowledge maintenance. |
 | Project, template and standalone component descriptions, listings and portfolio profiles | Follow [project-description](.agents/skills/project-description/SKILL.md) and save files in `Content_Library/Project_Information/`. Ordinary design, website copy, SEO settings and internal briefs stay in their existing locations. |
-| Platform-independent design direction | [design-taste](.agents/skills/design-taste/SKILL.md) and relevant Inspiration |
-| Framer planning, Canvas, components, layout, interactions and QA | Use the [Framer dispatcher](Framer/README.md) to choose one primary Skill by mode and ownership. For standalone builds and code component repairs, start at [Code components](Framer/README.md#code-components). |
+| Screenshot critique or platform-independent design direction | [design-taste](.agents/skills/design-taste/SKILL.md) and relevant Inspiration |
+| Framer planning, Canvas, components, layout, interactions and QA | Use the [Framer dispatcher](Framer/README.md) to select one primary skill. For owner-directed edits or batches, see [bounded implementation](Framer/README.md#bounded-implementation). For standalone builds and code component repairs, start at [Code components](Framer/README.md#code-components). |
 | Knowledge audits, revisions, migrations, router or skill changes | [knowledge-maintenance](.agents/skills/knowledge-maintenance/SKILL.md). Stay offline for repository work. |
 
 The Framer dispatcher alone selects the primary skill for Framer work. Check component, layout and interaction ownership even when a skill is named. Let the dispatcher and selected skill route images, continuing revisions, advanced patterns and evaluation.

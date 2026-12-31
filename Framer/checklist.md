@@ -6,7 +6,7 @@ This post-implementation evaluator converts the rules in `Framer/Basic` into man
 
 Use this file after each Part. There is no need to read it in full before building or to wait until final delivery. Start at `Framer/README.md`, inspect and reconcile requirements, select one primary repository Skill, and complete the current Part. Then read only the routing table and applicable sections here. Fix and recheck issues before moving to the next Part.
 
-For a standalone Audit / Preflight task, you may choose `framer-qa` as the primary Skill and start directly here. The pre-write rules for long, multi-point prompts and successive changes are in `Framer/Basic/workflows/change-control.md`. That conditional gate applies before implementation and requires no advance reading of the full evaluator.
+For a standalone audit or preflight, follow the [dispatcher](README.md#2-choose-one-primary-repo-skill) first. Stay read-only and report defects. The pre-write rules for long, multi-point prompts and successive changes are in `Framer/Basic/workflows/change-control.md`. That conditional gate applies before implementation and requires no advance reading of the full evaluator.
 
 The rules come from the following sources.
 
@@ -30,7 +30,7 @@ All repair, deletion, record and history instructions below are conditional on a
 
 [Change control — Project-Level Checklist Folder Specification](Basic/workflows/change-control.md#project-level-checklist-folder-specification) governs page / request contract creation, directory structure, mandatory responsibilities, and confirmation conditions. Build against that contract first, then use this file to evaluate each Part through its route. Do not use the evaluator to reopen the decision to start work.
 
-Follow [Content Library — Current state contract](../Content_Library/README.md#current-state-contract) to synchronize pages and current status.
+For authorized record changes follow the [current state contract](../Content_Library/README.md#current-state-contract). For an [audit or records-only sync](../Content_Library/README.md#review-or-sync), keep the site unchanged.
 
 ---
 
@@ -45,25 +45,25 @@ Complete one Part
 → Mark Pass / Fix / Blocked
 → Repair similar issues in batches
 → Recheck only the affected scope
-→ Update the current STATUS / RECOVERY owners
-→ Follow observation closeout to write and read back applicable history records and the receipt
-→ Only then proceed to the next Part
+→ Update the existing STATUS / RECOVERY owners within scope
+→ Continue independent work in scope
+→ At task close, write and read back one eligible observation and its receipt
 ```
 
-The following checks are mandatory.
+Apply the mandatory checks below to the requested outcome and affected dependencies. The [authorization table](Basic/workflows/change-control.md#authorization-and-task-mode) governs every repair instruction. In read-only mode, report findings and leave the site and records unchanged.
 
 - [ ] Open and read the applicable portion of this file each time. Do not rely on memory.
 - [ ] A single Part may trigger several Checklists, such as Component + Responsive + Image.
 - [ ] If any mandatory check fails, mark the current Part `Fix Required` and do not report completion.
 - [ ] Directly repair issues that can be fixed within the current authorization. Never leave basic defects for the user.
 - [ ] When facts, permissions, or assets are missing, mark the affected work `Blocked` and continue work that does not depend on the blocker.
-- [ ] When the user asks to “finish,” “complete everything in one pass,” or complete the current Part, classify every item in Scope as `Pass`, an evidence-backed `Blocked`, or an explicitly user-authorized `Deferred`. Do not finish with unclassified `[ ]` items.
+- [ ] When the user asks to “finish,” “complete everything in one pass,” or complete the current Part, classify each item in scope as `Pass`, `Fix Required`, evidence-backed `Blocked` or explicitly user-authorized `Deferred`. Resolve authorized fixes before claiming completion. Do not finish with unclassified `[ ]` items.
 - [ ] When creating, duplicating, or changing reusable Component responsibilities, confirm that the `Component Requirement Contract` was `Ready` before implementation. Afterward, record Implementation status, Verification status, and `Pass / Fix Required / Blocked` evidence in the same contract.
 - [ ] For a new Page, a major Section redesign, cross-page differentiation, or a “different layout” request, confirm a `Ready` `Visual Direction Contract` was in place before implementation. Afterward, check the result against the same contract and record Structural status and Visual status separately.
 - [ ] Assess cross-page differences from the distribution of layout families across the site. Individual Sections need not be unique. Contact / CTA / Form areas with the same function and shared systems may be reused for good reasons. Fail a site-wide pattern of using the same Hero or complete page composition on every sibling page. Example counts are illustrative and impose no hard quotas.
-- [ ] When explicit user design intent conflicts with general rules, preserve that intent and record it in `DECISIONS.md` or the Decisions / Exceptions section of PROJECT.
+- [ ] Preserve explicit design intent over general style preferences. Flag hard constraints separately. For authorized record updates, store lasting decisions in `DECISIONS.md` or the Decisions / Exceptions section of PROJECT.
 - [ ] Recheck only the current Part and affected shared dependencies. Avoid unnecessary rereads of the full page or site.
-- [ ] Before the final reply, complete [observation closeout](../History/workflow-observations/README.md#closeout). Save and read back the applicable Part record and current status. Include implemented results classified as Partial / Blocked.
+- [ ] Before the final reply for an eligible task, complete [observation closeout](../History/workflow-observations/README.md#closeout) once. Read back the entry and Current Status receipt, including implemented Partial / Blocked results.
 
 ### Efficient Review by Risk
 
@@ -76,7 +76,7 @@ Verify every change. The need for screenshots or full Preview depends on risk.
 | Hover, Cursor, Overlay, Scroll, Lightbox | Structural readback + one real key interaction path | Repeating the action on every instance, repeated screenshots of the same state |
 | Page / Website completion | Preflight for the current scope + representative widths and paths | Site-wide re-audits unrelated to this round |
 
-- [ ] After modifying a shared component, check structural values on every affected instance. For visual spot checks, select a representative instance of each state type.
+- [ ] After modifying a shared component, check structural values on every affected instance. For visual spot checks, select a representative instance of each state type. For [batch changes](README.md#bounded-implementation), compare exclusions and confirm a second pass proposes zero changes. The sampling allowances above cover representative checks only. A claim that every instance works requires runtime evidence for every applicable instance and state.
 - [ ] When inheritance is clear and dimensions are unchanged, check the primary breakpoint and breakpoints with overrides. Skip routine recapture of all breakpoints.
 - [ ] Stop once one authoritative piece of evidence answers the question. Avoid repeating the check with a second or third tool.
 
@@ -84,7 +84,7 @@ Verify every change. The need for screenshots or full Preview depends on risk.
 
 | Part completed this round | Mandatory sections |
 |---|---|
-| Any change | 1, 2, 18 |
+| Any implementation change | Applicable checks in 1, 2 and 18, using the evidence required for the specific change |
 | New or modified Section | 1, 3, 4, 4A, 6, 8. Add 5, 7, 9 as needed |
 | Layout Template / page structure / shared structure | 4A, 5, 8 |
 | Text / Color Styles | 3 |
@@ -110,7 +110,7 @@ Verify every change. The need for screenshots or full Preview depends on risk.
 ## 1. Scope, Content, and Facts
 
 - [ ] The current scope is clearly defined as Section / Component / Page / Website / Audit.
-- [ ] Read the current project's `PROJECT.md` and its linked Brand Voice, content, and assets.
+- [ ] Read the current project manifest and only the linked sources needed for this task.
 - [ ] Confirm the target audience, content purpose, and primary action for this Part.
 - [ ] Distinguish Approved / Draft / Missing / Demo content.
 - [ ] All new or revised visitor-facing copy serves visitor goals and excludes operational instructions for templates, editors, buyers, or Agents. Keep preparation or next-step guidance that genuinely helps visitors.
@@ -128,15 +128,17 @@ Make the following repairs as needed.
 
 ## 2. General Completion Criteria for Every Part
 
+Check only affected properties and the dependencies needed to verify them. The full set applies to a complete build. A display-name edit needs a before-and-after comparison, reference checks and counts. Skip visual checks when appearance is unchanged.
+
 - [ ] This Part uses real content or clearly identified Draft / Demo content.
 - [ ] Styles, semantics, links, and content entry points are correct.
 - [ ] Determine whether each repeated structure belongs in a regular Frame, Component, Property, or CMS.
-- [ ] Complete work on all three layouts, Desktop, Tablet, and Phone.
-- [ ] The Agent has directly reviewed the static visual design on the target canvas or screenshot and completed targeted structural readback of required interactions. Following [evidence selection](Basic/workflows/image-workflow.md#evidence-selection), establish actual interaction behavior through necessary Preview checks or clearly scoped user confirmation. Structural settings cannot serve as runtime evidence.
+- [ ] For a complete build, cover Desktop, Tablet, Phone and project-specific layouts. For a scoped adaptation, change only the delegated layouts and check protected ones for inherited effects.
+- [ ] For visible design changes, inspect the affected composition on the target Canvas or a screenshot. Verify changed interactions through structural readback and the runtime paths required by [evidence selection](Basic/workflows/image-workflow.md#evidence-selection). Clearly scoped user confirmation can support the observed behavior where allowed. Settings alone cannot prove behavior.
 - [ ] Newly added Layers, Components, and Variants have no default names.
 - [ ] Confirm actual values through targeted readback. A successful command alone cannot establish completion.
 - [ ] Resolve Errors introduced this round and determine whether each Warning signals a problem or reflects explicit design intent.
-- [ ] This Part has reached Pass, or a genuine Blocked condition is documented.
+- [ ] Record the applicable result as `Pass`, `Fix Required` or `Blocked` with evidence.
 
 Make the following repairs as needed.
 
@@ -339,19 +341,19 @@ Make the following repairs as needed.
 
 ## 8. Responsive Behavior and Width Ownership
 
-Check at least these widths — 320 / 390 / 810 / 1200 / 1440+.
+For full responsive acceptance check at least 320 / 390 / 810 / 1200 / 1440+. For a narrower change test the affected range and inherited dependencies. A Phone-only adaptation includes 320 and 390 plus regression checks of protected layouts. Report actual coverage.
 
 ### Common Checks
 
 - [ ] Map the width chain from Section → Container → Row/Grid → Component → Text/Image.
 - [ ] Specify which layer owns fixed width, `1fr`, `100%`, max-width, and visibility rules respectively.
-- [ ] Do not cap the entire content group by setting `max-width` on the Page root, a full-bleed Section, or a senior structural parent. Move any necessary cap down to the deepest valid max-width owner.
+- [ ] Keep the Page root, full-bleed sections and senior structural parents fluid. Use the deepest valid max-width owner for local caps. Apply the [bounded-canvas exception](Basic/standards/website-baseline.md#max-width-ownership) only with explicit design approval, a separate full-viewport background owner and evidence across breakpoints.
 - [ ] Avoid shrinking typography to hide a parent width error.
 - [ ] No horizontal overflow, negative width, visible layers with zero dimensions, or unexpected clipping.
 
 ### Desktop
 
-- [ ] The outer structure continues to adapt on wide screens. Only a local deepest valid max-width owner retains a reasonable cap so readable content does not stretch indefinitely.
+- [ ] Compare normal and wide Desktop layouts. Verify each cap against the width rule above, including the evidence for any bounded shell.
 - [ ] Composition, whitespace, proportions of large images, and Section rhythm work well.
 - [ ] The Navbar fits on one line and Sticky works correctly.
 - [ ] The brand system under Preserve and the page composition under Transform both hold. The masthead, Section order, image-to-text ratio, and most memorable visual elements differ coherently from the sibling page as the contract specifies.
@@ -574,7 +576,7 @@ Make the following repairs as needed.
 
 ## 16. Marketplace Template
 
-Use [Template packaging](Basic/workflows/Template_Packaging.md) for ownership. Apply only the requested rows. A guide-only revision stays on the existing Design Page.
+Use [Template packaging](Basic/workflows/Template_Packaging.md) for ownership and [packaging scope](Basic/workflows/Template_Packaging.md#choose-the-scope) for permission. Apply only requested rows. Treat edit instructions as review criteria in audits and as proposed values in preparation-only work. A guide-only revision stays on the existing Design Page.
 
 - [ ] Verify [text SEO](Basic/workflows/preflight-audit.md#template-seo) for draft settings, page overrides and CMS samples. The owner handles artwork and uploads.
 - [ ] Write and verify image alt text across pages, component sources and overrides, CMS fields and galleries. Confirm meaningful alternatives, intentional decorative uses and unchanged sources and bindings.
@@ -583,6 +585,7 @@ Use [Template packaging](Basic/workflows/Template_Packaging.md) for ownership. A
 - [ ] Report [Scroll Section coverage](Basic/standards/layer-naming.md#scroll-section-naming) separately, including targets referenced only by effects and any unresolved ID or link mismatches.
 - [ ] Put all component category folders inside one Assets folder named `Component`. Keep primary text styles in `Text` and primary color styles in `Color`. Preserve item names, references, instances, exports, breakpoint variants and external-library folders, then read back the nested folder coverage.
 - [ ] For full packaging, verify the [shared draw.io sitemap](Basic/workflows/Template_Packaging.md#shared-drawio-sitemap). Confirm one matching tab, current Canvas pages, CMS hierarchy, section order, legibility and unchanged unrelated tabs. Report the file and tab.
+- [ ] For a full package, verify the [Home side cards](Basic/workflows/Template_Guides.md#home-side-cards), their separate destinations and placement outside public breakpoints. For preparation alone, supply proposed text, links and placement.
 - [ ] Check the [five Design System boards](Basic/workflows/Template_Guides.md#design-system) against the current Canvas. Verify title-only headers, the template’s own visual language and linked component instances. Follow [guide acceptance](Basic/workflows/Template_Guides.md#acceptance) for editable instructions, screenshot spaces and unchanged public routes.
 - [ ] Check [Price, Link and Byline](../.agents/skills/project-description/SKILL.md#description-file-format). Preserve owner entries and leave new owner fields blank. For a standalone component, verify the Component URL against the source export.
 - [ ] Omit social media drafts from project, template and component descriptions. For websites and templates, verify that the [Ken Studio Overall Introduction](../.agents/skills/project-description/SKILL.md#ken-studio-web-design-detail-page) matches the first Overview paragraph exactly.
@@ -653,7 +656,7 @@ Shared components:
 - [ ] If the API times out or a tool returns no output, read the current state first. Do not resubmit the same write.
 - [ ] Image inspection has a fallback. Do not let a visual tool block the entire Framer task.
 - [ ] Before visual inspection, record one checkpoint in the canonical Recovery owner when persistent updates are authorized. Keep it in temporary context if the audit forbids writes.
-- [ ] After each implementation Part, update the canonical Recovery owner with project, branch, page, component, variant, instance, breakpoint, and completion scope. Keep one current checkpoint.
+- [ ] For authorized project updates, keep one Recovery checkpoint covering the project, branch, page, component, variant, instance, breakpoint and completed scope as applicable.
 - [ ] For authorized record updates, synchronize the manifest and its existing Status and Recovery owners. Record durable decisions once. For [Code Component Lab](README.md#code-components), finish the manifest’s “Update the project” steps even when only a page, sample or shared setting changed.
 - [ ] For eligible implementation work, use the project’s own repository and save its [closeout receipt](../History/workflow-observations/README.md#closeout) in Current Status.
 

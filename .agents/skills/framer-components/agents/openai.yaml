@@ -1,4 +1,4 @@
 interface:
   display_name: "Framer Components"
-  short_description: "Build and repair Framer components and code components"
-  default_prompt: "Use $framer-components to define ownership and build or repair the component. For code components, resolve the destination through the dispatcher, follow the project workflow, and verify Fit, Fill, Fixed and visible image bounds in a Stack on Canvas and in Preview."
+  short_description: "Build or repair reusable Framer and React components"
+  default_prompt: "Use $framer-components to locate the owning definition, preserve instance overrides and verify the requested component change."

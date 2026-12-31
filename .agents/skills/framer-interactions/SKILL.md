@@ -1,6 +1,6 @@
 ---
 name: framer-interactions
-description: "Secondary repository reasoning for native Framer motion and interaction: Variants, Overlays, Lightbox, menus, cursor previews, scroll effects, transitions, and reduced motion. Use when the main risk is trigger/target routing, motion responsibility, pointer versus touch behavior, or advanced interaction fidelity. For live Canvas work, complete the official Framer MCP Canvas Gate; this Skill never replaces the platform connection. Do not use for static layout-only changes or final QA."
+description: "Design, diagnose or adjust native Framer motion and interaction including Variants, Overlays, Lightbox, menus, cursor previews, scroll effects, transitions, and reduced motion. Use when the main risk is trigger/target routing, motion responsibility, pointer versus touch behavior, or advanced interaction fidelity. For live Canvas work, complete the official Framer MCP Canvas Gate; this Skill never replaces the platform connection. Do not use for static layout-only changes or final QA."
 ---
 
 # Framer Interactions
@@ -13,7 +13,7 @@ Use the [Framer dispatcher](../../../Framer/README.md#2-choose-one-primary-repo-
 
 ## Audit the existing behavior
 
-1. Inspect the live trigger, target, current transition, variants, effects, and breakpoint-specific behavior.
+1. For live work inspect the trigger, target, transition, variants, effects and breakpoint-specific behavior. For a proposal from supplied materials identify unverified states without accessing the site.
 2. Check whether the interaction or an equivalent component already exists before creating one.
 3. Identify the interaction's purpose in one sentence. If it has no communicative purpose, omit it.
 4. Preserve approved project motion language. Generic motion defaults never override the current Canvas or user direction.
@@ -28,7 +28,7 @@ Use the [Framer dispatcher](../../../Framer/README.md#2-choose-one-primary-repo-
 - Hover feedback: Gesture Variant with identical external geometry.
 - Cursor preview or fixed reel: use the verified advanced pattern only when desktop pointer behavior is explicitly valuable.
 
-Use Custom Code only when native Framer cannot satisfy the approved interaction and the user authorizes the added maintenance/performance cost.
+For a native interaction, introduce Custom Code only when the approved behavior needs it and the user authorizes the added cost. An explicit request to create or repair a React export goes through [code components](../../../Framer/README.md#code-components). Keep source-only work offline. A fill-only fix to an existing variant stays with the component owner.
 
 ## Protect state and breakpoints
 

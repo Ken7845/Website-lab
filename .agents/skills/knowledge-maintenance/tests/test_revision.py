@@ -88,6 +88,53 @@ class Revisions(unittest.TestCase):
         self.assertEqual(self.check(), [])
         self.note.write_text(self.note.read_text().replace(self.digest, "pending"))
         self.assertIn("revision.reused", self.check(True))
+        self.assertIn("revision.reused", self.check())
+
+    def test_pending_commit_can_finish_and_then_is_protected(self):
+        self.commit()
+        self.assertIn("revision.changed", self.check())
+        self.write("Guide.md", "# Work completed after the checkpoint\n")
+        self.note.write_text(self.note.read_text() + "\nFinished the guide.\n")
+        self.finish()
+        self.assertIn("revision.reused", self.check(True))
+        self.write("Guide.md", "# Additional revision\n")
+        self.assertIn("revision.changed", self.check())
+
+    def test_pending_commit_cannot_be_redated(self):
+        self.commit()
+        self.readme.write_text(self.readme.read_text().replace("2026-12-31", "2027-01-01"))
+        self.note.write_text(self.note.read_text().replace("2026-12-31", "2027-01-01"))
+        self.note.rename(self.note.with_name(self.note.name.replace("2026-12-31", "2027-01-01")))
+        self.assertIn("revision.reused", self.check(True))
+
+    def test_pending_commit_must_match_the_committed_release_link(self):
+        original = self.readme.read_text()
+        self.readme.write_text(original.replace("History/repository/", "Wrong/"))
+        self.commit()
+        self.readme.write_text(original)
+        self.assertIn("revision.reused", self.check(True))
+
+    def test_pending_commit_cannot_be_downgraded_even_after_note_removed(self):
+        self.commit()
+        self.note.unlink()
+        self.release("V2.3.1", "V2.3.0")
+        self.assertIn("revision.reused", self.check(True))
+
+    def test_fenced_pending_example_cannot_reopen_completed_digest(self):
+        self.note.write_text("```\n- Revision digest: `pending`\n```\n" + self.note.read_text())
+        self.assertEqual(self.check(True), [])
+        self.note.write_text(self.note.read_text().rstrip().removesuffix("`pending`") + f"`{self.digest}`\n")
+        self.assertEqual(self.check(), [])
+        self.commit()
+        self.note.write_text(self.note.read_text().replace(self.digest, "pending"))
+        self.assertIn("revision.reused", self.check(True))
+
+    def test_ambiguous_committed_digest_cannot_resume(self):
+        original = self.note.read_text()
+        self.note.write_text(original + "- Revision digest: `" + "1" * 64 + "`\n")
+        self.commit()
+        self.note.write_text(original)
+        self.assertIn("revision.reused", self.check(True))
 
     def test_cannot_skip_an_unfinished_release(self):
         self.release("V2.4.1", "V2.4.0")

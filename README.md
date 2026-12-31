@@ -1,12 +1,12 @@
 # Website-lab
 
-Website-lab is a knowledge base for website design, project facts, and Framer delivery, built for humans and AI Agents. Its goal is not to make Agents read more, but to give each type of information one authoritative location so website work can be resumed accurately after interruptions, across new Sessions, or through multiple rounds of revision.
+Website_Lab keeps website plans, project facts and Framer delivery guidance together. Each decision has one current owner so work can resume across sessions and revisions.
 
 ## Knowledge Base Version
 
 - Repository version: `Website_Lab_V3.0.0`
 - Current release: `V3.0.0`
-- Release source: Local working tree on `main` based on `1d61398`
+- Release source: Local working tree on `main` based on `a5f7e72`
 - Previous release: `V2.7.0`
 - Architecture base: `v2.0.0`
 - Released: 2026-12-31
@@ -14,6 +14,15 @@ Website-lab is a knowledge base for website design, project facts, and Framer de
 - Current revision: Separates human-led deliverables from delegated website builds. Keeps project-specific Content Library workspaces local-only.
 - Release notes: [Website_Lab V3.0.0](History/repository/2026-12-31_Knowledge_Base_V3.0.0.md)
 - Architecture migration record (v2.1.0 base): [Website-lab Visual Workflow Improvement — v2.1.0](History/repository/2026-09-16-visual-workflow-v2.1.0.md)
+
+## Choose the deliverable
+
+[Decide who leads the design](Content_Library/README.md#who-leads-the-design) for each part. Use the same project records when ownership changes.
+
+- **Human-led.** You keep creative control. Ask for a [site plan and visitor copy](Content_Library/README.md#site-plan-and-visitor-copy), a critique, [specific Framer edits](Framer/README.md#bounded-implementation), a [review or records sync](Content_Library/README.md#review-or-sync), or [template packaging](Framer/README.md#template-packaging). The agent stops at the requested deliverable.
+- **Automated build.** Delegate design and implementation of a section, page or site. The [Framer dispatcher](Framer/README.md) routes each part of the [automated build](Framer/Basic/workflows/build-checklist.md#automated-build) from approved sources through responsive implementation, verification and handoff. Publishing requires separate authority.
+
+For example, “I’ll design the homepage. Write the copy and adapt my finished Desktop to Phone” preserves your composition. “Design and build the homepage” delegates composition. Both protect existing decisions and require evidence for completion.
 
 ## Architecture
 
@@ -24,7 +33,7 @@ AGENTS.md
 ├── .agents/skills/
 │   ├── design-taste/             Platform-independent design judgment
 │   ├── framer-*/                 Task-selected Framer Skills
-│   ├── project-description/      Project listings, component descriptions and social posts
+│   ├── project-description/      Project listings, component descriptions and portfolio profiles
 │   └── knowledge-maintenance/    Triggered for knowledge audits, writes, migrations, and validation
 ├── Content_Library/
 │   ├── README.md                 Tracked project-knowledge responsibilities
@@ -69,24 +78,24 @@ Start with [AGENTS.md](AGENTS.md) and the [code component route](Framer/README.m
 
 ## Starting or Updating a Project
 
-1. Create or update `PROJECT.md` inside `Content_Library/<project-name>/`.
+1. Find the [existing local project](Content_Library/README.md#local-project-discovery) before creating or updating a manifest.
 2. Start a new project from `Content_Library/project-manifest-template.md`.
 3. Provide the website goal, target users, pages and CTA, brand direction, facts, copy, assets, and references.
 4. Mark unknown facts as `Missing` and demo facts as `Demo`; do not guess merely to make the source set appear complete.
-5. For a large project overview or a long, multi-part construction request, use `Framer/Basic/workflows/change-control.md` to determine the PROJECT, Checklist, and request records.
+5. For an authorized build with a large overview or a long, multi-part construction request, use `Framer/Basic/workflows/change-control.md` to determine the PROJECT, Checklist, and request records.
 6. Keep current state up to date by replacing old values; move old Prompts, handoffs, and snapshots with long-term value into History.
 
 ## Current and History
 
 `PROJECT.md`, `STATUS.md`, and `RECOVERY.md` answer “What exists now?”, “How far has the work progressed?”, and “What comes next?”. Replace old values when updating them; do not append chat-style logs to the end of these files.
 
-`DECISIONS.md` stores decisions that still affect future work and marks replaced items as `Superseded`. `HISTORY.md` and `<project>/history/` preserve completed material worth tracing. Git tracks ordinary version changes, so a separate copy is not required for every earlier version.
+`DECISIONS.md` stores decisions that still affect future work and marks replaced items as `Superseded`. `HISTORY.md` and `<project>/history/` preserve completed material worth tracing. Git tracks shared revisions. Private project records rely on a [separate recoverable backup](Content_Library/README.md#git-tracking-boundary).
 
 ## Workflow Observations
 
-After implementation and targeted QA, a Framer or website task with meaningful construction value may naturally produce one short workflow observation. It records the user request, the route selected by the Agent, what was actually completed, the validation result, and any omissions discovered later. It supports periodic retrospectives and improvements to Routers, Skills, and References; it does not prove current state.
+After meaningful implementation and targeted QA, complete [observation closeout](History/workflow-observations/README.md#closeout) with one short entry and its Current Status receipt. It records the user request, the route selected by the Agent, what was actually completed, the validation result, and any omissions discovered later. It supports periodic retrospectives and improvements to Routers, Skills, and References; it does not prove current state.
 
-This is not a work-log burden: small copy, link, naming, or single-point spacing fixes are not recorded by default; construction work does not maintain a step-by-step diary; and an observation does not copy the chat, tool output, or internal reasoning. Each project maintains only one short append-only observation file, and multiple Prompts from the same task are combined into one closing entry. Observations live in [`History/workflow-observations/`](History/workflow-observations/README.md). Ordinary tasks must not preload them; only retrospective or knowledge-maintenance work reads them as needed.
+Skip small copy, link, naming and spacing fixes unless they expose a reusable workflow failure. Combine related prompts into one closing entry per task in the project’s append-only file. Keep chat, tool output and internal reasoning out of the record. Read [observations](History/workflow-observations/README.md) only for retrospectives or maintenance.
 
 ## How Agents Use This Repository
 

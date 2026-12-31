@@ -9,6 +9,7 @@ Help a prospective user, buyer, or client understand what this website project o
 
 ## Scope and sources
 
+- For headings, body text, CTA labels or other visitor-facing page content, use [site plan and visitor copy](../../../Content_Library/README.md#site-plan-and-visitor-copy).
 - Activate for project, template or standalone component descriptions and revisions. A request to build or finish a website does not implicitly request a description.
 - In a combined task, apply this method only to the description deliverable. Continue design and implementation through their existing routes; this Skill does not select layouts, change approved design, or authorize new features.
 - For a named repository project, read its local `PROJECT.md` and follow only the relevant approved content, brand voice, and feature or delivery evidence. Use supplied source material for a standalone writing task. Do not load unrelated projects or the entire knowledge base.

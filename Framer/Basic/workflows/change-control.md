@@ -8,10 +8,12 @@ Declare the mode before writing. The current user request and existing explicit 
 
 | Mode / situation | What may proceed directly | When to wait for the user |
 |---|---|---|
+| Plan, critique or visitor copy | Deliver the [requested material](../../../Content_Library/README.md#site-plan-and-visitor-copy) from authorized evidence. | Only a material missing decision or fact blocks dependent work. A planning deliverable alone ends before construction. |
+| Compare or sync | [Compare records](../../../Content_Library/README.md#review-or-sync) and report differences. For an explicit sync, update only the authorized local owners. | Site changes require their own scope. Every live read requires the [Canvas gate](../../../AGENTS.md#live-framer-canvas-gate). |
 | Audit only | Inspect in read-only mode and report findings. Mark defects Fix Required. | Auditing grants no automatic authorization to repair the target. |
 | Repair | Complete authorized local repairs, necessary dependencies, and targeted QA. | New scope, destructive changes, or genuine disagreement over direction. |
 | Build with explicitly authorized Scope | Record the original requirements, compile a Ready contract, read it back, and implement it. | Work beyond the original authorization or a change to the approved direction. |
-| Build with authorization only for a proposal or preparation | Complete a concrete, reviewable proposal and a request contract. | Confirm that proposal before starting the actual build. |
+| Construction proposal only | Complete a reviewable proposal. Derive a request contract only for a construction brief that needs one. | Confirm that proposal before starting the actual build. |
 | User explicitly requests a Checklist | Create the canonical document or update the existing one. | Creating a record does not itself expand build authorization. |
 | User declines a project-level Checklist | Do not create the project directory. Keep the contract in working state. | If essential information is still missing, ask only for facts that affect implementation. |
 | Publish / destructive / paid / Custom Code | First prepare a concrete result for review. | When the specific action lacks prior explicit authorization. |
@@ -23,7 +25,7 @@ Any additional planning gate for a project must link to the user-approved decisi
 Before any substantive write, confirm the following.
 
 - The actual scope of the current project, page, Part, Component, Section, or interaction.
-- The current `PROJECT.md`, standing page Checklist, request-level Checklist, Recovery State, and last successful verification.
+- The current `PROJECT.md`, applicable existing checklists, Recovery and last successful verification. A planning or review task does not require new build records.
 - Whether new user feedback adds to, corrects, or explicitly supersedes earlier requirements. Existing requirements remain in force unless explicitly withdrawn.
 - Which pages, breakpoints, components, assets, and content entry points may change this round and which are explicitly off-limits.
 - The breakpoints, states, and real user paths that must be verified after implementation.
@@ -56,7 +58,7 @@ If the user has explicitly asked to begin and the derived contract preserves bot
 
 ## Compile Visual Rules into the Page or Section Request Contract
 
-When a request creates a new Page, substantially restructures a Section, differentiates composition across pages, or primarily calls for a “different layout,” add one `## Visual Direction Contract` after the user's verbatim text.
+When implementing a new page, substantial section redesign, cross-page differentiation or a different layout, compile one `## Visual Direction Contract`. Keep supplied design decisions fixed. Use the existing request after the verbatim text when applicable, otherwise follow the skill’s working-state rule. A plan, critique or bounded adaptation that preserves composition needs no new visual contract.
 
 1. Use [`design-taste`](../../../.agents/skills/design-taste/SKILL.md#compile-a-visual-direction-contract) to compile the single standard table. This file governs only persistence and confirmation. It does not duplicate the design rules.
 2. The contract must specify Design Read, Preserve / Transform / Avoid, Sibling-page delta, Section composition, Colour rhythm, Asset map, Responsive transformation, and Completion evidence.
@@ -189,7 +191,7 @@ Use the following statuses consistently at project level.
 
 - `To do` means the scope is approved and completion has yet to be claimed.
 - `In progress` means work is proceeding end to end by Section or Part.
-- `Fix Required` means a current mandatory check failed. Repair it before proceeding to the next Part.
+- `Fix Required` means a mandatory check failed. In authorized implementation, repair and retest before building on that result. For a report-only task, preserve the finding. Continue independent work.
 - `Blocked` means facts, assets, permissions, services, or real destinations are missing.
 - `Pass` means the current Part or Page passed its applicable readback, Preview, and Preflight checks. Where the `Visual Direction Contract` applies, both Structural status and Visual status must be `Pass`.
 

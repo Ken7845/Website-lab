@@ -44,7 +44,7 @@ Do not place one fact in two current owners. A link or short summary may point t
 
 ## Review conflicts and routes
 
-For a router, migration, current-state repair, or repository audit, use [maintenance-review.md](references/maintenance-review.md). Trace who leads design, the exact deliverable, authority to read and write, evidence needed to finish and the next handoff. Preserve the automated build path when evaluating human-led work. Check the meaning of rules even when structural validation passes.
+For a router, migration, current-state repair, or repository audit, use [maintenance-review.md](references/maintenance-review.md). Trace [who leads the design](../../../Content_Library/README.md#who-leads-the-design), the exact deliverable, authority to read and write, evidence needed to finish and the next handoff. Preserve the automated build path when evaluating human-led work. Check the meaning of rules even when structural validation passes.
 
 ## Preserve evidence
 
@@ -85,7 +85,7 @@ Advance the [repository version](../../../README.md#knowledge-base-version) once
 
 Read-only audits, no-ops, private project changes and appending ordinary project observations leave the shared version unchanged. Update the project's own current revision when its state changes. The observation guide itself is shared policy.
 
-Follow the [release procedure](references/maintenance-review.md#record-a-revision) and run strict validation. A stale version blocks completion of the shared revision. Never refresh a completed digest to clear the check.
+Follow the [release procedure](references/maintenance-review.md#record-a-revision) and run strict validation. An unfinished release may resume under its existing identity, including a committed `pending` note. A stale version blocks completion of the shared revision. Never refresh a completed digest to clear the check.
 
 ## Validate before completion
 

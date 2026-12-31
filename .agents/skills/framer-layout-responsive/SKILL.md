@@ -1,6 +1,6 @@
 ---
 name: framer-layout-responsive
-description: "Secondary repository reasoning for auditing, creating, or modifying Framer layouts across breakpoints. Use for composition, spacing, stacking, responsive transformation, width ownership, overflow, regressions, or reworking a section. For live Canvas work, complete the official Framer MCP Canvas Gate; this Skill never replaces the platform connection. Do not use for isolated component-state architecture, interaction-only work, or final QA unless layout is primary."
+description: "Audit, build or adapt Framer layouts across breakpoints, including a Phone-only adaptation of an owner-designed Desktop. Use for composition, spacing, stacking, responsive transformation, width ownership, overflow, regressions, or reworking a section. For live Canvas work, complete the official Framer MCP Canvas Gate; this Skill never replaces the platform connection. Do not use for isolated component-state architecture, interaction-only work, or final QA unless layout is primary."
 ---
 
 # Framer Layout and Responsive
@@ -14,7 +14,7 @@ Use the [Framer dispatcher](../../../Framer/README.md#2-choose-one-primary-repo-
 ## Start from evidence
 
 1. Read the repository router and the current project's `PROJECT.md`. Load the manifest-declared current-status owner or `RECOVERY.md` only when status or continuation matters.
-2. Inspect the actual page, target section, adjacent sections, and Desktop/Tablet/Phone implementations before proposing a change.
+2. For live layout work, inspect the actual page, target section, adjacent sections and affected breakpoints. For an offline proposal, work within the supplied evidence and flag assumptions.
 3. Search for an existing section, CTA, or component with the same function. Decide `Add`, `Reuse`, `Modify`, or `No-op` before creating anything.
 4. Reconcile live implementation, current docs, and the user's request. Live implementation and explicit user direction outrank historical plans.
 5. Identify recurring page patterns: alignment edges, gutters, type relationships, image ratios, section transitions, full-bleed behavior, and intentional exceptions.
@@ -51,9 +51,11 @@ Read [token-saving.md](../../../Framer/Basic/workflows/token-saving.md) only for
 
 ## Transform each breakpoint
 
+For [bounded implementation](../../../Framer/README.md#bounded-implementation), respect which widths can change. If the owner says “Desktop is finished, adapt Phone”, capture Desktop, Tablet and shared values. Override Phone order, spacing and wrapping locally. Check narrow and wide Phone, verify the protected views and report any untested width. A shared change that would alter Desktop needs a different solution or new scope.
+
 - Desktop composition intent is not a cross-breakpoint command.
 - Inspect the actual authored breakpoints; do not assume only three exist.
-- For Tablet and Phone, independently choose order, stack direction, visibility, crop, focal point, gap, type wrap, and touch affordance.
+- For each delegated Tablet or Phone layout, independently choose order, stack direction, visibility, crop, focal point, gap, type wrap, and touch affordance.
 - Preserve semantic reading order and essential navigation.
 - Test narrow and wide stress widths relevant to the project, commonly `320 / 390 / 810 / 1200 / 1440+`, without treating those values as universal authored breakpoints.
 - Avoid horizontal overflow and accidental black/white bands caused by mismatched full-bleed ownership.
@@ -61,7 +63,7 @@ Read [token-saving.md](../../../Framer/Basic/workflows/token-saving.md) only for
 ## Implement and verify
 
 1. Make the smallest coherent batch inside the authorized Section/Page.
-2. Read back only the changed root, its parent width chain, and affected breakpoint instances. For a `max-width` fix, prove which node is the deepest valid owner and that every senior structural parent remains fluid.
+2. Read back only the changed root, its parent width chain, and affected breakpoint instances. For a `max-width` fix, verify the deepest valid owner and fluid structural parents. For an approved bounded shell, verify the exception in [width ownership](#resolve-width-ownership), including the independent background and narrow and wide behavior.
 3. Verify that adjacent sections, shared components, and untouched breakpoints remain unchanged.
 4. Invoke `framer-qa` after implementation for targeted evaluation. Read only the applicable Checklist sections then.
 

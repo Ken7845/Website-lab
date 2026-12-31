@@ -6,16 +6,21 @@ Use this workflow when preparing a Framer Marketplace template, auditing a packa
 
 | Request | Work to perform |
 |---|---|
-| Audit or readiness check | Use `framer-qa` and report gaps. Write a report only where requested. Leave the site and project records unchanged unless separately authorized. |
+| Audit or readiness check | Use `framer-qa` and report gaps. For “Is it ready for release?” assess available evidence and name missing checks. Run a final release audit or buyer trials only when explicitly delegated. Write a report only where requested. Leave the site and project records unchanged unless separately authorized. |
 | Prepare the package | Produce the requested deliverables and synchronize the authorized project records. Include the [shared draw.io sitemap](#shared-drawio-sitemap) by default for full packaging. Continue independent work when evidence is missing. Follow explicit exclusions, including deferred copy. |
 | Repair | Route each authorized defect through the [dispatcher](../../README.md#2-choose-one-primary-repo-skill). Recheck the edited properties and refresh affected text. Flag changed screenshot needs for the owner. |
 | Publish or submit | Follow [authorization and task mode](change-control.md#authorization-and-task-mode). Verify the exact version, destination and approval separately for site publication and Marketplace submission. |
 
-A repository-only request uses dated records. For any live inspection use the [Canvas gate](../../../AGENTS.md#live-framer-canvas-gate). Packaging alone grants no permission to change the site, remove drafts, incur charges, contact others or publish.
+Apply the [authorization rules](change-control.md#authorization-and-task-mode) to each deliverable. Packaging alone grants no permission to change the site, remove drafts, incur charges, contact others or publish.
+
+- **Preparation.** Prepare copy, naming changes, SEO values and guide content from approved sources. If the owner specifies local work only, stay offline. Label dated evidence and leave any Canvas-dependent verification open.
+- **Live inspection.** Use the [Canvas gate](../../../AGENTS.md#live-framer-canvas-gate) for live reads, including the sitemap inventory for full packaging. Read-only comparison authorizes no site or record changes. For full preparation, use the verified inventory for the local map unless excluded.
+- **Authorized draft changes.** Apply only delegated settings, copy, organization and guide changes. Check [batch targets and exclusions](../../README.md#bounded-implementation). Read back changed properties across pages, local components and breakpoints separately. Leave unaffected choices intact.
+- **Handoff.** Follow [owner responsibilities](#owner-responsibilities). Keep release review, Marketplace submission and publication separate.
 
 ## Agent responsibilities
 
-For routine packaging, apply the default sitemap step and the other rows in scope. Honor exclusions and narrow requests. For an authorized guide layout change, use [framer-layout-responsive](../../../.agents/skills/framer-layout-responsive/SKILL.md) for implementation and [framer-qa](../../../.agents/skills/framer-qa/SKILL.md) to verify the resulting guide. Verify the agent’s own work and keep owner duties separate. The project’s current Canvas governs implementation details. Label dated records when live access is unavailable. They cannot verify a Canvas-derived sitemap.
+Use the rows below as completion criteria within the [chosen scope](#choose-the-scope). Without draft-edit authority, deliver proposed values or instructions and distinguish them from applied changes. Honor exclusions and narrow requests. For an authorized guide layout change, use [framer-layout-responsive](../../../.agents/skills/framer-layout-responsive/SKILL.md) for implementation and [framer-qa](../../../.agents/skills/framer-qa/SKILL.md) to verify the resulting guide. Verify the agent’s own work and keep owner duties separate. The project’s current Canvas governs implementation details. Label dated records when live access is unavailable. They cannot verify a Canvas-derived sitemap.
 
 | Agent work | Evidence for completion |
 |---|---|
@@ -35,7 +40,7 @@ Use the [example library](../../../Inspiration/portfolio/Template_Packaging_Exam
 
 ## Shared draw.io sitemap
 
-Full template packaging includes this local update automatically, unless excluded. A request limited to a guide, naming, SEO, descriptions or another single deliverable does not trigger it. The sitemap step reads Canvas without editing it. For audits, compare and report gaps only. Verify preservation of unrelated tabs only when a before-and-after pair exists. A sitemap-only request can use these steps directly.
+Full template packaging includes this local update unless excluded. For an offline-only package, leave the map unchanged and identify the missing live comparison. A request limited to a guide, naming, SEO, descriptions or another single deliverable does not trigger it. The sitemap step reads Canvas without editing it. For audits, compare and report gaps only. Verify preservation of unrelated tabs only when a before-and-after pair exists. A sitemap-only request can use these steps directly.
 
 1. **Read the finished Canvas.** Complete the [Canvas gate](../../../AGENTS.md#live-framer-canvas-gate) before live work. After any authorized repairs, use fresh Framer MCP evidence from the confirmed project and branch. Reuse packaging reads for the Web Pages tree, paths, CMS templates and visible top-level sections in reading order. Check breakpoint overrides for unique sections. Use the actual Canvas over a planning map or marketing copy. With incomplete live evidence, keep the existing map intact, mark this row `Blocked` and continue independent work.
 2. **Reduce to the site structure.** Use the template name at the center. Show each included web page once, including utility pages such as Privacy and 404 when present. Group subpages and CMS detail layouts under their actual parent. Show one layout per collection route, omit individual records and avoid guessing relationships. Use short section names. Collapse repeated items, shared navigation, footers and breakpoint copies. Exclude drafts, tests, retired routes, editor-only Design Pages, component canvases and off-page cards.

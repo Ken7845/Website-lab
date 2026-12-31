@@ -1,4 +1,4 @@
 interface:
   display_name: "Design Taste"
-  short_description: "Audit-first, context-aware web design judgment"
-  default_prompt: "Use $design-taste to preserve the project’s visual identity and check that each visible line serves the reader."
+  short_description: "Critique a screen or shape delegated visual direction"
+  default_prompt: "Use $design-taste to critique this screen from visible evidence and preserve the owner’s design decisions."
