@@ -1,0 +1,20 @@
+# Therapy
+
+## 2026-12-29 Hero loader
+
+- Task reference: Kitewell Therapy · Home · `Content_Library/Templates/Therapy/PROJECT.md`
+- Request: Preserve the paint spread, remove negative phrases and make the thread unravel naturally in a nonlinear autoplay hero.
+- Route selected: Therapy → Framer main → framer-components → rope motion references → local playback and Framer QA.
+- Actions: Created KitewellLoader and placed Hero Loader on Home with inherited Tablet and Phone layouts. Added controls for playback, copy and artwork.
+- Verification: Checked local autoplay, reduced motion and widths from 320 to 1920 px. Verified Framer source readback, empty compiler diagnostics and final Desktop, Tablet and Phone renders. Native Preview opened but its playback was not observed.
+- Outcome: Partial — implemented and unpublished. Native Preview playback remains unverified.
+- Later-discovered issue: None
+- Correction: None
+- Workflow candidate: None
+- Follow-up correction: Removed the logo, added uneven pulls and a centered percentage, and delayed the final pull until page load and font readiness. Local Chrome held near 85% on a delayed load and reached 100% after readiness. Fast load and reduced motion passed. Framer compiled cleanly, saved source matched, and all three final breakpoint renders were checked. Native Preview playback remains unverified.
+- Follow-up correction: Added a nonlinear paint surge with staggered edges and a soft finish. Local Chrome animation checks, delayed loading and reduced motion passed. Sampled final paint paths matched at 390, 810 and 1200 px. Framer compiled without diagnostics and Home source and instance readback matched. Native Preview playback remains unverified.
+- Follow-up correction: Interpolated rope simulation frames, reused the grain tile and stopped painting the settled background. Added separate easing sliders and a configurable title pop. Applied Lilita One and Nunito Bold using the native Google font selectors after plain names gave a thin fallback. Clean compile, exact code readback and three breakpoint setting checks. Local Chrome verified all four effects, timing, reduced motion and five widths. Local 95th percentile frame callback time fell from 3.9 ms to 2.6 ms in one comparison. The reported stutter was not reproduced. Native Preview playback remains unverified.
+- Follow-up correction: Preserved the selected Rise effect and replaced its short fade with an upward entrance clipped to the moving paint. After a phone-sized trial showed a frame gap, moved the lifts to browser animations. The final local Chrome runs at 1440 and 390 px measured 100 ms between lines and a centered finish. Reduced motion passed at five widths. Framer compiled cleanly and the source and three breakpoint settings matched. Native Preview playback remains unverified.
+- Follow-up correction: Replaced the staged paint swell with five quick overlapping releases and a damped finish. Cached brush profiles and tied the counter fade to the approaching edge. Final paint paths matched at three widths. Verified the compiled source and three Framer instances. Local Chrome preserved the heading stagger and reduced motion. The last desktop run had one 33 ms paint frame interval. Phone intervals stayed near 17 ms. Native Preview playback remains unverified.
+- Follow-up: Retained Nunito Bold under Percent font and added Percent size (8–64 px, default 14 px). Compiler diagnostics were empty. Read back both controls at all three breakpoints. Local Chrome verified heading independence at 8, 14, 32 and 64 px.
+- Follow-up correction: Smoothed the thread release using staggered pulls, bending resistance and a damped ripple. Preserved the initial tangle and confirmed alignment with the painted edge at six widths with Thread ease set to 0%, 48% and 100%. Chrome checks passed on desktop, phone, delayed tablet and reduced motion. Framer diagnostics were empty and source and breakpoint settings matched. Native Preview playback remains unverified.

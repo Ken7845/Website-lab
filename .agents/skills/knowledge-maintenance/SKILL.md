@@ -1,6 +1,6 @@
 ---
 name: knowledge-maintenance
-description: "Audit conflicts and routes; classify, update, move, archive, or validate knowledge in the Website-lab repository without damaging progressive disclosure or losing precise evidence. Use when changing AGENTS/README routers, project current-state documents, Framer Basic or Advanced Design references, repository Skills, history/recovery ownership, or when deduplicating and migrating knowledge. Do not use for an ordinary website or Canvas edit unless the task also asks to preserve a reusable lesson in the knowledge base."
+description: "Audit, repair, migrate and version Website_Lab knowledge. Use for AGENTS and README routes, Skills, validation policy, project records, evidence, translation, Framer references and retrospectives. Use explicit local checks for private projects. Ordinary website edits, visitor copy and design work stay with their own routes."
 ---
 
 # Knowledge Maintenance
@@ -14,20 +14,23 @@ Keep the repository's read path small while preserving the full value of its kno
 3. Do not connect to or modify a Framer Canvas for a repository-only knowledge task.
 4. Protect pre-existing worktree changes. Never reset or overwrite them.
 5. Apply `MOVE BEFORE DELETE`: preserve exact content before removing an old owner.
-6. Declare Audit only or Repair. Audit-only work does not repair targets; already-authorized knowledge repairs proceed without a new construction Checklist gate.
+6. Declare Audit only or Repair for each phase. An audit reports findings and leaves targets, baselines and versions unchanged. A requested repair proceeds within its stated scope. Complete and validate the repair before any requested follow-up audit.
+7. Choose shared, one local project, all local projects or the full repository. For a named project, follow [local discovery](../../../Content_Library/README.md#local-project-discovery). Keep private sources and detailed diagnostics local. Verify a separate recoverable backup before moving, replacing, deleting or migrating private project data.
 
 ## Classify the owner
 
 | Knowledge | Canonical owner |
 |---|---|
-| Current project identity, sitemap, visual system, components, constraints | `Content_Library/<project>/PROJECT.md` |
+| Current project identity, sitemap, visual system, components, constraints | The actual `PROJECT.md`, possibly under a category or `Work_Document/` |
 | Current Build / QA truth | `STATUS.md` or the small project's current-status section |
 | Page scope and active request contract | Project checklist index → one page owner / one active request |
 | A lasting approved why-decision | `DECISIONS.md` |
 | One latest continuation checkpoint | `RECOVERY.md` |
 | Retired direction, closed Prompt, old Session, superseded implementation | `HISTORY.md` / `history/` |
-| Cross-project, platform-general Framer standard, pattern, or workflow | `framer/basic/` |
-| Fully evidenced project-derived advanced component or interaction | `framer/Advanced_Design/<project>/` |
+| Cross-project, platform-general Framer standard, pattern, or workflow | [Basic index](../../../framer/basic/README.md) |
+| Fully evidenced project-derived advanced component or interaction | [Advanced Design index](../../../Framer/Advanced_Design/README.md) |
+| Dated construction evidence | [Project observation log](../../../history/workflow-observations/README.md#closeout) |
+| Listings and portfolio profiles | [Description skill](../project-description/SKILL.md) and the local `Project_Information/` folder |
 | Reusable task-selection and reasoning method | `.agents/skills/` |
 
 Do not place one fact in two current owners. A link or short summary may point to the owner; it must not become a second detailed copy.
@@ -41,7 +44,7 @@ Do not place one fact in two current owners. A link or short summary may point t
 
 ## Review conflicts and routes
 
-For a router, migration, current-state repair, or repository audit, use [maintenance-review.md](references/maintenance-review.md). Compare authority, trigger, mode, owner, required reads, write permission, completion evidence, and recovery for the affected routes. A strict validator PASS is a structural check, not proof of semantic agreement.
+For a router, migration, current-state repair, or repository audit, use [maintenance-review.md](references/maintenance-review.md). Trace who leads design, the exact deliverable, authority to read and write, evidence needed to finish and the next handoff. Preserve the automated build path when evaluating human-led work. Check the meaning of rules even when structural validation passes.
 
 ## Preserve evidence
 
@@ -66,7 +69,7 @@ For Advanced Design, include enough evidence for another Agent to reproduce or s
 - ordered implementation, replacement path, validation matrix, failure modes, and repair path;
 - one exact verified Example.
 
-If any part is missing, mark the document `Reference` or `Incomplete`; do not claim exact reproducibility. Register it in `framer/Advanced_Design/README.md` as Canonical, Reference, or Legacy.
+If any part is missing, mark the document `Reference` or `Incomplete`. Register it in the [Advanced Design index](../../../Framer/Advanced_Design/README.md) as Canonical, Reference, or Legacy.
 
 ## Change a Skill or Router
 
@@ -76,21 +79,39 @@ If any part is missing, mark the document `Reference` or `Incomplete`; do not cl
 - Do not add a Skill merely for one component or one parameter.
 - After a Router or Skill change, run the validator and forward-test a realistic request without giving the evaluator the intended answer. Use an independent subagent in an isolated temporary workspace for substantial routing repairs when delegation is available; restrict it to read-only repository sources and temporary artifacts. Record its actual choice, evidence and any resulting repair.
 
+## Version every shared revision
+
+Advance the [repository version](../../../README.md#knowledge-base-version) once per completed change to shared knowledge, policy, routing, assets, tooling or tests, even before commit. A correction takes a patch increment. A new compatible capability takes a minor increment. Reserve a major increment for an agreed breaking change. Keep a single version across the edits and tests for one deliverable.
+
+Read-only audits, no-ops, private project changes and appending ordinary project observations leave the shared version unchanged. Update the project's own current revision when its state changes. The observation guide itself is shared policy.
+
+Follow the [release procedure](references/maintenance-review.md#record-a-revision) and run strict validation. A stale version blocks completion of the shared revision. Never refresh a completed digest to clear the check.
+
 ## Validate before completion
 
-Run from the repository root:
+Run this command from the repository root.
 
 ```bash
-python3 .agents/skills/knowledge-maintenance/scripts/validate_repository.py --strict
+python3 -B .agents/skills/knowledge-maintenance/scripts/validate_repository.py --strict
 ```
 
-The validator checks structural routes, declared state/contract schemas, proof-state consistency, declared observation closeout receipts, link targets, metadata, discovery, immutable archives, preservation terms, migrations and whitespace. It cannot prove arbitrary prose agreement, user intent, historical migration fidelity or live Canvas truth; complete the manual conflict and preservation review too.
+The base command checks shared routes, metadata, archives, preservation, migrations, the revision and whitespace. Choose additional checks according to the request.
 
-- Fix every Error.
+| Scope | Append to the command | What to report |
+|---|---|---|
+| Project maintenance | `--project NAME` or a repository-relative project folder or manifest path | Selected project, skipped or ambiguous owners, status, recovery, observation receipts, links and checklist evidence |
+| All current projects | `--project all` | Counts for current projects, active documents, links and checklists. Missing local data remains unresolved |
+| Shared path migration | `--portability` | Git spelling, mixed directory names, policy references, links and static validator lookups |
+| English preparation | `--language-inventory` | Shared Markdown with Han characters, including a separate estimate for prose |
+| Whole repository | `--full-audit` | All of the above, followed by the [manual review](references/maintenance-review.md#whole-repository-review) |
+
+Report each scope independently. The normal display groups private findings. Use `--json` only for local analysis of individual locations. Keep raw private output outside shared files. An existing failure stays visible even when outside repair authority. Record the exact check that failed and the residual uncertainty. Run the relevant project-specific checker when available.
+
+- In Audit only mode, report findings and stop before repairs or baseline changes. In Repair mode, fix every Error in scope and report unrelated failures.
 - In strict mode, resolve every new Warning or document a narrow baseline exception in `.knowledge-validation.json` with a reason.
 - Do not weaken a rule or add a broad exclusion merely to obtain a pass.
 - Review large deletions manually even when a byte-identical destination exists.
 
-Before closing, run the meaningful regression suite when validator behavior changed: `python3 -B -m unittest discover -s .agents/skills/knowledge-maintenance/tests -v`.
+After changing validator behavior, run `python3 -B -m unittest discover -s .agents/skills/knowledge-maintenance/tests -v` before closing.
 
-Close with a short migration map: source responsibility, destination, preservation evidence, updated Router, validator result, and any retained uncertainty.
+For a migration, report the original owner, destination, preservation evidence, updated router, validation result and remaining uncertainty.

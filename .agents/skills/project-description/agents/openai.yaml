@@ -1,4 +1,4 @@
 interface:
   display_name: "Project Description"
-  short_description: "Draft listings, Ken Studio project profiles, X and Reddit posts"
-  default_prompt: "Use $project-description to write public copy from approved features and brand voice. Save description files in Content_Library/Project_Information/ using the Content Library naming rules. Include X and Reddit drafts. For full website descriptions, add the Ken Studio Web Design detail introduction and page profiles, about 90 words each. Check delivery details and character limits."
+  short_description: "Draft project listings and portfolio descriptions"
+  default_prompt: "Use $project-description to write public copy from approved features and brand voice. Save description files in Content_Library/Project_Information/ using the Content Library naming rules. Omit social posts. For websites and templates, copy the first Overview paragraph verbatim into the Ken Studio Web Design detail page’s Overall Introduction. Aim for about 90 words per individual page profile. Check delivery details and character limits."

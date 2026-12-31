@@ -240,6 +240,28 @@ class KnowledgeRegressionTests(unittest.TestCase):
         self.assertEqual(v.reachable_markdown("AGENTS.md"), {"AGENTS.md", "framer/README.md"})
         self.assertEqual(v.findings, [])
 
+    def test_current_rules_cannot_survive_only_in_an_archive_or_private_project(self):
+        self.write("AGENTS.md", "[old](history/record.md) [local](Content_Library/Site/PROJECT.md)\n"
+                   "```\n[example](Guide.md)\n```\n")
+        self.write("history/record.md", "[guide](../Guide.md)\nProtected value")
+        self.write("Content_Library/Site/PROJECT.md", "[guide](../../Guide.md)\nProtected value")
+        self.write("Guide.md", "# Current")
+        self.config.update(inactive_text_globs=["History/**"], local_only_path_globs=["Content_Library/*/**"],
+                           required_terms=["Protected value"])
+        v = MODULE.Validator(self.root, self.config, True)
+        self.assertEqual(v.reachable_markdown("AGENTS.md"), {"AGENTS.md"})
+        v.check_required_terms()
+        self.assertEqual([f.code for f in v.findings], ["preservation.term_missing"])
+
+    def test_pointer_must_stay_in_scope_and_have_a_real_value(self):
+        source = self.write("AGENTS.md", "# Active")
+        self.write("Content_Library/Site/PROJECT.md", "# Private")
+        self.config.update(local_only_path_globs=["Content_Library/*/**"])
+        v = MODULE.Validator(self.root, self.config, True)
+        for target in ("../outside.md", "Content_Library/Site/PROJECT.md", str(source), "https://example.org/"):
+            self.assertIsNone(v.pointer(source, "[owner](" + target + ")"))
+        self.assertIsNone(v.field("- Active request: \n- State revision: ok", "Active request"))
+
 class PackagingRouteTests(unittest.TestCase):
     def setUp(self):
         sandbox = tempfile.TemporaryDirectory()

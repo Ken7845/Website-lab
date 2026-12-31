@@ -67,16 +67,16 @@ Repository-only documentation, planning and knowledge maintenance require no liv
 |---|---|
 | 品牌、事实、文案、素材 | PROJECT 链接的 Approved sources |
 | Template packaging, Marketplace readiness or buyer handoff | [Framer packaging route](Framer/README.md#template-packaging). Changes to the reusable workflow go through knowledge maintenance. |
-| Project, template and standalone component descriptions, listings, portfolio profiles and social drafts | Follow [project-description](.agents/skills/project-description/SKILL.md) and save files in `Content_Library/Project_Information/`. Ordinary design, website copy, SEO settings and internal briefs stay in their existing locations. |
+| Project, template and standalone component descriptions, listings and portfolio profiles | Follow [project-description](.agents/skills/project-description/SKILL.md) and save files in `Content_Library/Project_Information/`. Ordinary design, website copy, SEO settings and internal briefs stay in their existing locations. |
 | 平台无关的视觉方向 | [design-taste](.agents/skills/design-taste/SKILL.md) 与必要 Inspiration |
-| Framer 规划、Canvas、Component、Layout、Interaction、QA | [唯一 Framer dispatcher](framer/README.md)；先按 mode 与 multi-domain precedence 路由，再读一个 primary Skill |
+| Framer planning, Canvas, components, layout, interactions and QA | Use the [Framer dispatcher](framer/README.md) to choose one primary Skill by mode and ownership. For standalone builds and code component repairs, start at [Code components](framer/README.md#code-components). |
 | 知识审计、修订、迁移、Router / Skill 修改 | [knowledge-maintenance](.agents/skills/knowledge-maintenance/SKILL.md)；不连接 Canvas |
 
 Framer dispatcher 是 Skill 选择的唯一 owner，即使用户点名 Skill 也先扫描 Component / Layout / Interaction 责任。Skill 列表不是平行 dispatcher。图片、连续修改、高级模式与 evaluator 的 conditional references 由 dispatcher / selected Skill 路由。
 
 When a local legacy project has no PROJECT, create its minimum entry from the [manifest template](Content_Library/project-manifest-template.md) and mark unknown implementation as Needs refresh. For context compaction or interrupted work, follow [Framer re-entry](framer/README.md#3-change-control-是写入前的条件路由). Reread the active sources and contracts, confirm the MCP project and branch again if the context was lost, and refresh the targeted live evidence before continuing.
 
-知识维护任务完成前运行 `knowledge-maintenance` 的 strict validator；不得用扩大排除范围或删除精确证据换取通过。
+Before closing knowledge work, run strict validation. [Version every shared revision](.agents/skills/knowledge-maintenance/SKILL.md#version-every-shared-revision). Preserve exact evidence and never broaden exclusions to obtain a pass.
 
 ## 写入前：Add / Reuse / Modify / No-op
 

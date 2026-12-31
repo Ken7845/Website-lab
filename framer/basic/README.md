@@ -19,8 +19,9 @@ framer/basic/
 | Reference | 何时读取 |
 |---|---|
 | [`standards/website-baseline.md`](standards/website-baseline.md) | 新 Page / Website、范围 DoD、SEO / A11y / CMS / Delivery；小修只读相关章节 |
+| [Code component sizing](standards/website-baseline.md#code-component-sizing) | Fit Content, image fit, Stack collapse, excessive Phone height, sticky spacing and Canvas versus Preview. Use the [verification cases](standards/website-baseline.md#code-component-verification) for regression checks. |
 | [`standards/marketplace-guidelines.md`](standards/marketplace-guidelines.md) | 仅 Marketplace 商品化、买家替换压力、Demo / Remix / 授权交付 |
-| [`standards/layer-naming.md`](standards/layer-naming.md) | 新建或批量重命名 Layer / Component / Variant；先保护 Scroll Target / `elementId` |
+| [Layer naming](standards/layer-naming.md) | Name layers, components, variants and [Scroll Sections](standards/layer-naming.md#scroll-section-naming). Check target IDs and dependencies before batch edits. |
 
 ## Patterns：先选结构，再读参数
 
@@ -41,7 +42,7 @@ framer/basic/
 | [`workflows/token-saving.md`](workflows/token-saving.md) | Targeted read、Definition / Instance / Breakpoint 分层、批量写入、宽度所有权、Session / Recovery |
 | [`workflows/image-workflow.md`](workflows/image-workflow.md) | **任何素材选择、复用、上传、放置、裁切，本地查看、Framer 截图或 Preview 截图之前**；叙事角色、重复控制、视觉预算、驻留、联系表、失败降级 |
 | [In-template guides](workflows/Template_Guides.md) | Build or check the Design System and Getting Started boards. Include project skills and a walkthrough only for an Agent Template. |
-| [Template packaging](workflows/Template_Packaging.md) | Prepare the requested template deliverables and records. Separate agent checks from owner release work. |
+| [Template packaging](workflows/Template_Packaging.md) | Prepare template deliverables and records, including the [shared draw.io sitemap](workflows/Template_Packaging.md#shared-drawio-sitemap) for full packages. Separate agent checks from owner release work. |
 | [`workflows/preflight-audit.md`](workflows/preflight-audit.md) | 实施完成后的 Page / Website Preflight 与交付报告，不是开工教材 |
 
 For live project access, follow the [Live Framer Canvas Gate](../../AGENTS.md#live-framer-canvas-gate). If tools are missing or stale, use [MCP recovery](../../Framer/Basic/workflows/Framer_MCP_Recovery.md).

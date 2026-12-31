@@ -349,3 +349,15 @@
 - Later-discovered issue: A mixed command that attempted to update existing virtual text runs while appending new blocks returned stale virtual-node errors even though appended blocks had applied.
 - Correction: Re-read the field, restored the missing opening blocks, then updated the second item’s existing blocks separately from appending new blocks; final full-body readback passed.
 - Workflow candidate: Separate edits to existing rich-text nodes from append operations, with a readback checkpoint between them, to avoid virtual child index changes.
+
+## 2026-12-16 — Editor guides and Home side cards
+
+- Task reference: Submit Roofing template packaging.
+- Request: Build Design System and Getting Started with Mina Calder-style support and template cards.
+- Route selected: Project manifest → hosted Framer MCP through Codex → template guides → framer-layout-responsive → framer-qa.
+- Actions: Built five reference boards and six setup topics. Placed the editable cards to the left of Home Desktop with linked site styles.
+- Verification: Checked native links, final card bounds, seven text presets, ten color tokens, eight instances, 18 screenshot spaces and all 12 unchanged routes. Home breakpoint definitions and direct children matched.
+- Outcome: Structural Pass, visual Partial. The Design Page screenshot was unavailable and auto-height board captures showed only the top 200 px. Final cards were verified by measurements. Nothing published.
+- Later-discovered issue: None.
+- Correction: None.
+- Workflow candidate: Check capture height before relying on Design Page board screenshots.

@@ -34,6 +34,20 @@ Link / Copy / Metadata / Naming 小修按被改对象的责任选 primary；复�
 
 完整网站任务也只选择当前实施 Part 的主要 Skill；Part 改变时重新 inspect / reconcile，再决定是否切换 primary Skill。
 
+### Code components
+
+**Choose the destination first.** A named site, supplied project link or active site scope wins. For a standalone Framer build with no other destination, use Code Component Lab. The local entry is `Content_Library/Code_Component_Lab/PROJECT.md`. Use its project link, component index and maintenance workflow. If the Lab manifest is missing, follow the [local project recovery rule](../Content_Library/README.md#git-tracking-boundary) before a live Lab build. If the effect itself is unspecified, ask what the component should do.
+
+**Respect the requested output.** Keep source-only requests local and planning or routing reviews offline. For live work, apply the [Canvas gate](../AGENTS.md#live-framer-canvas-gate). An explicit code component request authorizes the requested component work. Preserve limits on unrelated site code, paid dependencies and publishing.
+
+For a new Framer React code component or a repair to its sizing, image fitting, Stack behavior or controls, choose [framer-components](../.agents/skills/framer-components/SKILL.md). Follow [Code component sizing](basic/standards/website-baseline.md#code-component-sizing) before writing. A disappearing Fit instance or a Canvas and Preview mismatch calls for checking both the parent and the component before deciding which to change.
+
+For **Lab builds and repairs**, follow the manifest’s maintenance workflow for property controls, dedicated pages and Home. Omit help text below settings unless the owner explicitly requests it. Use the same Heading w Line definition for an inline component’s Home section and dedicated page. Keep the Home title separate. Reuse one page-level instance for a global effect and omit a separate Home section. Check the shared export wherever it runs. Apply the visual direction step below when creating a page, then return to the component implementation. For a **repair**, find the existing record by name, export or route and inspect the shared definition and its instances before changing anything. Follow §4 and the [implementation checklist](checklist.md).
+
+**After every Lab change**, including page-only edits and shared settings, return to the Lab manifest’s “Update the project” link before reporting completion. Reconcile affected records, the component index, Current Status and Recovery against the verified result. Keep other projects on their own page and record conventions.
+
+Keep page-only layout and motion-only work on their existing routes below. For a cross-domain read-only review, use [framer-qa](../.agents/skills/framer-qa/SKILL.md) and the [verification cases](basic/standards/website-baseline.md#code-component-verification). For a request to sync Lab records with owner edits in Framer, use the manifest’s “Sync owner edits” instructions. Inspect through the Canvas gate in read-only mode, then update only the requested records through repository maintenance. Keep offline documentation work on the repository maintenance route.
+
 ### Multi-domain primary-skill precedence
 
 不要根据最显眼的表面特征过早路由。写入前先对当前可交付 Part 扫描：Page / Section composition、reusable Component contract、interaction state、breakpoint transformation、final QA。

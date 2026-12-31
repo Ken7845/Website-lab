@@ -90,6 +90,7 @@ All repair, deletion, record and history instructions below are conditional on a
 | Text / Color Styles | 3 |
 | Layer Tree / 命名 | 4 |
 | Component / Variant / Property | 5、8 |
+| React code component | §5 and §8, plus §7 for images and §9 for motion. Run the affected [code component verification cases](basic/standards/website-baseline.md#code-component-verification). |
 | CTA / Link / Contact | 6 |
 | 图片、Gallery、封面、Cursor Preview | 7、8；有交互再查 9 |
 | Desktop / Tablet / Phone | 8 |
@@ -185,8 +186,8 @@ All repair, deletion, record and history instructions below are conditional on a
 - [ ] Text 名称说明 Heading、Description、Label、Caption 等语义。
 - [ ] Button 名称说明行动结果，例如 `View Project Button`。
 - [ ] Stack, frame, and component display names follow the [Framer name format](basic/standards/layer-naming.md#name-format).
-- [ ] Check [D, T, P and numbered slots](Basic/standards/layer-naming.md#device-and-slot-names) against controls and state targets. Verify that image stack names survive photo replacement across all variants and breakpoints.
-- [ ] Scroll Section / Trigger 名称与实际 Effect 目标对应。
+- [ ] Check [device names and numbered slots](Basic/standards/layer-naming.md#device-and-slot-names) against controls and state targets. Verify that image stack names survive photo replacement across all variants and breakpoints.
+- [ ] Apply [Scroll Section naming](Basic/standards/layer-naming.md#scroll-section-naming) to every enabled target. Check the frame name against its ID, uniqueness in each layout and consistency across breakpoints. Verify link, effect and variant targets after edits.
 - [ ] 修改已有页面时延续现有命名体系，没有另起一套近似语言。
 
 自修补：
@@ -223,6 +224,9 @@ All repair, deletion, record and history instructions below are conditional on a
 ---
 
 ## 5. Component、Variant、Property 与 Instance
+
+- [ ] For an image component, measure the visible media viewport and the allocated layer separately in a Stack. Try Fill width with Fit height, a bounded crop and a portrait replacement. Compare edge coverage, intrinsic ratio, heading gap and release clearance with the [sizing rules](basic/standards/website-baseline.md#code-component-sizing).
+- [ ] For a code component, compare the standalone instance with the actual page Stack using [the applicable cases](basic/standards/website-baseline.md#code-component-verification). Record Canvas measurements and native Preview results separately, including any blocked checks.
 
 ### 创建前
 
@@ -576,10 +580,12 @@ Use [Template packaging](Basic/workflows/Template_Packaging.md) for ownership. A
 - [ ] Write and verify image alt text across pages, component sources and overrides, CMS fields and galleries. Confirm meaningful alternatives, intentional decorative uses and unchanged sources and bindings.
 - [ ] Proofread visitor text, CMS samples, component labels and guide instructions. Correct clear spelling errors and preserve approved names and copy.
 - [ ] Run §4 separately for web pages, internal stacks in local component definitions and variants, and every nested Design Page stack. Verify numbered image siblings in each guide step.
+- [ ] Report [Scroll Section coverage](Basic/standards/layer-naming.md#scroll-section-naming) separately, including targets referenced only by effects and any unresolved ID or link mismatches.
 - [ ] Put all component category folders inside one Assets folder named `Component`. Keep primary text styles in `Text` and primary color styles in `Color`. Preserve item names, references, instances, exports, breakpoint variants and external-library folders, then read back the nested folder coverage.
+- [ ] For full packaging, verify the [shared draw.io sitemap](Basic/workflows/Template_Packaging.md#shared-drawio-sitemap). Confirm one matching tab, current Canvas pages, CMS hierarchy, section order, legibility and unchanged unrelated tabs. Report the file and tab.
 - [ ] Check the [five Design System boards](Basic/workflows/Template_Guides.md#design-system) against the current Canvas. Verify title-only headers, the template’s own visual language and linked component instances. Follow [guide acceptance](Basic/workflows/Template_Guides.md#acceptance) for editable instructions, screenshot spaces and unchanged public routes.
 - [ ] Check [Price, Link and Byline](../.agents/skills/project-description/SKILL.md#description-file-format). Preserve owner entries and leave new owner fields blank. For a standalone component, verify the Component URL against the source export.
-- [ ] For full project and component descriptions, check the [X and Reddit drafts](../.agents/skills/project-description/SKILL.md#social-media). Verify the X length, Reddit title and body, project identity and public links.
+- [ ] Omit social media drafts from project, template and component descriptions. For websites and templates, verify that the [Ken Studio Overall Introduction](../.agents/skills/project-description/SKILL.md#ken-studio-web-design-detail-page) matches the first Overview paragraph exactly.
 - [ ] Verify the requested descriptions, claims, output locations and support details. Check [remix link delivery](../.agents/skills/project-description/SKILL.md#remix-link-delivery) in each applicable Stripe and Marketplace description, then recount the final copy.
 - [ ] Check each Stripe section for a separate [payment confirmation](../.agents/skills/project-description/SKILL.md#stripe-payment-confirmation). Match the name, remix URL and support email to the product. Flag missing or inactive delivery details and exclude the message from public copy and its character count.
 - [ ] Read back authorized non-image settings and check edited text and link targets against approved values.
@@ -648,7 +654,7 @@ Shared components:
 - [ ] 图片查看是可降级子步骤，不让整个 Framer 任务因视觉工具阻塞。
 - [ ] Before visual inspection, record one checkpoint in the canonical Recovery owner when persistent updates are authorized. Keep it in temporary context if the audit forbids writes.
 - [ ] After each implementation Part, update the canonical Recovery owner with project, branch, page, component, variant, instance, breakpoint, and completion scope. Keep one current checkpoint.
-- [ ] For authorized record updates, synchronize the manifest and its existing Status and Recovery owners. Record durable decisions once.
+- [ ] For authorized record updates, synchronize the manifest and its existing Status and Recovery owners. Record durable decisions once. For [Code Component Lab](README.md#code-components), finish the manifest’s “Update the project” steps even when only a page, sample or shared setting changed.
 - [ ] For eligible implementation work, use the project’s own repository and save its [closeout receipt](../history/workflow-observations/README.md#closeout) in Current Status.
 
 推荐单元：

@@ -4,15 +4,15 @@ Website-lab is a knowledge base for website design, project facts, and Framer de
 
 ## Knowledge Base Version
 
-- Repository version: `Website_Lab_V2.3.0`
-- Current release: `V2.3.0`
-- Release source: Local working tree on `main` based on `2795216`
-- Previous release: `V2.2.3` (version commit `b994ce1`)
+- Repository version: `Website_Lab_V2.4.1`
+- Current release: `V2.4.1`
+- Release source: Local working tree on `main` based on `1dcbb59`
+- Previous release: `V2.4.0`
 - Architecture base: `v2.0.0`
-- Released: 2026-12-15
-- Updated: 2026-12-15
-- Current revision: Adds [Framer MCP recovery](Framer/Basic/workflows/Framer_MCP_Recovery.md) for resumed chats, [template packaging](Framer/Basic/workflows/Template_Packaging.md) and [project and component descriptions](.agents/skills/project-description/SKILL.md). Keeps project-specific Content Library workspaces local-only.
-- Release notes: [Website_Lab V2.3.0](History/repository/2026-12-15_Knowledge_Base_V2.3.0.md)
+- Released: 2026-12-31
+- Updated: 2026-12-31
+- Current revision: Checks dated follow-ups and existing observation links during scoped project audits. Keeps project-specific Content Library workspaces local-only. [Version checks](.agents/skills/knowledge-maintenance/SKILL.md#version-every-shared-revision) apply to each shared revision.
+- Release notes: [Website_Lab V2.4.1](History/repository/2026-12-31_Knowledge_Base_V2.4.1.md)
 - Architecture migration record (v2.1.0 base): [Website-lab Visual Workflow Improvement — v2.1.0](history/repository/2026-09-16-visual-workflow-v2.1.0.md)
 
 ## Architecture
@@ -52,7 +52,7 @@ AGENTS.md
 | Current recovery point | Project `RECOVERY.md` or PROJECT Recovery | Keeps only one latest checkpoint |
 | Closed Prompts, handoffs, and old snapshots | Project `HISTORY.md` / `history/` | Does not override current state |
 | Approved page-level and request contracts | Project `checklist/` | Does not replace PROJECT or platform acceptance checks |
-| Listings, portfolio descriptions and social drafts | [Description files](Content_Library/README.md#description-files) in `Content_Library/Project_Information/` | Project facts and assets stay in each project folder. |
+| Listings and portfolio descriptions | [Description files](Content_Library/README.md#description-files) in `Content_Library/Project_Information/` | Project facts and assets stay in each project folder. |
 | Brand facts, approved copy, and assets | Approved sources linked from PROJECT | Does not infer facts from Inspiration |
 | Foundational design judgment | `.agents/skills/design-taste/SKILL.md` | Does not replace brand or platform constraints |
 | Framer implementation and acceptance | `framer/basic/`, `framer/checklist.md`, and the selected Framer Skill | Does not decide brand facts |
@@ -62,6 +62,10 @@ AGENTS.md
 | Knowledge additions, migrations, and structural validation | `.agents/skills/knowledge-maintenance/`, `.knowledge-validation.json` | Does not participate in ordinary website tasks |
 
 When information conflicts, follow the authority order in `AGENTS.md`.
+
+## Making a Framer code component
+
+Start with [AGENTS.md](AGENTS.md) and the [code component route](framer/README.md#code-components). Describe the effect and its editable inputs. For example, “Make a before-and-after image component with a draggable divider.” Name a destination if it belongs to a specific site. Standalone Lab demos use the existing Lab project.
 
 ## Starting or Updating a Project
 
@@ -109,7 +113,7 @@ When adding, moving, deduplicating, or restructuring Basic knowledge, Advanced D
 python3 .agents/skills/knowledge-maintenance/scripts/validate_repository.py --strict
 ```
 
-The validator checks active links and anchors, Skill metadata, stale routes, index coverage, immutable archives, repository-wide keywords and precise knowledge contracts in canonical files, current/history hygiene, migration destinations for deleted Markdown, and `git diff HEAD --check`. Ordinary website construction does not preload this maintenance context.
+The default check covers shared knowledge, protected archives, canonical precision, routes, migrations, version consistency and `git diff HEAD --check`. Add `--project NAME` to include one local project or `--full-audit` for all current projects, portability and a language inventory. Follow the [maintenance review](.agents/skills/knowledge-maintenance/references/maintenance-review.md) to assess meaning and permissions. Ordinary website construction does not preload this maintenance context.
 
 ## Laboratory operating reference
 

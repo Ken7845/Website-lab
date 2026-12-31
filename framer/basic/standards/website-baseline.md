@@ -207,6 +207,58 @@ Variant 只承担 Desktop / Phone、Default / Hover 等真实结构或状态差�
 
 ### 组件内部与外部实例的尺寸契约
 
+#### Code component sizing
+
+Use this when building or repairing a Framer React code component. Start with a single instance in its intended Stack. Check its static bounds, heading gap and following sibling before adding motion. For a repair, reproduce the failing combination first. Keep the original settings for comparison.
+
+**Separate three decisions.** The Stack allocates space and owns the gap. Framer Size sets the layer’s width and height modes. Image Fit (contain the whole photo) and Fill (cover and crop) control the pixels inside that layer. Neither determines the layer’s Fit Content height.
+
+| Symptom | Check first | Repair and verify |
+|---|---|---|
+| Fill outlines the correct frame but the photo is smaller | Measure the Stack, selected layer, inner photo viewport and visible pixels separately. Look for hidden percentage limits, a saved design height, viewport caps, a contain crop or guide space charged twice. | Use the full content width for the photo. Let the source ratio resolve a Fit axis. Keep overlays and motion travel independent. Check the four edges at full reveal. |
+| Fit Content disappears or reads 0 × 0 | Which in-flow child supplies each axis? Look for absolute overlays, size containment or a percentage child waiting for an auto parent. | Supply a measurable in-flow box. For Fit × Fit give it a preferred width constrained by the available space and a ratio or other independent height. An aspect ratio alone cannot resolve two unknown axes. Test before and after image load. Switching to Fill only masks a broken Fit path. |
+| Phone inherits a tall Desktop box | Compare actual inner width, image ratio and insets with saved heights, minimums and viewport units. | Derive Fit height from the width the Stack actually grants. Remove stale minimums and legacy height caps from native image Fit calculations. Keep explicit Fixed height authoritative. Retest a narrow Stack on a wide screen. |
+| The frame matches but the image jumps in Preview | Compare the artwork rectangle, crop, focal point and guide insets at the same viewport, layer width and progress. | Use the same geometry in static and live rendering. Limit the artwork only where the available space requires it. Keep the scroll distance out of the artwork calculation. |
+| A heading gap grows or the next item overlaps | Measure heading bottom to **layer top** before pinning, then layer top to **artwork top**. Inspect the next sibling after release. | Preserve normal flow on entry. Apply a sticky offset only when the layer reaches it. Reserve travel once in the layout, outside the visible frame. Avoid centering a short frame inside a full-screen spacer on entry. |
+| Pinning fails only inside a Stack or only at Fixed height | Inspect the actual scroll container, ancestor overflow, wrapper height, available travel and sibling positions. | Separate visible height from the scroll range. A short Fixed frame must still scrub the requested distance. For clipping without scrolling, consider [Clip](https://www.framer.com/help/articles/overflow-clip/) on the owning layer when in scope. Preserve intentional scrollers. Verify that forward and reverse travel reach both endpoints with the heading and next item present. |
+
+**Implementation order**
+
+1. Declare both `@framerSupportedLayoutWidth` and `@framerSupportedLayoutHeight` for the modes actually supported. Use `any` or `any-prefer-fixed` only when both paths work. Intrinsic annotations set insertion dimensions. Confirm that the rendered root still measures on Fit. Merge Framer's `style` on that root and honor the assigned axes, including a percentage inside a sized wrapper. See [Framer auto-sizing](https://www.framer.com/developers/auto-sizing).
+2. For a width-driven, uncropped photo, start with `imageWidth = availableWidth − left − right` and `imageHeight = imageWidth × sourceHeight / sourceWidth`. Add vertical insets and any in-flow caption once. Use the same crop and coordinate transform for the photo, mask, strokes and reveal. Constrain excessive padding so a narrow layer remains drawable. Preserve the agreed crop for bounded frames.
+3. Give unloaded or missing media a stable fallback. Prefer normal layout. If measurement is needed, observe the component's own box, avoid feeding its calculated height back into width, and disconnect observers on cleanup. Recalculate after resize, image replacement and changes to labels or asymmetric padding. Try zero and asymmetric padding. Replace the preset with both portrait and landscape photos. Confirm paths and masks update with the image and alignment survives a resize.
+4. Keep one shared export and stable control keys. Use Framer Size for dimensions. Keep runtime fallbacks in sync with supported [property controls](https://www.framer.com/developers/property-controls). Compare a fresh insertion with customized instances, including inherited values that may follow changed defaults. Check the displayed fallback image and the picker separately.
+5. For animated work, use [useIsStaticRenderer](https://www.framer.com/developers/components-reference) for an inspectable still. Share the artwork calculation with Preview. Test the selected trigger, mode changes and reduced motion. Remove stale scroll space and listeners on mode change or unmount. For interactive controls verify touch and keyboard access where applicable.
+
+**Image components in Stacks**
+
+Follow [Framer’s Fill and Fit lesson](https://www.framer.com/academy/lessons/framer-fundamentals-sizing-to-fill-and-fit-content) for space allocation. The following implementation rules apply to components that should edit like a native image. Compute from the space actually allocated by the parent, including its padding, siblings and gaps. A Fill axis needs a parent able to allocate it.
+
+| Framer Size | Image behavior |
+|---|---|
+| Width Fill or Fixed, Height Fit | Use the assigned content width. Derive the natural height from the decoded image ratio. Only real in-flow insets and captions add height. |
+| Width Fit, Height Fixed or Fill | Derive preferred width from the assigned height and ratio. Respect the available width, then apply the requested crop if constrained. |
+| Fit on both axes | Supply a nonzero preferred width with a parent limit and an in-flow ratio box. Keep a stable loading fallback. Measure again on replacement. |
+| Both axes assigned | Honor both dimensions. For an image crop control, default to Fill (cover). Offer Fit (contain) to show the entire photo where useful. Preserve proportions. |
+
+Use [responsive images](https://www.framer.com/developers/property-controls) with alt text and available source variants. [Object fit](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/object-fit) determines how pixels occupy the media box. [Aspect ratio](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/aspect-ratio) can resolve an automatic dimension. A larger moving image may be clipped by a stationary viewport. Check effective coverage after clipping throughout travel. Keep decorative bleed outside the calculation of the media rectangle. An SVG image, its tracing and its mask must share the same scale, alignment and crop.
+
+#### Code component verification
+
+Use the affected rows during implementation and again after the fix. For a new component exercise every supported axis combination. For a narrow repair include the failing case, the adjacent working mode and any shared paths touched.
+
+| Test | Expected evidence |
+|---|---|
+| Fit × Fit, Fill × Fit, Fixed width × Fit | Nonzero bounds in isolation and in a Fit-height Stack. Resize through the target breakpoints and a narrow parent. No inherited blank height or horizontal overflow. |
+| Image inside a Stack | Compare the actual photo viewport against the assigned content box within 1 CSS px. Test landscape and portrait, Fit width × assigned height, both axes assigned, and a narrow Stack on a wide screen. At full reveal, Fill covers all edges and Fit shows the entire source. Vary guide extent, crop, and scroll progress without changing the box. |
+| Same width, change Fit height to its measured Fixed value and back | Frame, artwork, crop and pre-pin gap agree within pixel rounding. Test a deliberately shorter Fixed height too. The frame honors the new value and the trigger still works. |
+| Replace content or change defaults | Inspect the shared source, fresh instance, existing overrides and breakpoint inheritance. Check padding, labels, alt text and replacement geometry. Preserve unrelated photos and settings. |
+| Pinned or interactive | In real page Preview check entry, middle, completion, release and reversal. Include a preceding heading and following sibling. Record any unsupported or unobserved state. |
+
+For each case record viewport, parent width, sizing modes, layer and artwork bounds, relevant gap, state and evidence source. Follow [evidence selection](../workflows/image-workflow.md#evidence-selection). A clean compile and Canvas readback prove only the properties observed there. Report a reproduced failure as **Fix Required**. Label local browser results separately. If live behavior cannot be observed, accept explicit user confirmation only for the path they actually checked. Mark remaining required Preview checks **Blocked**.
+
+**Regression example · Code Component Lab, Draft Reveal, 2026-12-28.** The user's screenshots and the project's workflow observations document a collapsed Fit × Fit image and a Phone layer inheriting 573 px. In the local 390 × 844 browser test, a 366 px layer with 64 px guide padding and labels off measured 286.64 px on Fit. Fixed stayed at 225 px. The initial gap fell from 341.5 px to the configured 32 px. Framer Canvas confirmed the Fixed layer and gap. Native Preview playback remained unverified. These measurements describe an earlier fixture only. The later full-width repair separates guide extent from photo size. For a 3200 × 2133 image at 1136 px content width with no caption, Fit height is about 757 px. Test the rendered image as well as the layer.
+
 ### 长条边框组件的宽度归属
 
 当 FAQ、可展开故事行、章节行等长条边框组件的边界应跟随页面可用宽度时，组件根层、外部 Instance 与承载它的 List 不应为了“看起来整齐”而加入任意 `max-width`。

@@ -1,6 +1,6 @@
 ---
 name: framer-components
-description: "Compile, design, inspect, or repair native Framer Component contracts: Definitions, Variants, Properties, Instances, Styles, CMS, shared systems, and component-owned sizing. Use whenever creating, duplicating, or restructuring a reusable Component, including an interactive or responsive row/card; this is primary over layout or interaction Skills while ownership is being established. For live Canvas work, complete the official Framer MCP Canvas Gate. Do not use for page-composition-only, established-component motion-only, or final-audit work."
+description: "Compile, design, inspect, or repair native Framer components and React code components. Cover Fit Content, image sizing, Stack behavior, Canvas and Preview consistency, Definitions, Variants, Properties, Instances, Styles, CMS, shared systems, and component-owned sizing. Use when creating, duplicating or restructuring a reusable component, including interactive rows and responsive cards. This skill takes precedence while component ownership is being established. For live Canvas work, complete the official Framer MCP Canvas Gate. Do not use for page-composition-only, established-component motion-only, or final-audit work."
 ---
 
 # Framer Components
@@ -9,7 +9,7 @@ Build reusable systems only where reuse or state actually exists.
 
 ## Platform gate
 
-Use the [Framer dispatcher](../../../framer/README.md#2-只选一个-primary-repo-skill) to confirm task mode and primary ownership. For live reads or writes, follow the canonical [Live Framer Canvas Gate](../../../AGENTS.md#live-framer-canvas-gate). The gate remains closed if required evidence is missing. Show the Framer MCP gate receipt before implementation. This Skill guides project work. Repository-only work skips the live connection.
+Use the [Framer dispatcher](../../../framer/README.md#2-只选一个-primary-repo-skill) to confirm task mode and primary ownership. For live reads or writes, follow the canonical [Live Framer Canvas Gate](../../../AGENTS.md#live-framer-canvas-gate). The gate remains closed if required evidence is missing. Show the Framer MCP gate receipt before implementation. This Skill guides project work. For source-only or repository-only work, skip live inspection, Canvas changes and project closeout. Apply the relevant sizing rules and local checks, and state what remains unverified in Framer.
 
 ## Inspect before creating
 
@@ -24,6 +24,12 @@ Component Definition
 ```
 
 4. For repeated revisions, apply the short constraint lock in [change-control.md](../../../framer/basic/workflows/change-control.md).
+
+## Code components
+
+For a build or repair, confirm the [code component destination and scope](../../../framer/README.md#code-components). Follow the chosen project's manifest for demo placement, responsive settings and records. When a request explicitly asks for a code component, use that authorization for the requested export. Check for an equivalent component and keep existing instance overrides.
+
+For React code components, read [Code component sizing](../../../framer/basic/standards/website-baseline.md#code-component-sizing) before writing. Trace the parent Stack, instance Size and overrides to the shared export and rendered root. Put the supported axes, source of intrinsic size and applicable [verification cases](../../../framer/basic/standards/website-baseline.md#code-component-verification) in the existing contract. Check the still layout before adding motion. For repairs, compare the failing case with a working one and fix the layer that owns the difference.
 
 ## Compile a Component Requirement Contract
 
@@ -69,7 +75,7 @@ Before implementation, show one concise **Component contract receipt**: `owners 
 - Bind trigger and target explicitly. Recheck every `SET_VARIANT`, Link Property, Overlay target, scroll target, and breakpoint route after renaming or duplicating.
 - Preserve `scrollTargetEnabled` and real `elementId` contracts when names change.
 - A Phone variant must not inherit Desktop hover/click behavior blindly.
-- Prefer native Framer Components, Variants, Properties, Styles, Layout Templates, CMS, Effects, and Overlays. Obtain approval before Custom Code or paid dependencies.
+- Prefer native Framer Components, Variants, Properties, Styles, Layout Templates, CMS, Effects, and Overlays. Check existing authorization before adding Custom Code or paid dependencies. Obtain approval for additions outside that scope.
 
 ## Implement in one layer at a time
 
@@ -78,7 +84,7 @@ Before implementation, show one concise **Component contract receipt**: `owners 
 3. Fix Page Instance content/width only when the definition is correct.
 4. Fix a Breakpoint Override only when the difference is intentionally breakpoint-specific.
 5. Batch the known changes, then read back each contract row through Definition, representative first/middle/last Instances, affected Breakpoint Overrides, standalone Component, and real Page Preview as applicable.
-6. Replace planned proof with actual evidence and set the contract to `Pass` or `Blocked`; never mark it `Pass` from a successful write command.
+6. Replace planned proof with scoped evidence under [Contract lifecycle](../../../framer/basic/workflows/change-control.md#contract-lifecycle). Record `Fix Required` for a reproduced defect and `Blocked` for missing required evidence. Use `Pass` only when all applicable checks are verified.
 7. Invoke `framer-qa` after the system is implemented; do not preload the entire QA checklist. Before the final response, complete [observation closeout](../../../history/workflow-observations/README.md#closeout) for the implemented outcome, including Partial or Blocked work.
 
 ## Conditional references

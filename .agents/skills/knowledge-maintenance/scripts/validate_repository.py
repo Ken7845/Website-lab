@@ -7,6 +7,7 @@ Uses only the Python standard library so it can run in a fresh local workspace.
 from __future__ import annotations
 
 import argparse
+from collections import Counter
 import dataclasses
 import fnmatch
 import hashlib
@@ -17,6 +18,11 @@ import sys
 import unicodedata
 from pathlib import Path
 from urllib.parse import unquote
+
+if __name__ == "__main__":
+    sys.dont_write_bytecode = True  # A read-only audit must leave no Python caches.
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from Revision import check_revision
 
 
 LINK_RE = re.compile(r"!?\[[^\]]*\]\(([^)]+)\)")
@@ -82,6 +88,7 @@ class Finding:
     code: str
     path: str
     message: str
+    scope: str = "shared"
 
 
 class Validator:
@@ -90,6 +97,8 @@ class Validator:
         self.config = config
         self.strict = strict
         self.findings: list[Finding] = []
+        self.scope = "shared"
+        self.coverage: dict[str, dict[str, int]] = {}
         self._markdown_files: list[Path] | None = None
         self._heading_cache: dict[Path, set[str]] = {}
 
@@ -99,7 +108,7 @@ class Validator:
                 path = path.resolve().relative_to(self.root).as_posix()
             except ValueError:
                 path = path.as_posix()
-        self.findings.append(Finding(severity, code, str(path), message))
+        self.findings.append(Finding(severity, code, str(path), message, self.scope))
 
     def error(self, code: str, path: str | Path, message: str) -> None:
         self.add("error", code, path, message)
@@ -128,12 +137,16 @@ class Validator:
         rel_path = path if isinstance(path, str) else self.rel(path)
         return self.matches(rel_path, "local_only_path_globs")
 
+    def allowed_target(self, path: Path) -> bool:
+        """Override only for the specifically selected private project."""
+        return path.is_relative_to(self.root) and not self.is_local_only(path)
+
     def markdown_files(self) -> list[Path]:
         if self._markdown_files is None:
             self._markdown_files = sorted(
                 path
                 for path in self.root.rglob("*.md")
-                if ".git" not in path.parts and not self.is_local_only(path)
+                if ".git" not in path.parts and not path.is_symlink() and self.allowed_target(path.resolve())
             )
         return self._markdown_files
 
@@ -486,7 +499,8 @@ class Validator:
         pending = [start]
         while pending:
             item = pending.pop()
-            if item in visited or not (self.root / item).is_file():
+            if (item in visited or self.inactive(item)
+                    or not self.allowed_target((self.root / item).resolve()) or not (self.root / item).is_file()):
                 continue
             visited.add(item)
             pending.extend(p for p in self.local_linked_files(self.root / item) - visited if Path(p).suffix.casefold() == ".md")
@@ -517,7 +531,7 @@ class Validator:
 
     def check_rule_target(self, source: Path, target: str, code: str, location: str) -> None:
         candidate, fragment = self.rule_target(source, target)
-        if candidate is None or not candidate.is_file():
+        if candidate is None or not self.allowed_target(candidate) or not candidate.is_file():
             self.error(code + ".missing_source", location, f"Rule source does not exist: {target}")
         elif fragment and fragment.casefold() not in self.heading_anchors(candidate):
             self.error(code + ".missing_anchor", location, f"Rule heading does not exist: {target}")
@@ -533,21 +547,34 @@ class Validator:
                     if anchored or (directed and token.endswith(".md")):
                         self.check_rule_target(path, token, "route.inline", f"{self.rel(path)}:{number}")
 
-    def heading_anchors(self, path: Path) -> set[str]:
-        if path in self._heading_cache:
-            return self._heading_cache[path]
-        counts: dict[str, int] = {}
-        anchors: set[str] = set()
-        for line in self.prose_lines(self.read_text(path)):
+    def headings(self, lines: list[str]):
+        """Keep the repository's compact slugs and the double dash in dated GitHub headings."""
+        counts = {}
+        for index, line in enumerate(lines):
             match = HEADING_RE.match(line)
             if not match:
                 continue
-            base = self.slug_base(match.group(2))
+            title = match.group(2)
+            base = self.slug_base(title)
             if not base:
                 continue
-            count = counts.get(base, 0)
-            anchors.add(base if count == 0 else f"{base}-{count}")
-            counts[base] = count + 1
+            aliases = {base}
+            dated = re.match(r"^(\d{4}-\d{2}-\d{2}) +[—–] +(.+)$", title)
+            if dated:
+                aliases.add(dated[1] + "--" + self.slug_base(dated[2]))
+            anchors = set()
+            for alias in aliases:
+                count = counts.get(alias, 0)
+                anchors.add(alias if count == 0 else f"{alias}-{count}")
+                counts[alias] = count + 1
+            yield index, len(match.group(1)), anchors
+
+    def heading_anchors(self, path: Path) -> set[str]:
+        if path in self._heading_cache:
+            return self._heading_cache[path]
+        anchors: set[str] = set()
+        for _, _, names in self.headings(self.prose_lines(self.read_text(path))):
+            anchors.update(names)
         self._heading_cache[path] = anchors
         return anchors
 
@@ -559,7 +586,10 @@ class Validator:
         candidate = Path(path_part)
         if not candidate.is_absolute():
             candidate = source.parent / candidate
-        return candidate.resolve(), unquote(fragment)
+        try:
+            return candidate.resolve(), unquote(fragment)
+        except (OSError, ValueError, RuntimeError):
+            return None, ""
 
     def check_markdown_links(self) -> None:
         for path in self.markdown_files():
@@ -598,12 +628,35 @@ class Validator:
                                 f"Heading anchor was not found in {self.rel(candidate)}: #{fragment}",
                             )
 
+    def inactive(self, item: str) -> bool:
+        # The closeout guide governs current work, even though the logs it
+        # indexes are historical. Git can store both capitalizations.
+        if item.casefold() == "history/workflow-observations/readme.md":
+            return False
+        if item.startswith(("history/", "History/")):
+            return any(self.matches(folder + item[len("history"):], "inactive_text_globs")
+                       for folder in ("history", "History"))
+        return self.matches(item, "inactive_text_globs")
+
     def active_markdown(self) -> list[Path]:
         return [
             path
             for path in self.markdown_files()
-            if not self.matches(self.rel(path), "inactive_text_globs")
+            if not self.inactive(self.rel(path))
         ]
+
+    def language_counts(self, paths) -> tuple[int, int]:
+        """Inventory for English review. Never make a translation decision from a matching character."""
+        raw = prose = 0
+        han = re.compile(r"[\u3400-\u9fff]")
+        for path in paths:
+            source = self.read_text(path)
+            if han.search(source):
+                raw += 1
+                body = "\n".join(self.prose_lines(source))
+                body = re.sub(r"`[^`\n]+`|\]\([^)]+\)", "", body)
+                prose += bool(han.search(body))
+        return raw, prose
 
     def check_stale_routes(self) -> None:
         for path in self.active_markdown():
@@ -618,18 +671,15 @@ class Validator:
 
     def local_linked_files(self, index_path: Path) -> set[str]:
         linked: set[str] = set()
-        for raw_target in LINK_RE.findall(self.read_text(index_path)):
+        for raw_target in LINK_RE.findall("\n".join(self.prose_lines(self.read_text(index_path)))):
             target = self.extract_target(raw_target)
             if not target or target.startswith("#"):
                 continue
             if target.casefold().startswith(("http://", "https://", "mailto:", "tel:", "data:")):
                 continue
             candidate, _ = self.resolve_link(index_path, target)
-            if candidate and candidate.is_file():
-                try:
-                    linked.add(self.rel(candidate))
-                except ValueError:
-                    pass
+            if candidate and self.allowed_target(candidate) and candidate.is_file():
+                linked.add(self.rel(candidate))
         return linked
 
     def check_index_coverage(self) -> None:
@@ -753,17 +803,8 @@ class Validator:
         lines = self.prose_lines(self.read_text(path))
         if not fragment:
             return "\n".join(lines)
-        counts = {}
-        for index, line in enumerate(lines):
-            m = HEADING_RE.match(line)
-            if not m:
-                continue
-            base = self.slug_base(m.group(2))
-            count = counts.get(base, 0)
-            counts[base] = count + 1
-            anchor = base if count == 0 else f"{base}-{count}"
-            if anchor == fragment.casefold():
-                level = len(m.group(1))
+        for index, level, names in self.headings(lines):
+            if fragment.casefold() in names:
                 end = next((i for i in range(index + 1, len(lines)) if (h := HEADING_RE.match(lines[i])) and len(h.group(1)) <= level), len(lines))
                 return "\n".join(lines[index:end])
         return ""
@@ -775,17 +816,24 @@ class Validator:
         if not match:
             return None
         target = self.extract_target(match.group(1))
+        if re.match(r"^(?:[\w+.-]+:|/)", unquote(target)):
+            return None
         candidate, fragment = self.resolve_link(source, target)
-        if not candidate or not candidate.is_file() or (fragment and fragment.casefold() not in self.heading_anchors(candidate)):
+        if (not candidate or not self.allowed_target(candidate) or not candidate.is_file()
+                or candidate.suffix.casefold() != ".md"
+                or (fragment and fragment.casefold() not in self.heading_anchors(candidate))):
             return None
         return (str(candidate), fragment.casefold())
 
-    def check_current_state(self) -> None:
-        for project in sorted(
+    def project_manifests(self) -> list[Path]:
+        return sorted(
             path
             for path in self.content_root.glob("*/PROJECT.md")
-            if not self.is_local_only(path)
-        ):
+            if self.allowed_target(path.resolve())
+        )
+
+    def check_current_state(self) -> None:
+        for project in self.project_manifests():
             text = "\n".join(self.prose_lines(self.read_text(project)))
             if self.field(text, "State schema") != "1":
                 self.error("state.schema_missing", project, "Current PROJECT must declare State schema: 1.")
@@ -837,21 +885,57 @@ class Validator:
         if not receipt or not re.match(r"Recorded\s+—\s+", receipt, re.I):
             self.error("closeout.receipt_missing", status_path, "Declare Recorded — linked entry, N/A — scope reason, or Blocked — write blocker.")
             return
+        if len(LINK_RE.findall(receipt)) != 1:
+            self.error("closeout.entry_missing", status_path, "Recorded must identify one entry.")
+            return
         point = self.pointer(status_path, receipt)
         if not point or point[0] == "none" or not point[1]:
             self.error("closeout.entry_missing", status_path, "Recorded needs an existing local observation entry heading.")
             return
         path, fragment = Path(point[0]).resolve(), point[1]
-        observation_dir = (self.root / "history/workflow-observations").resolve()
-        slug = re.sub(r"[^a-z0-9]+", "-", project.parent.name.casefold()).strip("-")
-        if path.parent != observation_dir or path.name != slug + ".md":
+        project_dir = project.parent.parent if project.parent.name == "Work_Document" else project.parent
+        entry = self.owner_section(path, fragment)
+        if not re.match(r"^#{2,6}\s+\d{4}-\d{2}-\d{2}\b", entry):
+            self.error("closeout.entry_missing", status_path, "Link to a dated entry or follow-up within the log.")
+            return
+        # Prevent an empty parent receipt from borrowing a nested follow-up's evidence.
+        entry = re.split(r"\n#{1,6}\s+", entry, maxsplit=1)[0]
+
+        def slug(text):
+            return re.sub(r"[\W_]+", "-", text.casefold()).strip("-")
+
+        identity = slug(project_dir.name)
+        # A renamed project may retain its own older log. Require independent
+        # identity evidence, never infer an alias from the receipt itself.
+        manifest = "\n".join(self.prose_lines(self.read_text(project)))
+        declarations = re.findall(r"^[ \t]*(?:-[ \t]*)?Observation log:[ \t]*(.*)$", manifest, re.M | re.I)
+        # Older knowledge maps use a History row with a named log link.
+        declarations.extend(re.findall(
+            r"^\|[ \t]*History[ \t]*\|[ \t]*(\[Workflow observations\]\([^|\n]+\))[ \t]*\|",
+            manifest, re.M | re.I))
+        if declarations:
+            if len(declarations) != 1 or len(LINK_RE.findall(declarations[0])) != 1:
+                self.error("closeout.ambiguous_log", project, "Declare exactly one observation log target.")
+                return
+            if self.pointer(project, declarations[0]) != (str(path), ""):
+                self.error("closeout.wrong_project", project, "Receipt conflicts with the declared observation log.")
+                return
+        task = self.observation_field(entry, "Task reference") or ""
+        task_project = slug(task.split("·", 1)[0]) if "·" in task else ""
+        expected = {self.root / folder / "workflow-observations" for folder in ("History", "history")}
+        if (path.parent not in expected or path.name.casefold() == "readme.md" or not identity
+                or not (path.stem == identity or declarations or task_project == identity)):
             self.error("closeout.wrong_project", status_path, "Observation must use this project's canonical repository log, not another project or workspace.")
             return
-        entry = self.owner_section(path, fragment)
         for field in ("Task reference", "Actions", "Verification", "Outcome"):
-            value = self.field(entry, field)
+            value = self.observation_field(entry, field)
             if not value or re.fullmatch(r"(?:TODO|TBD|Pending)", value, re.I):
                 self.error("closeout.entry_incomplete", status_path, f"Recorded entry lacks factual {field}.")
+
+    @staticmethod
+    def observation_field(entry: str, name: str) -> str | None:
+        match = re.search(r"^[ \t]*(?:-[ \t]*)?" + re.escape(name) + r"(?::|[ \t]+—)[ \t]*(\S.*)$", entry, re.M | re.I)
+        return match[1].strip() if match else None
 
     def check_archives(self) -> None:
         for rel_path, expected in sorted(self.config.get("immutable_archives", {}).items()):
@@ -868,7 +952,7 @@ class Validator:
                 )
 
     def check_required_terms(self) -> None:
-        corpus = "\n".join(self.read_text(path) for path in self.markdown_files()).casefold()
+        corpus = "\n".join(self.read_text(path) for path in self.active_markdown()).casefold()
         for term in self.config.get("required_terms", []):
             if term.casefold() not in corpus:
                 self.error("preservation.term_missing", ".knowledge-validation.json", f"Required exact knowledge term is missing: {term}")
@@ -897,7 +981,7 @@ class Validator:
 
     @staticmethod
     def field(text: str, name: str) -> str | None:
-        match = re.search(r"^\s*(?:-\s*)?" + re.escape(name) + r":\s*(.+)$", text, re.M | re.I)
+        match = re.search(r"^[ \t]*(?:-[ \t]*)?" + re.escape(name) + r":[ \t]*(\S.*)$", text, re.M | re.I)
         return match.group(1).strip() if match else None
 
     def checklist_documents(self) -> list[Path]:
@@ -1097,7 +1181,7 @@ class Validator:
             output = (result.stdout + result.stderr).decode("utf-8", errors="replace").strip()
             self.error("git.diff_check", "git diff --check", output or "git diff --check failed.")
 
-    def validate(self) -> None:
+    def validate(self, *, project=None, portability=False, language=False) -> None:
         self.check_policy()
         self.check_entrypoints()
         self.check_framer_gate()
@@ -1117,6 +1201,25 @@ class Validator:
         self.check_visual_contracts()
         self.check_deleted_markdown()
         self.check_git_diff()
+        shared = self.coverage["shared"] = dict(
+            markdown=len(self.markdown_files()), active_markdown=len(self.active_markdown()),
+            skills=len(list((self.root / ".agents/skills").glob("*/SKILL.md"))),
+            checklists=len(self.checklist_documents()), archives=len(self.config.get("immutable_archives", {})))
+        check_revision(self)
+        if language:
+            for name, paths in (("markdown", self.markdown_files()), ("active", self.active_markdown())):
+                raw, prose = self.language_counts(paths)
+                shared[name + "_with_han"] = raw
+                shared[name + "_with_han_prose"] = prose
+        if portability:
+            from Portability import check_portability
+            self.scope = "portability"
+            self.coverage["portability"] = check_portability(self)
+        if project is not None:
+            from Project_Checks import check_projects
+            self.scope = "local"
+            self.coverage["local"] = check_projects(self, project)
+        self.scope = "shared"
 
     def result(self) -> dict:
         order = {"error": 0, "warning": 1, "note": 2}
@@ -1128,12 +1231,16 @@ class Validator:
         warnings = sum(item.severity == "warning" for item in findings)
         notes = sum(item.severity == "note" for item in findings)
         passed = errors == 0 and (warnings == 0 or not self.strict)
+        for scope, counts in self.coverage.items():
+            counts["errors"] = sum(item.scope == scope and item.severity == "error" for item in findings)
+            counts["warnings"] = sum(item.scope == scope and item.severity == "warning" for item in findings)
         return {
             "status": "PASS" if passed else "FAIL",
             "strict": self.strict,
             "errors": errors,
             "warnings": warnings,
             "notes": notes,
+            "coverage": self.coverage,
             "findings": [dataclasses.asdict(item) for item in findings],
         }
 
@@ -1152,7 +1259,16 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--root", type=Path, help="Repository root; defaults to discovery from the current directory.")
     parser.add_argument("--strict", action="store_true", help="Treat warnings as validation failures.")
     parser.add_argument("--json", action="store_true", help="Emit machine-readable JSON.")
-    return parser.parse_args()
+    scope = parser.add_mutually_exclusive_group()
+    scope.add_argument("--project", metavar="NAME_OR_PATH", help="Also check a local project, or all for every current project.")
+    scope.add_argument("--full-audit", action="store_true", help="Include all local projects, exact Git spelling and language counts.")
+    scope.add_argument("--revision-digest", action="store_true", help="Print the digest for a new, unsigned release note and exit.")
+    parser.add_argument("--portability", action="store_true", help="Check the spelling of shared routes against Git.")
+    parser.add_argument("--language-inventory", action="store_true", help="Count shared Markdown with Han characters.")
+    args = parser.parse_args()
+    if args.revision_digest and (args.portability or args.language_inventory or args.json):
+        parser.error("--revision-digest is a standalone preparation command.")
+    return args
 
 
 def main() -> int:
@@ -1170,18 +1286,36 @@ def main() -> int:
         return 2
 
     validator = Validator(root, config, args.strict)
-    validator.validate()
+    if args.revision_digest:
+        digest = check_revision(validator, prepare=True)
+        if digest and not validator.findings:
+            print(digest)
+            return 0
+    else:
+        validator.validate(project="all" if args.full_audit else args.project,
+                           portability=args.portability or args.full_audit,
+                           language=args.language_inventory or args.full_audit)
     result = validator.result()
 
     if args.json:
         print(json.dumps(result, ensure_ascii=False, indent=2))
     else:
         print(f"Knowledge architecture validation: {result['status']}")
+        for name, counts in result["coverage"].items():
+            print(name + ": " + ", ".join(f"{k}={n}" for k, n in counts.items()))
+        if "local" not in result["coverage"]:
+            print("Private project validation was not requested.")
+        local_counts = Counter()
         for finding in result["findings"]:
+            if finding["scope"] == "local":
+                local_counts[finding["severity"], finding["code"]] += 1
+                continue
             print(
                 f"[{finding['severity'].upper()}] {finding['code']} "
                 f"{finding['path']}: {finding['message']}"
             )
+        for (severity, code), count in sorted(local_counts.items()):
+            print(f"[{severity.upper()}] {code} in local project scope: {count}")
         print(
             f"Summary: {result['errors']} error(s), "
             f"{result['warnings']} warning(s), {result['notes']} note(s)."

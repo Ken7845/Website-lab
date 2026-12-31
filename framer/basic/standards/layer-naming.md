@@ -16,11 +16,23 @@
 
 ## Name format
 
-Use Title Case with single spaces (`Abc Abc`) for stack, frame, and component display names in Framer. Capitalize the first letter of each word, as in `Gallery Grid`, `Hero Image`, and `Project Card`. Preserve the exact `elementId` when a frame is a scroll target.
+Use Title Case with single spaces (`Abc Abc`) for stack, frame, and component display names in Framer. Capitalize the first letter of each word, as in `Gallery Grid`, `Hero Image`, and `Project Card`. For enabled targets, follow [Scroll Section naming](#scroll-section-naming).
+
+## Scroll Section naming
+
+Review the **Scroll Section** field as well as the layer name. Include anchors used only by [scroll effects or variants](https://www.framer.com/academy/lessons/scroll-animations). An ordinary content section needs no anchor unless a link or interaction uses it.
+
+- **New targets.** Name the destination by its lasting purpose. Follow the project’s established convention. Otherwise use short lowercase words joined by hyphens, such as `selected-work`, `print-inquiries` or `gallery-start`. Keep the configured ID free of the leading `#` shown in links. Avoid defaults like `section-1`, breakpoint suffixes, layout positions and replaceable CMS titles.
+- **Target frames.** For a frame with `scrollTargetEnabled`, match its layer name to the exact `elementId`, including case and punctuation. This is the exception to Title Case. For example, the link label can read **Selected Work**, the target frame and ID are both `selected-work`, and the URL fragment is `#selected-work`. An ordinary child can still be named `Gallery Grid`.
+- **Responsive targets.** Use one stable ID for the same destination across breakpoints. Check each rendered layout for duplicate or missing targets, including local overrides and repeated instances. Distinguish separate points by role, such as `gallery-start` and `gallery-end`. Keep page targets in place when a component refers to them.
+- **Existing targets.** Preserve the exact ID, even when it predates this convention. If only the frame label differs, check name-based dependencies and align the label to the ID during authorized cleanup. Flag unclear, duplicate or missing IDs for repair. Changing an existing ID requires explicit scope because saved links can break. Identify inbound links, component properties, scroll effects, variant triggers and code references before changing a target. Update affected references together and flag external links you cannot verify.
+- **Verification.** Read back the saved frame name, ID and referencing links or effects at every relevant breakpoint. Report unresolved mismatches and their page paths separately from ordinary layer naming. If no targets exist, record that finding. Keep live interaction testing under the existing QA scope.
 
 ## Device and slot names
 
-Use `D`, `T` and `P` for Desktop, Tablet and Phone in editor breakpoint and component variant names. Read the Canvas first. Confirm device families from widths, active instances and state transitions. Keep existing numeric sequences such as `D1`, `T1`, `P1` aligned across devices. Preserve distinct states such as `D00` and `D0`. A device-independent sequence may use `1`, `2`. Keep functional distinctions such as `D Open`, `D Folded`, `Loading` and `Error`. Leave gesture inheritance intact.
+Use `Desktop`, `Tablet` and `Phone` for page and shared layout breakpoints, large Canvas examples and components with few similar variants. Keep useful qualifiers such as `Wide Phone` and `Phone Open`. Spell out device names in guide labels for these layouts.
+
+Reserve `D`, `T` and `P` for components with many similar variants or a name that would otherwise be too long. Check the family on the Canvas, including widths, active instances and state transitions. Keep repeated sequences such as `D1`, `T1` and `P1` aligned across devices. Preserve distinct states such as `D00` and `D0`. A device-independent sequence may use `1`, `2`. Keep functional distinctions such as `Open`, `Folded`, `Loading` and `Error`. Leave gesture inheritance intact. Verify saved names and variant references separately.
 
 For repeated image stacks, use the stable slot number from the image control or interaction target. In a static group without bindings, number siblings in their authored order starting at 1. Restart in each independent group. A replacement photo should still fit the name. Keep useful roles such as `Cover Image` or `Portrait` for distinct slots. Preserve scroll IDs and existing anchor names. Captions and alt text describe the actual content separately.
 
@@ -57,7 +69,7 @@ Work
 
 For packaging, verify three scopes separately before marking stack and frame naming complete.
 
-- **Web pages.** Traverse each page and breakpoint. Check local stacks, frames and instance overrides.
+- **Web pages.** Traverse each page and breakpoint. Check local stacks, frames and instance overrides. Include a separate [Scroll Section check](#scroll-section-naming) for every page, including CMS detail templates.
 - **Design Pages.** Expand every board through its deepest nested stacks, including guide steps, illustration groups, demos and table rows. Use the task as the parent name. For example, `Cover Image → Screenshots → Image 1` shows three separate layers. Number image siblings in order within each group. Verify the saved tree for blank, generic or duplicate sibling names and punctuation in display names.
 - **Components.** Enumerate every local component definition, including nested components and those absent from the current page. Inspect its internal stacks and frames across all variants, including hidden layers and device-specific overrides. An instance name on a page cannot prove the definition is organized. Keep external library and code internals outside a Canvas rename.
 
@@ -65,7 +77,7 @@ Apply the [device and slot rules](#device-and-slot-names) in all three scopes. C
 
 1. Read the section with its parent, siblings, active variants and breakpoints. Determine which names are inherited. A missing explicit name may display the component name in the editor. Review before classifying it as a defect.
 2. Review the collapsed outline, then locate a buyer edit. Flag defaults, duplicate sibling labels, misleading names and old demo names. A CMS list may repeat one named definition. Do not rename generated rows individually.
-3. Protect targets and bindings before batching edits. For `scrollTargetEnabled`, keep the exact `elementId` and flag any existing mismatch. Check name-based code, selectors and variant switches. Keep paths, slugs, component controls, CMS fields, styles and accessibility labels outside a display-name repair.
+3. Protect targets and bindings before batching edits. Apply the [Scroll Section rules](#scroll-section-naming) before editing any target. Check name-based code, selectors and variant switches. Keep paths, slugs, component controls, CMS fields, styles and accessibility labels outside a display-name repair.
 4. During an audit report the owner path, proposed name, reason and protected dependencies. During authorized cleanup edit the owning definition or local override, then read back the changed path and dependencies. Recheck affected links and interactions. Update matching guide instructions. A second pass should require no more renames.
 
 Compare [Framer's Tidy Up guidance](https://www.framer.com/skills/tidy-up) and [component library organization](https://www.framer.com/help/articles/best-practices-for-setting-up-a-component-library/). Asset folder conventions are separate from layer display names. Cleanup advice does not authorize deletion.
@@ -78,7 +90,7 @@ Layer 名称应使用“在当前父级语境中仍能准确定位”的最短�
 - 父级已经提供语境时，不重复祖先前缀。
 - 同级 Layer 必须有区分度；不同父级允许复用 `Image`、`Copy`、`Content` 等短名称。
 - 不把整条层级路径塞进一个名称，也不连续重复项目名、Section 名或内容类别。
-- Scroll Target 是例外：名称必须与真实 `elementId` 完全一致，即使它不符合普通语义命名格式。
+- Use the [Scroll Section exception](#scroll-section-naming) for target frames.
 
 推荐：
 
@@ -722,7 +734,7 @@ Container
 
 7. 命名使用最短可区分表达，不重复祖先前缀。
 
-8. 批量重命名前先保护 Scroll Target：启用 `scrollTargetEnabled` 的 Frame 名称必须与 `elementId` 完全一致。
+8. Check [Scroll Section names and references](#scroll-section-naming) before and after a batch rename.
 
 
 ---

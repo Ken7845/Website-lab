@@ -47,6 +47,23 @@ class CloseoutTests(unittest.TestCase):
     def test_whole_file_is_not_entry_evidence(self):
         self.assertIn('closeout.entry_missing', self.check(self.receipt.split('#')[0] + ')'))
 
+    def test_log_heading_does_not_reuse_fields_from_later_entries(self):
+        self.write(self.log, '# Log\n' + self.entry)
+        self.assertTrue(self.check(self.receipt.split('#')[0] + '#log)'))
+
+    def test_nested_followup_uses_its_own_fields_and_declared_historical_log(self):
+        self.project = self.write('content-library/Current/PROJECT.md',
+                                  '| History | [Workflow observations](../../' + self.log + ') | Active |\n')
+        self.write(self.log, '## 2026-10-12 — Initial work\n\n' + '#' + self.entry)
+        self.assertEqual(self.check(self.receipt), [])
+        parent = self.receipt.replace('13-width-correction', '12-initial-work')
+        self.assertIn('closeout.entry_incomplete', self.check(parent))
+
+    def test_history_map_conflicting_with_explicit_alias_fails(self):
+        self.project.write_text('| History | [Workflow observations](../../' + self.log + ') | Active |\n'
+                                '- Observation log: [Old](../../history/workflow-observations/other.md)\n')
+        self.assertIn('closeout.ambiguous_log', self.check(self.receipt))
+
     def test_other_project_is_rejected(self):
         self.write('history/workflow-observations/other.md', self.entry)
         self.assertIn('closeout.wrong_project', self.check(self.receipt.replace('rexconstruction.md', 'other.md')))
@@ -73,3 +90,35 @@ class CloseoutTests(unittest.TestCase):
     def test_split_status_resolves_relative_to_actual_owner(self):
         status = self.write('content-library/REXconstruction/state/STATUS.md', '# Status\n')
         self.assertEqual(self.check(self.receipt.replace('../../', '../../../'), source=status), [])
+
+    def test_nested_project_and_dated_heading_alias_share_the_same_entry(self):
+        self.project = self.write('content-library/REXconstruction/Work_Document/PROJECT.md', '# Project\n')
+        receipt = self.receipt.replace('../../', '../../../').replace('13-width', '13--width')
+        self.write(self.log, self.entry.replace(': ', ' — '))
+        self.assertEqual(self.check(receipt), [])
+        self.write(self.log, self.entry.replace('Task reference:', 'Request:'))
+        self.assertIn('closeout.entry_incomplete', self.check(receipt))
+
+    def test_renamed_log_requires_independent_identity(self):
+        old = self.log.replace('rexconstruction', 'old')
+        receipt = self.receipt.replace(self.log, old)
+        self.write(old, self.entry)
+        self.assertIn('closeout.wrong_project', self.check(receipt))
+        self.write(old, self.entry.replace('fixture repair', 'REXconstruction · Home'))
+        self.assertEqual(self.check(receipt), [])
+        self.write(old, self.entry)
+        self.project.write_text('- Observation log: [Old](../../' + old + ')')
+        self.assertEqual(self.check(receipt), [])
+        self.assertIn('closeout.wrong_project', self.check(self.receipt))
+
+    def test_duplicate_or_conflicting_log_declarations_fail(self):
+        old = self.log.replace('rexconstruction', 'old')
+        self.write(old, self.entry)
+        first = '- Observation log: [Old](../../' + old + ')'
+        second = '[Other](../../' + self.log + ')'
+        for sep in (' ', '\n- Observation log: '):
+            self.project.write_text(first + sep + second)
+            self.assertIn('closeout.ambiguous_log', self.check(self.receipt.replace(self.log, old)))
+
+    def test_multiple_receipt_links_rejected(self):
+        self.assertIn('closeout.entry_missing', self.check(self.receipt + ' [Other](#other)'))

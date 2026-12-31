@@ -81,7 +81,7 @@
     "owners complete / N/A reasoned / readback planned / preview planned",
     "Visual Direction Contract",
     "Visual contract receipt",
-    "Website_Lab_V2.3.0",
+    "## Knowledge Base Version",
     "Workflow Observations",
     "Later-discovered issue",
     "Workflow candidate"
@@ -113,7 +113,7 @@
       "approved site copy"
     ],
     "README.md": [
-      "Website_Lab_V2.3.0",
+      "## Knowledge Base Version",
       "project-specific Content Library workspaces local-only",
       "## Workflow Observations",
       "history/workflow-observations/"
@@ -273,11 +273,22 @@
   },
   "inactive_document_reasons": {},
   "required_routes": {
+    "README.md": [
+      "framer/README.md#code-components"
+    ],
     "AGENTS.md": [
+      "framer/README.md#code-components",
       "framer/README.md",
       ".agents/skills/knowledge-maintenance/SKILL.md",
+      ".agents/skills/knowledge-maintenance/SKILL.md#version-every-shared-revision",
       "history/workflow-observations/README.md#closeout",
       "Framer/README.md#template-packaging"
+    ],
+    ".agents/skills/knowledge-maintenance/SKILL.md": [
+      ".agents/skills/knowledge-maintenance/references/maintenance-review.md#record-a-revision",
+      ".agents/skills/knowledge-maintenance/references/maintenance-review.md#whole-repository-review",
+      "Content_Library/README.md#local-project-discovery",
+      "README.md#knowledge-base-version"
     ],
     ".agents/skills/design-taste/SKILL.md": [
       "AGENTS.md#live-framer-canvas-gate"
@@ -286,9 +297,12 @@
       "AGENTS.md#live-framer-canvas-gate"
     ],
     ".agents/skills/framer-components/SKILL.md": [
+      "framer/README.md#code-components",
       "AGENTS.md#live-framer-canvas-gate",
       "framer/README.md#2-只选一个-primary-repo-skill",
       "framer/basic/standards/website-baseline.md#max-width-ownership",
+      "framer/basic/standards/website-baseline.md#code-component-sizing",
+      "framer/basic/standards/website-baseline.md#code-component-verification",
       "history/workflow-observations/README.md#closeout"
     ],
     ".agents/skills/framer-layout-responsive/SKILL.md": [
@@ -317,6 +331,7 @@
       "Content_Library/README.md#current-state-contract",
       "History/workflow-observations/README.md#closeout",
       "Framer/Basic/standards/layer-naming.md#packaging-review",
+      "Framer/Basic/standards/layer-naming.md#scroll-section-naming",
       "Framer/Basic/workflows/preflight-audit.md#template-seo",
       "Framer/Basic/workflows/Template_Guides.md",
       "Framer/Basic/workflows/Template_Guides.md#optional-framer-agent-template",
@@ -325,15 +340,20 @@
     "Framer/README.md": [
       "AGENTS.md#live-framer-canvas-gate",
       "Framer/basic/standards/website-baseline.md#max-width-ownership",
+      ".agents/skills/framer-components/SKILL.md",
+      "Framer/basic/standards/website-baseline.md#code-component-verification",
+      "Framer/basic/standards/website-baseline.md#code-component-sizing",
       "history/workflow-observations/README.md#closeout",
       "Framer/Basic/workflows/Template_Packaging.md",
       ".agents/skills/framer-qa/SKILL.md"
     ],
     "Framer/checklist.md": [
       "AGENTS.md#live-framer-canvas-gate",
+      "Framer/basic/standards/website-baseline.md#code-component-verification",
       "history/workflow-observations/README.md#closeout",
       "Framer/Basic/workflows/Template_Packaging.md",
       "Framer/Basic/standards/layer-naming.md#packaging-review",
+      "Framer/Basic/standards/layer-naming.md#scroll-section-naming",
       "Framer/Basic/workflows/preflight-audit.md#template-seo",
       "Framer/Basic/workflows/Template_Guides.md#acceptance"
     ],

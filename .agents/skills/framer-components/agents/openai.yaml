@@ -1,4 +1,4 @@
 interface:
   display_name: "Framer Components"
-  short_description: "Compile and build reliable Framer component contracts"
-  default_prompt: "Use $framer-components to compile the ownership contract, then design or repair this Framer component and verify it symmetrically."
+  short_description: "Build and repair Framer components and code components"
+  default_prompt: "Use $framer-components to define ownership and build or repair the component. For code components, resolve the destination through the dispatcher, follow the project workflow, and verify Fit, Fill, Fixed and visible image bounds in a Stack on Canvas and in Preview."

@@ -1,4 +1,4 @@
 interface:
   display_name: "Knowledge Maintenance"
-  short_description: "Audit routes, preserve evidence and validate knowledge"
-  default_prompt: "Use $knowledge-maintenance to audit ownership and conflicts, apply the authorized repair, preserve evidence, and validate the affected routes."
+  short_description: "Audit routes, protect project evidence and version revisions"
+  default_prompt: "Use $knowledge-maintenance to distinguish audit from repair, select shared or local checks, preserve evidence, version completed shared changes and report coverage and unresolved findings."
