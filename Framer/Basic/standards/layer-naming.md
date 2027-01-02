@@ -1,13 +1,13 @@
 # Framer layer naming standard
 
-This standard covers Layer Tree naming in Framer projects.
+This standard covers naming across Framer projects: the Layer Tree (Canvas web pages, Design Pages and local component internals/variants), Scroll Sections, Text Styles, Color Styles, CMS collections/fields/items and Component Variables.
 
 It serves four goals.
 
-- Keep the structure of Framer pages clear.
-- Make maintenance and editing easier.
-- Help AI agents understand page structure.
-- Keep layers easy to find by avoiding large numbers of generic Stack, Frame and Text labels.
+- Keep the structure, styles, CMS schema and component controls of Framer projects clear.
+- Make maintenance, buyer customization and editing easier.
+- Help AI agents locate layers, styles, CMS records and controls reliably.
+- Eliminate generic defaults (`Stack`, `Frame`, `Text`, `Style 1`, `Color 1`, `Field 1`, `Item 1`, `Variable 1`) and leftover template labels.
 
 
 ---
@@ -16,7 +16,7 @@ It serves four goals.
 
 ## Name format
 
-Use Title Case with single spaces (`Abc Abc`) for stack, frame, and component display names in Framer. Capitalize the first letter of each word, as in `Gallery Grid`, `Hero Image`, and `Project Card`. For enabled targets, follow [Scroll Section naming](#scroll-section-naming).
+Use Title Case with single spaces (`Abc Abc`) for stack, frame, component, Text Style, Color Style, CMS collection/field and component variable display names in Framer. Capitalize the first letter of each word, as in `Gallery Grid`, `Hero Image`, `Project Card`, `Heading 2`, `Cover Image` and `Button Label`. Use lowercase hyphenated identifiers only for the two explicit exceptions: [Scroll Section targets](#scroll-section-naming) and CMS slugs.
 
 ## Scroll Section naming
 
@@ -35,6 +35,35 @@ Use `Desktop`, `Tablet` and `Phone` for page and shared layout breakpoints, larg
 Reserve `D`, `T` and `P` for components with many similar variants or a name that would otherwise be too long. Check the family on the Canvas, including widths, active instances and state transitions. Keep repeated sequences such as `D1`, `T1` and `P1` aligned across devices. Preserve distinct states such as `D00` and `D0`. A device-independent sequence may use `1`, `2`. Keep functional distinctions such as `Open`, `Folded`, `Loading` and `Error`. Leave gesture inheritance intact. Verify saved names and variant references separately.
 
 For repeated image stacks, use the stable slot number from the image control or interaction target. In a static group without bindings, number siblings in their authored order starting at 1. Restart in each independent group. A replacement photo should still fit the name. Keep useful roles such as `Cover Image` or `Portrait` for distinct slots. Preserve scroll IDs and existing anchor names. Captions and alt text describe the actual content separately.
+
+## Styles, CMS and variable naming
+
+During packaging and structured cleanup, extend naming checks beyond Canvas stacks and frames to the shared systems and controls buyers edit directly.
+
+### Text Styles
+
+- **Format.** Use concise Title Case role and hierarchy names inside the `Text` folder, such as `Heading 1`, `Heading 2`, `Body`, `Body Small`, `Caption`, `Navigation`, `Button` and `Label`.
+- **Avoid.** Generic defaults (`Style 1`, `Text 1`, `New Style`), font-family or raw pixel-size names (`Inter 16`, `48px Bold`) and single-page names (`Home Hero Big`) that become inaccurate when a buyer changes fonts or scales typography.
+- **Safety.** Preserve style bindings, HTML tag semantics, responsive breakpoint sizes and the `Text` folder structure. Read back bound page text and Design System typography specimens after renaming.
+
+### Color Styles
+
+- **Format.** Use concise Title Case names inside the `Color` folder that communicate semantic role (`Background`, `Surface`, `Text Primary`, `Text Muted`, `Accent`, `Border`) or durable approved brand-palette tokens (`Navy`, `Paper`, `Gold`, `Ink`).
+- **Avoid.** Raw hex or RGB values (`#FFDA64`, `rgb(33, 33, 33)`), Framer defaults (`Color 1`, `New Color`), temporary or test labels (`Test Red`, `Old Blue`) and single-section labels (`Home Banner BG`).
+- **Safety.** Preserve Light/Dark theme pairs, contrast roles, style bindings and the `Color` folder structure. Read back bound nodes and Design System swatches after renaming.
+
+### CMS collections, fields and items
+
+- **Collections.** Name each collection in clear Title Case matching the template’s real domain (`Services`, `Client Stories`, `Projects`, `Team`). Remove defaults (`Collection 1`, `Blog Copy`, `Test`) and unrelated source-template names.
+- **Fields.** Name every field in concise Title Case by content slot (`Title`, `Slug`, `Cover Image`, `Summary`, `Category`, `Order`, `SEO Title`, `SEO Description`). Avoid defaults (`Field 1`, `Image 2`, `Text 1`, `Untitled`) and demo-specific labels. Before renaming a field, inspect every page/component binding, filter, sort, detail layout, SEO template (`{{Field}}`) and Getting Started instruction; verify all references after editing.
+- **Items (records).** Give every shipped CMS item a realistic, distinct, buyer-ready title and a clean lowercase hyphenated `Slug` matching its lasting topic. Remove placeholder, duplicate or leftover item names (`Item 1`, `Untitled`, `Draft`, `Test`, `Copy of ...`, or titles from another template) and keep internal verification notes out of item titles. Preserve existing slugs on published or manually linked items unless slug changes are explicitly authorized; when a slug changes, update dependent links and verify list-to-detail navigation.
+
+### Component variables
+
+- **Format.** Name every native Framer component variable (the component **Variables** panel, such as `Image`, `Title`, `Content`, `Link`, `Show Icon`, `Button Label`) and every React code component `addPropertyControls` `title` in concise Title Case describing what the buyer edits.
+- **Avoid.** Default or auto-generated names (`Variable`, `Variable 1`, `Text`, `Text 1`, `Link 2`), developer abbreviations or raw code identifiers (`bgClr`, `txt_1`, `isVis`, `onClickFn`), duplicate variable names within the same component (two `Text` or two `Image` controls with no distinction) and demo-content labels (`Speech Therapy Title` instead of `Title`).
+- **Interchangeable slots.** Use ordered labels (`Image 1`, `Image 2`) only for genuinely interchangeable slots, aligned with internal layer slot names.
+- **Coverage and safety.** Inspect variables across every local component definition, nested component pass-through variables and variant states; flag unused or duplicate variables for authorized cleanup. Renaming a native variable’s display `Name` or a code component control’s `title` preserves bindings when verified by readback; do not rename a React code component’s underlying prop key unless code and instance migration is explicitly authorized, because changing prop keys resets saved instance overrides. Recheck defaults, optional flags, instance overrides and Getting Started control references after renaming.
 
 ## Packaging review
 
@@ -67,18 +96,23 @@ Work
       Next
 ```
 
-For packaging, verify three scopes separately before marking stack and frame naming complete.
+For packaging, verify every applicable naming scope separately before marking package naming complete. Report each scope explicitly (use `N/A` with a reason when a template has no Scroll Sections or no CMS collections).
 
-- **Web pages.** Traverse each page and breakpoint. Check local stacks, frames and instance overrides. Include a separate [Scroll Section check](#scroll-section-naming) for every page, including CMS detail templates.
+- **Web pages (Canvas stacks and frames).** Traverse each page and breakpoint. Check local stacks, frames and instance overrides.
 - **Design Pages.** Expand every board through its deepest nested stacks, including guide steps, illustration groups, demos and table rows. Use the task as the parent name. For example, `Cover Image → Screenshots → Image 1` shows three separate layers. Number image siblings in order within each group. Verify the saved tree for blank, generic or duplicate sibling names and punctuation in display names.
-- **Components.** Enumerate every local component definition, including nested components and those absent from the current page. Inspect its internal stacks and frames across all variants, including hidden layers and device-specific overrides. An instance name on a page cannot prove the definition is organized. Keep external library and code internals outside a Canvas rename.
+- **Components (internal stacks, frames and variants).** Enumerate every local component definition, including nested components and those absent from the current page. Inspect its internal stacks and frames across all variants, including hidden layers and device-specific overrides. An instance name on a page cannot prove the definition is organized. Keep external library and code internals outside a Canvas rename.
+- **Scroll Sections.** Run a separate [Scroll Section check](#scroll-section-naming) for every page, including CMS detail templates and targets referenced only by scroll effects or variants. Verify frame name matches `elementId`, uniqueness and cross-breakpoint references.
+- **Text Styles.** Audit every Text Style inside `Text` (and any ungrouped styles) against [Text Styles](#text-styles), confirming role-based names and intact bindings.
+- **Color Styles.** Audit every Color Style inside `Color` (and any ungrouped styles) against [Color Styles](#color-styles), confirming semantic or approved brand-token names and intact bindings.
+- **CMS collections, fields and items.** Audit every collection name, field label and shipped item title/slug against [CMS collections, fields and items](#cms-collections-fields-and-items), verifying bindings, filters, sorts, SEO variables and list-to-detail links.
+- **Component variables.** Audit every native component variable (`Name`) across all local component definitions (including nested pass-through variables) and every React code component `addPropertyControls` `title` against [Component variables](#component-variables), flagging defaults, duplicates, code-like abbreviations and unused controls.
 
-Apply the [device and slot rules](#device-and-slot-names) in all three scopes. Check that replacing any photo would leave its stack name accurate. Count shared source edits once. Read back every variant after the source edit. Explicit overrides may keep the old photo name even when they matched the primary before editing. Correct stale labels and preserve intentional differences. Flag inaccessible definitions as unverified. A page-only check cannot earn a package-wide naming Pass.
+Apply the [device and slot rules](#device-and-slot-names) across web pages, Design Pages and components. Check that replacing any photo would leave its stack name accurate. Count shared source edits once. Read back every variant after the source edit. Explicit overrides may keep the old photo name even when they matched the primary before editing. Correct stale labels and preserve intentional differences. Flag inaccessible definitions as unverified. A page-only or layer-only check cannot earn a package-wide naming Pass.
 
 1. Read the section with its parent, siblings, active variants and breakpoints. Determine which names are inherited. A missing explicit name may display the component name in the editor. Review before classifying it as a defect.
-2. Review the collapsed outline, then locate a buyer edit. Flag defaults, duplicate sibling labels, misleading names and old demo names. A CMS list may repeat one named definition. Do not rename generated rows individually.
-3. Protect targets and bindings before batching edits. Apply the [Scroll Section rules](#scroll-section-naming) before editing any target. Check name-based code, selectors and variant switches. Keep paths, slugs, component controls, CMS fields, styles and accessibility labels outside a display-name repair.
-4. During an audit report the owner path, proposed name, reason and protected dependencies. During authorized cleanup edit the owning definition or local override, then read back the changed path and dependencies. Recheck affected links and interactions. Update matching guide instructions only within authorized copy scope. For naming alone, flag the affected wording. A second pass should require no more renames.
+2. Review the collapsed outline, styles list, CMS schema/records and component variables panel, then locate a buyer edit. Flag defaults, duplicate sibling or variable labels, misleading names and old demo names. A CMS list may repeat one named definition. Do not rename generated rows individually; audit CMS item titles and slugs inside CMS records instead.
+3. Protect targets, bindings and routes before batching edits. Apply [Scroll Section naming](#scroll-section-naming) before editing any target and [Styles, CMS and variable naming](#styles-cms-and-variable-naming) before editing styles, CMS items/fields or component variables. Check name-based code, selectors, variant switches, CMS bindings, SEO variables (`{{Field}}`) and React prop keys. Keep URL paths, published slugs, React prop keys and accessibility labels unchanged unless their change is explicitly authorized.
+4. During an audit report the owner path, scope (layer, Scroll Section, Text Style, Color Style, CMS or component variable), proposed name, reason and protected dependencies. During authorized cleanup edit the owning definition, style, CMS record/field, variable or local override, then read back the changed path and dependencies. Recheck affected links, bindings, SEO variables and interactions. Update matching guide instructions only within authorized copy scope. For naming alone, flag the affected wording. A second pass should require no more renames.
 
 Compare [Framer's Tidy Up guidance](https://www.framer.com/skills/tidy-up) and [component library organization](https://www.framer.com/help/articles/best-practices-for-setting-up-a-component-library/). Asset folder conventions are separate from layer display names. Cleanup advice does not authorize deletion.
 

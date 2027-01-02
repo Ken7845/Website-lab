@@ -4,15 +4,16 @@ Website_Lab keeps website plans, project facts and Framer delivery guidance toge
 
 ## Knowledge Base Version
 
-- Repository version: `Website_Lab_V3.0.0`
-- Current release: `V3.0.0`
-- Release source: Local working tree on `main` based on `a5f7e72`
-- Previous release: `V2.7.0`
+- Repository version: `Website_Lab_V3.2.0`
+- Current release: `V3.2.0`
+- Release source: Local working tree on `main` based on `c3b253c`
+- Previous release: `V3.1.0`
 - Architecture base: `v2.0.0`
-- Released: 2026-12-31
-- Updated: 2026-12-31
-- Current revision: Separates human-led deliverables from delegated website builds. Keeps project-specific Content Library workspaces local-only.
-- Release notes: [Website_Lab V3.0.0](History/repository/2026-12-31_Knowledge_Base_V3.0.0.md)
+- Released: 2027-01-02
+- Updated: 2027-01-02
+- Current revision: Expands template packaging naming rules beyond Canvas and component stacks/frames to cover Scroll Sections, Text Styles, Color Styles, CMS collections/fields/items, and Component Variables.
+- Project scope: Separates human-led deliverables from delegated website builds. Keeps project-specific Content Library workspaces local-only.
+- Release notes: [Website_Lab V3.2.0](History/repository/2027-01-02_Knowledge_Base_V3.2.0.md)
 - Architecture migration record (v2.1.0 base): [Website-lab Visual Workflow Improvement — v2.1.0](History/repository/2026-09-16-visual-workflow-v2.1.0.md)
 
 ## Choose the deliverable
@@ -55,7 +56,8 @@ AGENTS.md
 | Information | Authoritative location | Not responsible for |
 |---|---|---|
 | Repository routing, authorization, and fact boundaries | `AGENTS.md` | Does not duplicate the Framer implementation manual |
-| Project goals, Scope, facts, and source index | Local-only `Content_Library/<project>/PROJECT.md` | Does not store long process logs or enter the public Git repository |
+| Project goals, Scope, facts, and source index | Local-only `Content_Library/<project>/PROJECT.md` | Does not store long process logs, full per-page plans/visitor copy, or enter the public Git repository |
+| Per-page structure, section order, and visitor text content | Local-only `Content_Library/<project>/PAGE_PLAN.md` (linked from `PROJECT.md`) | Does not replace `PROJECT.md` for identity, facts, status, or recovery |
 | Current build state | Project `STATUS.md` or PROJECT Current Status | Does not preserve an old-state timeline |
 | Durable design decisions and genuine exceptions | Project `DECISIONS.md` or PROJECT Decisions | Does not record every small operation |
 | Current recovery point | Project `RECOVERY.md` or PROJECT Recovery | Keeps only one latest checkpoint |
@@ -80,7 +82,7 @@ Start with [AGENTS.md](AGENTS.md) and the [code component route](Framer/README.m
 
 1. Find the [existing local project](Content_Library/README.md#local-project-discovery) before creating or updating a manifest.
 2. Start a new project from `Content_Library/project-manifest-template.md`.
-3. Provide the website goal, target users, pages and CTA, brand direction, facts, copy, assets, and references.
+3. Provide the confirmed Project / Canvas URL (and active branch), website goal, target users, brand direction, facts, assets, and references in `PROJECT.md`, and maintain per-page structure and visitor text content in a separate `PAGE_PLAN.md` linked from `PROJECT.md`.
 4. Mark unknown facts as `Missing` and demo facts as `Demo`; do not guess merely to make the source set appear complete.
 5. For an authorized build with a large overview or a long, multi-part construction request, use `Framer/Basic/workflows/change-control.md` to determine the PROJECT, Checklist, and request records.
 6. Keep current state up to date by replacing old values; move old Prompts, handoffs, and snapshots with long-term value into History.

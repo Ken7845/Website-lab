@@ -21,7 +21,7 @@ Framer/Basic/
 | [Website baseline](standards/website-baseline.md) | New pages or sites, scope-specific completion criteria, SEO, accessibility, CMS and delivery. Read only the relevant section for small changes. |
 | [Code component sizing](standards/website-baseline.md#code-component-sizing) | Fit Content, image fit, Stack collapse, excessive Phone height, sticky spacing and Canvas versus Preview. Use the [verification cases](standards/website-baseline.md#code-component-verification) for regression checks. |
 | [Marketplace guidelines](standards/marketplace-guidelines.md) | Product preparation, buyer replacement stress tests, demo, remix, licensing and handoff |
-| [Layer naming](standards/layer-naming.md) | Name layers, components, variants and [Scroll Sections](standards/layer-naming.md#scroll-section-naming). Check target IDs and dependencies before batch edits. |
+| [Layer naming](standards/layer-naming.md) | Name Canvas layers, components, variants, [Scroll Sections](standards/layer-naming.md#scroll-section-naming), and [Text Styles, Color Styles, CMS collections/fields/items and Component Variables](standards/layer-naming.md#styles-cms-and-variable-naming). Check target IDs and bindings before batch edits. |
 
 ## Patterns by structure
 

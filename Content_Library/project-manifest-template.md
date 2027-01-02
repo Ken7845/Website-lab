@@ -2,7 +2,7 @@
 
 Copy this template to the actual local project location as `PROJECT.md`. Adjust links for category and `Work_Document` depth. Remove instructional placeholders. Mark unknown facts `Missing`.
 
-PROJECT is the current manifest and source map. Keep Current Status, Decisions and Recovery inline or split them into `STATUS.md`, `DECISIONS.md` and `RECOVERY.md` as complexity grows. Use exactly one detailed owner for each responsibility.
+PROJECT is the current manifest and source map. Keep per-page structure, section order and visitor text content in a separate `PAGE_PLAN.md` linked from here rather than mixing page plans and visitor copy into `PROJECT.md`. Keep Current Status, Decisions and Recovery inline or split them into `STATUS.md`, `DECISIONS.md` and `RECOVERY.md` as complexity grows. Use exactly one detailed owner for each responsibility.
 
 ## Current ownership metadata
 
@@ -16,7 +16,7 @@ PROJECT is the current manifest and source map. Keep Current Status, Decisions a
 - Platform:
 - Project type: Brand Site / Portfolio / Landing Page / Marketplace Template / Other
 - Overall status: Planning / Building / QA / Ready / Published
-- Project / Canvas URL:
+- Project / Canvas URL: https://framer.com/projects/... · main (Record the explicit confirmed project URL and active branch as soon as the project exists; mark `Missing` only before one is created.)
 - Demo URL:
 - Content status: Approved / Draft / Mixed / Demo
 - Last updated:
@@ -38,6 +38,7 @@ Use the [working relationship](README.md#who-leads-the-design) when responsibili
 
 | Responsibility | Current source | Status |
 |---|---|---|
+| Page Plan & Copy | `PAGE_PLAN.md` (per-page structure, section order and visitor text content) | Draft / Approved / Synced |
 | Brand Voice |  | Approved / Draft / Missing |
 | Style Guide |  |  |
 | Formal Content |  |  |
@@ -97,6 +98,8 @@ Link to detailed Brand Voice and Style Guide rules instead of copying them here.
 Leave unsupported facts marked `Missing`. Label fictional template material `Demo` internally. Follow [repository fact rules](../AGENTS.md) for authorized fictional examples. Preserve any required public disclosure and keep editorial reminders out of visitor copy.
 
 ## 8. Sitemap and Page Goals
+
+Keep only the compact page summary and link to `PAGE_PLAN.md` here once `PAGE_PLAN.md` exists; full per-page section order and visitor copy belong in `PAGE_PLAN.md`.
 
 | Page | Path | User goal | Primary CTA | Content source | Current status |
 |---|---|---|---|---|---|

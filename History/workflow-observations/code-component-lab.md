@@ -131,3 +131,21 @@
 - Verification — Exact source match, clean compile and 16 controls. Six Canvas checks at 1200 / 810 / 390 px confirmed the black and blue Ken Studio banner and the original Home colors. Local Chrome covered SVG and PNG sampling, manual palette, independent speed changes, Repel and Attract with idle movement paused, and reduced motion. Native playback and physical touch remain unverified. Unpublished.
 
 - Task reference: Particle Logo on Dec 31, including upload, modes, motion, color matching and speed controls.
+
+## 2027-01-01 — Edge Focus radius
+
+- Task reference: Code Component Lab, Edge Focus radius control.
+- Request — Add a radius setting to the shared blur.
+- Route — Website_Lab, official Framer MCP on main, framer-components and targeted QA.
+- Actions — Added native uniform and per-corner Radius to EdgeFocus.tsx with a 0px default. Clip the blur and all material layers together.
+- Verification — Clean compile, exact source readback and preserved settings on Home and /edge-focus at 1200 / 810 / 390 px. Local Chrome covered all materials on both edges, unchanged pixels at 0px, and fixed and sticky sizing across five widths.
+- Outcome — Saved and unpublished. Native panel and Preview were not inspected.
+
+## 2027-01-01 — Scroll Parallax radius
+
+- Task reference: Code Component Lab, Scroll Parallax radius control.
+- Request — Add the same Radius setting as Edge Focus.
+- Route — Website_Lab, official Framer MCP on main, framer-components and targeted QA.
+- Actions — Added native uniform and per-corner Radius to ScrollParallax.tsx. Fill clips the viewport and Fit rounds the visible photo. Both default to 0px.
+- Verification — Clean compile and exact source match. Preserved settings across 15 placements on Home and /scroll-parallax at 1200 / 810 / 390 px. Reviewed dedicated Canvas screenshots. Chrome covered both image modes, portrait and landscape, scroll reversal, unchanged 0px pixels, reduced motion and sizing.
+- Outcome — Saved and unpublished. Native Preview and panel interaction remain untested.

@@ -97,8 +97,8 @@ Requirements
 
 - Establish Styles before building pages in batches. Avoid retrofitting them all at the end.
 - Name Styles by purpose. Avoid temporary color values and page names.
-- Reuse a single Text Style for the same semantic role.
-- Prefer Styles/Variables for page backgrounds, primary text, brand colors, buttons, Navbar, Footer, Overlay and Link States.
+- Reuse a single Text Style for the same semantic role on page text outside components. Inside reusable components, do not bind text layers to a Text Style preset—match the style's parameters explicitly per device variant per [Component text contract across three devices](#component-text-contract-across-three-devices).
+- Prefer Color Styles/Variables for page backgrounds, primary text, brand colors, buttons, Navbar, Footer, Overlay and Link States, and Text Styles for ordinary page text outside components.
 - Allow a few justified local exceptions. Direct styling must never become the primary system.
 - When an equivalent named Color Style / token exists in the project, reference that token. Never enter the equivalent hex or RGB value directly. For example, use the project's `Pure White` for `#FFFFFF` and `Deep Navy` for `#172B3A`. Later color changes then require only a system definition update, which existing instances inherit together.
 - Before adding, replacing or extending project colors, explain the purpose, affected surfaces/states and why existing tokens are unsuitable. Obtain explicit user permission. Never create a new color for a local effect without permission.
@@ -211,6 +211,8 @@ After creating a component, return to its instances to check Variant, Properties
 
 Use this when building or repairing a Framer React code component. Start with a single instance in its intended Stack. Check its static bounds, heading gap and following sibling before adding motion. For a repair, reproduce the failing combination first. Keep the original settings for comparison.
 
+**Property controls.** Leave out helper text beneath Framer code component settings unless the user explicitly requests it for those controls. When creating or editing a component, check `addPropertyControls` and omit unrequested `description` fields, including those on nested controls. Keep labels concise and show units where useful. When removing help text, verify that control keys, labels, values, defaults and behavior stay unchanged.
+
 **Separate three decisions.** The Stack allocates space and owns the gap. Framer Size sets the layer’s width and height modes. Image Fit (contain the whole photo) and Fill (cover and crop) control the pixels inside that layer. Neither determines the layer’s Fit Content height.
 
 | Symptom | Check first | Repair and verify |
@@ -272,13 +274,15 @@ This sizing principle permits different internal structures across components. A
 
 ### Component text contract across three devices
 
-Do not directly reference an established `Text Style` inside a component. Page Breakpoints and Component Variants are independent systems. A directly referenced Style does not reliably switch with Desktop / Tablet / Phone Variants, which can cause discrepancies between the component canvas, instances and actual typography.
+Do not bind text layers inside a reusable component to an established `Text Style` preset. Framer has a platform limitation/bug where responsive breakpoints defined on a `Text Style` (Desktop / Tablet / Phone) do not switch inside Component Editor variants: the Component Canvas renders Text Styles at their default Desktop size while Page Breakpoints apply the smaller Tablet / Phone sizes at runtime. This causes silent height and offset mismatches between the component editor and live pages (for example, clipping an offset-positioned Phone menu pill above the viewport).
 
-- Use the current project's Text Style as the visual reference inside the component. Manually enter the same font, weight/axes, size, tracking, line height, paragraph spacing, color and text width. Avoid ad hoc font changes or a separate type system.
-- Every component with responsive text must have meaningfully named `Desktop`, `Tablet` and `Phone` Variants. Explicitly override text values and available width for each device inside its Variant.
+- **Inside components:** Detach or omit `Text Style` presets on every text layer. Use the project's Text Styles strictly as the visual reference and enter the matching font family, weight/axes, size, tracking, line height, paragraph spacing, color token and casing directly on the text layer, overriding sizes per responsive component variant (`Desktop` / `Tablet` / `Phone`) so they follow the style's breakpoint values. Avoid ad hoc font changes or a separate type system.
+- **Outside components (on page breakpoints):** Keep using shared `Text Style` presets normally—responsive Text Style breakpoints work as expected on page text outside components.
+- Every component with responsive text must keep matching device variants (such as `Desktop`, `Tablet` and `Phone`) and explicitly override text values and available width for each device inside its Variant.
 - The Page Instance must select the Component Variant matching its page breakpoint. Never let Phone continue inheriting Desktop text sizes.
 - Text Style remains the single source for ordinary page text and system reference. The project's current manifest, active decision or component record must trace manually entered component values to the corresponding Style's L / M / S parameters.
 - Handle text size separately from HTML semantics. A page can have only one `h1`. Components may use H1 visual proportions, but must retain the correct `h2` / `h3` semantics when they do not serve as the page's main heading.
+- **Verification:** Confirm zero `textStylePreset` bindings remain on text nodes inside the component's Primary and Replica variants, verify font/size overrides match the referenced Text Style on every device variant, and check rendered appearance both in the Component Editor and on page breakpoints.
 
 A component must function in the context of its page. Whenever it contains fixed coordinates, clipping windows, horizontal or vertical tracks, Absolute content or pixel-based motion, first define and maintain the relationship between internal component dimensions and the available size of the page instance.
 

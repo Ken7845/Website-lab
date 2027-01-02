@@ -35,7 +35,7 @@ When the user requests one deliverable, complete that deliverable. If design aut
 
 ## Site plan and visitor copy
 
-Use the linked approved sources, current audience, goal and voice. Reuse an existing sitemap or content file. Return the work directly when no file is requested or needed. For a saved plan use the existing project folder and link the current owner once. Keep design notes out of visitor text.
+Use the linked approved sources, current audience, goal and voice. Reuse an existing project `PAGE_PLAN.md` (or create one in the project folder and link it from `PROJECT.md`) to store per-page structure, section order, destinations and ready-to-place visitor text content—keep full page plans and visitor copy out of `PROJECT.md`. Return the work directly as well when requested. Keep design notes out of visitor text.
 
 1. Map each requested page to a visitor question, a purpose, the next action and its destination. Note dependencies such as CMS fields and missing proof. Identify any proposed change to approved navigation separately.
 2. Write ready-to-place text by page and slot. Match the owner's order, length, line limits and repeat counts when supplied. Provide a shorter variant only when it solves a known constraint. Use meaningful headings, body copy, labels and empty or error states where applicable. Leave visual treatment to the assigned designer.
@@ -76,13 +76,14 @@ Every local project needs an entry at its actual location.
 Content_Library/<category>/<project-name>/PROJECT.md
 ```
 
-Use [the manifest template](project-manifest-template.md) for new projects. `PROJECT.md` is the current manifest and source index. Link to detailed material instead of duplicating it.
+Use [the manifest template](project-manifest-template.md) for new projects. `PROJECT.md` is the current manifest and source index. Record the confirmed **Project / Canvas URL** (as an explicit visible URL, plus the active branch) in §1 Project Identity as soon as a project exists so future sessions can verify and reconnect directly; mark it `Missing` only before a project is created. Link to detailed material instead of duplicating it.
 
 ## Suggested structure
 
 ```text
 <project-name>/
 ├── PROJECT.md
+├── PAGE_PLAN.md
 ├── STATUS.md
 ├── DECISIONS.md
 ├── RECOVERY.md
@@ -102,7 +103,8 @@ Small projects may keep Status, Decisions and Recovery in named sections of `PRO
 
 | File or folder | Owns | Update method |
 |---|---|---|
-| `PROJECT.md` | Current goals, scope, pages, fact summary and authoritative source map | Replace current values |
+| `PROJECT.md` | Current identity, confirmed Project / Canvas URL, goals, scope, brand/system rules, fact summary, status/recovery pointers and authoritative source map (links to `PAGE_PLAN.md` rather than mixing page plans and copy inside `PROJECT.md`) | Replace current values |
+| `PAGE_PLAN.md` | Per-page structure, section order, destinations/CTAs, CMS slot mapping and ready-to-place visitor text content (with `Approved` / `Draft` / `Demo` / `Missing` labels) | Update in place as pages are planned, revised or finalized on Canvas |
 | `STATUS.md` | Current build matrix, blockers, phase and next action | Replace the previous state |
 | `DECISIONS.md` | Approved decisions that still matter and genuine exceptions | Keep decisions and mark replacements `Superseded` |
 | `RECOVERY.md` | Current session context, target, last successful action, verified scope and next action | Keep the latest checkpoint only |
@@ -111,7 +113,7 @@ Small projects may keep Status, Decisions and Recovery in named sections of `PRO
 | `checklist/` | Approved page and request contracts | Synchronize with STATUS or PROJECT |
 | `BRAND_VOICE.md` | Tone, vocabulary, prohibited phrasing and examples | Give approved copy priority |
 | `STYLE_GUIDE.md` | Project visual direction | Retain platform baseline requirements |
-| `CONTENT.md` | Reviewed copy and structured facts | Record the status of each fact |
+| `CONTENT.md` | Optional structured fact sheet or supplied raw source material when kept separate from `PAGE_PLAN.md` | Record the status of each fact |
 | `images/` | Originals and named web exports | Separate originals from exports and avoid silent replacement |
 | `references/` | Current project references | Keep category research in `Inspiration` |
 
